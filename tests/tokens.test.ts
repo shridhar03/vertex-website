@@ -35,10 +35,14 @@ function contrast(a: string, b: string) {
 }
 
 describe.each([
-  ['dark', ':root'],
-  ['light', '[data-theme="light"]'],
-])('%s theme contrast', (_name, selector) => {
-  const vars = { ...block(':root'), ...block(selector) }
+  ['dark', [':root']],
+  ['light', ['[data-theme="light"]']],
+  ['electric dark', ['[data-palette="electric"]']],
+  ['electric light', ['[data-theme="light"]', '[data-palette="electric"][data-theme="light"]']],
+  ['golden dark', ['[data-palette="golden"]']],
+  ['golden light', ['[data-theme="light"]', '[data-palette="golden"][data-theme="light"]']],
+])('%s theme contrast', (_name, selectors) => {
+  const vars = Object.assign({ ...block(':root') }, ...selectors.map((s) => block(s)))
   const pairs: [string, string, number][] = [
     ['--color-text', '--color-bg', 4.5],
     ['--color-text', '--color-surface', 4.5],

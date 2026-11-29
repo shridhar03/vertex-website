@@ -151,3 +151,66 @@
   --header-bg: rgb(245 247 251 / 0.75);
   --sticky-bar-bg: rgb(255 255 255 / 0.95);
 }
+
+/* ── Alternate palettes for comparison (theme-factory) ─────────────────────────
+   Applied with <html data-palette="electric|golden">, preview with ?palette=electric on any page.
+   They override only the accent/signal/background roles; layout and type stay identical. */
+
+/* A · "Electric" — adapted from theme-factory "Tech Innovation" (electric blue + neon cyan) */
+[data-palette="electric"] {
+  --color-bg: #070a14;
+  --color-surface: #0d1222;
+  --color-surface-raised: #121a30;
+  --color-border: #1f2a48;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-signal: #22e6ff;
+  --color-signal-text: #22e6ff;
+  --color-ring: #22e6ff;
+  --color-glow: rgb(61 123 255 / 0.4);
+  --button-primary-fg: #ffffff;
+}
+[data-palette="electric"][data-theme="light"] {
+  --color-bg: #f4f7ff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #dde5f7;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-on-primary: #ffffff;
+  --color-signal: #0b6e8a;
+  --color-signal-text: #0b6e8a;
+  --color-ring: #1d4ed8;
+}
+
+/* B · "Golden Hour" — adapted from theme-factory "Golden Hour" (mustard + terracotta on warm dark) */
+[data-palette="golden"] {
+  --color-bg: #120e0b;
+  --color-surface: #1b1612;
+  --color-surface-raised: #241d18;
+  --color-border: #3a302a;
+  --color-text: #f6efe6;
+  --color-text-muted: #b8a999;
+  --color-primary: #f4a900;
+  --color-primary-hover: #ffbd2e;
+  --color-on-primary: #1a1208;
+  --color-signal: #e0868a;
+  --color-signal-text: #e0868a;
+  --color-ring: #f4a900;
+  --color-glow: rgb(244 169 0 / 0.35);
+  --button-primary-fg: #1a1208;
+}
+[data-palette="golden"][data-theme="light"] {
+  --color-bg: #faf5ee;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #eadfce;
+  --color-text: #2a221c;
+  --color-text-muted: #5f5246;
+  --color-primary: #f4a900;
+  --color-on-primary: #1a1208;
+  --color-signal: #9e4a4f;
+  --color-signal-text: #9e4a4f;
+  --color-ring: #2a221c;
+}
