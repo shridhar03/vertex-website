@@ -57,7 +57,7 @@ for (const [key, c] of Object.entries(courses)) {
       <h1 style="font-size:132px;margin-top:22px">${c.name.replace(' ', '<br>')}</h1>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">${c.stack.map((s) => `<span class="chip" style="font-size:24px;padding:8px 18px">${s}</span>`).join('')}</div>
       <p style="font-size:32px;color:#c7ccda;margin-top:34px;max-width:860px">Build 2 mini projects, 1 major project and work on a live project in a team.</p>
-      <div style="display:flex;gap:18px;margin-top:44px;align-items:center"><span class="cta" style="font-size:32px;padding:22px 40px">Enquire Now</span><span style="font-size:28px">WhatsApp <span class="ph">[WHATSAPP NUMBER]</span></span></div></div>`, c.seed, c.accent),
+      <div style="display:flex;gap:18px;margin-top:44px;align-items:center"><span class="cta" style="font-size:32px;padding:22px 40px">Enquire Now</span><span style="font-size:28px">WhatsApp <span>+91 70572 62648</span></span></div></div>`, c.seed, c.accent),
   })
   assets.push({
     file: `social/instagram-story-${key}-1080x1920.png`, w: 1080, h: 1920,
@@ -67,7 +67,7 @@ for (const [key, c] of Object.entries(courses)) {
       <h1 style="font-size:150px;margin-top:24px">${c.name.replace(' ', '<br>')}</h1>
       <p style="font-family:'Geist Mono';font-size:30px;color:#c7ccda;margin-top:36px;line-height:1.6">${c.stack.join(' · ')}</p>
       <div style="margin-top:60px">${roadmap(30, c.accent)}</div>
-      <div style="display:flex;flex-direction:column;gap:20px;margin-top:70px;align-items:flex-start"><span class="cta" style="font-size:36px;padding:26px 48px">Enquire Now</span><span style="font-size:30px">WhatsApp <span class="ph">[WHATSAPP NUMBER]</span></span></div></div>`, c.seed + 1, c.accent),
+      <div style="display:flex;flex-direction:column;gap:20px;margin-top:70px;align-items:flex-start"><span class="cta" style="font-size:36px;padding:26px 48px">Enquire Now</span><span style="font-size:30px">WhatsApp <span>+91 70572 62648</span></span></div></div>`, c.seed + 1, c.accent),
   })
 }
 
@@ -95,8 +95,8 @@ assets.push({ file: 'print/admission-poster-A3', w: posterW, h: posterH, pdf: { 
   <p style="font-size:30px;color:#c7ccda;margin-top:18px">${launchCopy.h}</p>
   <div style="margin-top:44px">${roadmap(24, C.cyan)}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:50px;font-size:24px">
-    <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Call: <span class="ph">[PHONE]</span></div>
-    <div>Visit: <span class="ph">[ADDRESS]</span></div><div>WhatsApp: <span class="ph">[WHATSAPP NUMBER]</span></div></div>
+    <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Call: <span>+91 70572 62648</span></div>
+    <div>Visit: <span class="ph">[ADDRESS]</span></div><div>WhatsApp: <span>+91 70572 62648</span></div></div>
   <span class="cta" style="font-size:34px;padding:24px 48px;margin-top:50px">Enquire Now</span></div></div>`, 31) })
 
 const a4W = 794, a4H = 1123
@@ -126,7 +126,7 @@ assets.push({ file: 'print/course-brochure-A4', w: a4W, h: a4H * 2, pdf: { forma
     ${brochureCol('java', ['Core Java &amp; OOP', 'Collections &amp; exceptions', 'JDBC', 'HTML, CSS &amp; JavaScript', 'React', 'Spring Boot', 'Spring Data JPA / Hibernate', 'REST APIs &amp; Spring Security', 'MySQL', 'Git &amp; GitHub', 'Deployment'], ['Mini 1: Library Management System', 'Mini 2: Employee Management REST API', 'Major: Banking or Hospital system', 'Live project in a team'])}
     </div>
     <div style="border:1px solid #232b42;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px">
-      <div style="font-size:14px;line-height:1.9"><div>Visit: <span class="ph">[ADDRESS]</span></div><div>Call: <span class="ph">[PHONE]</span> · WhatsApp: <span class="ph">[WHATSAPP NUMBER]</span></div><div>Email: <span class="ph">[EMAIL]</span></div></div>
+      <div style="font-size:14px;line-height:1.9"><div>Visit: <span class="ph">[ADDRESS]</span></div><div>Call: <span>+91 70572 62648</span> · WhatsApp: <span>+91 70572 62648</span></div><div>Email: <span>vertextechnologie@gmail.com</span></div></div>
       <span class="cta" style="font-size:18px;padding:14px 26px">Enquire Now</span></div>
   </section>`, 33) })
 

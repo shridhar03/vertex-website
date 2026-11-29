@@ -46,6 +46,7 @@ export async function Footer() {
       <div className="container-v mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
         <p>© {year} {site.name}. All rights reserved.</p>
         <p>Python Full Stack &amp; Java Full Stack courses in Satara</p>
+        <p>Designed and developed by {site.name}</p>
       </div>
     </footer>
   )

@@ -14,9 +14,9 @@ export const site = {
   region: 'Maharashtra',
   postalCode: '[PIN CODE]',
   country: 'IN',
-  phone: '[PHONE]',
-  whatsapp: '[WHATSAPP NUMBER]',
-  email: '[EMAIL]',
+  phone: '+91 70572 62648',
+  whatsapp: '+91 70572 62648',
+  email: 'vertextechnologie@gmail.com',
   hours: '[OPENING HOURS]',
   /** Google Maps "Embed a map" src URL. Empty until the team adds it. */
   mapsEmbedUrl: '',

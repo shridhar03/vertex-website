@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { courses, courseList } from '@/content/courses'
 import { site } from '@/content/site'
 import { copy } from '@/content/copy'
+import { buildWhatsAppLink } from '@/lib/enquiry/whatsapp'
 
 describe('courses', () => {
   it('has both slugs', () => {
@@ -35,11 +36,14 @@ describe('courses', () => {
 })
 
 describe('site', () => {
-  it('keeps contact placeholders', () => {
+  it('keeps placeholders for details not yet provided', () => {
     expect(site.address).toBe('[ADDRESS]')
-    expect(site.phone).toBe('[PHONE]')
-    expect(site.whatsapp).toBe('[WHATSAPP NUMBER]')
-    expect(site.email).toBe('[EMAIL]')
+  })
+  it('uses the real phone and WhatsApp number with the India country code', () => {
+    expect(site.phone).toBe('+91 70572 62648')
+    expect(site.whatsapp).toBe('+91 70572 62648')
+    expect(site.email).toBe('vertextechnologie@gmail.com')
+    expect(buildWhatsAppLink(site.whatsapp).startsWith('https://wa.me/917057262648?text=')).toBe(true)
   })
 })
 
