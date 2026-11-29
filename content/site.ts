@@ -17,7 +17,7 @@ export const site = {
   phone: '+91 70572 62648',
   whatsapp: '+91 70572 62648',
   email: 'vertextechnologie@gmail.com',
-  hours: '[OPENING HOURS]',
+  hours: '9:00 AM to 8:00 PM',
   /** Google Maps "Embed a map" src URL. Empty until the team adds it. */
   mapsEmbedUrl: '',
   social: {
