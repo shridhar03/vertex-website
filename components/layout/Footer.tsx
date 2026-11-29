@@ -1,0 +1,52 @@
+import Link from 'next/link'
+import { Logo } from '@/components/brand/Logo'
+import { site } from '@/content/site'
+import { courseList } from '@/content/courses'
+
+async function copyrightYear() {
+  'use cache'
+  return new Date().getFullYear()
+}
+
+export async function Footer() {
+  const year = await copyrightYear()
+  return (
+    <footer className="relative z-10 border-t border-border bg-[var(--color-bg)] pb-28 pt-16 md:pb-12">
+      <div className="container-v grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="space-y-4">
+          <Logo />
+          <p className="max-w-xs text-sm text-muted-foreground">{site.legalName}, {site.locality}, {site.region}.</p>
+          <p className="font-display text-lg">{site.tagline}</p>
+        </div>
+        <div>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Courses</h2>
+          <ul className="space-y-2 text-sm">
+            {courseList.map((c) => (
+              <li key={c.slug}><Link className="hover:text-primary" href={`/courses/${c.slug}`}>{c.shortTitle}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Institute</h2>
+          <ul className="space-y-2 text-sm">
+            <li><Link className="hover:text-primary" href="/about">About &amp; campus</Link></li>
+            <li><Link className="hover:text-primary" href="/contact">Admissions</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Visit</h2>
+          <address className="space-y-2 text-sm not-italic text-muted-foreground">
+            <p>{site.address}, {site.locality}, {site.region} {site.postalCode}</p>
+            <p>Phone: {site.phone}</p>
+            <p>Email: {site.email}</p>
+            <p>Hours: {site.hours}</p>
+          </address>
+        </div>
+      </div>
+      <div className="container-v mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+        <p>© {year} {site.name}. All rights reserved.</p>
+        <p>Python Full Stack &amp; Java Full Stack courses in Satara</p>
+      </div>
+    </footer>
+  )
+}
