@@ -3,13 +3,10 @@ import { Logo } from '@/components/brand/Logo'
 import { site } from '@/content/site'
 import { courseList } from '@/content/courses'
 
-async function copyrightYear() {
-  'use cache'
-  return new Date().getFullYear()
-}
+// Build year, set in next.config.ts. A build-time constant works with and without cacheComponents.
+const year = process.env.NEXT_PUBLIC_BUILD_YEAR
 
-export async function Footer() {
-  const year = await copyrightYear()
+export function Footer() {
   return (
     <footer className="relative z-10 border-t border-border bg-[var(--color-bg)] pb-28 pt-16 md:pb-12">
       <div className="container-v grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">

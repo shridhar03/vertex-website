@@ -10,6 +10,8 @@ const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPAB
 const allowedOrigins = [
   ...(Deno.env.get('ALLOWED_ORIGIN') ?? '').split(',').map((s) => s.trim()).filter(Boolean),
   'http://localhost:3000',
+  // GitHub Pages preview (origins are public, not secrets)
+  'https://shridhar03.github.io',
 ]
 
 async function sha256Hex(input: string): Promise<string> {

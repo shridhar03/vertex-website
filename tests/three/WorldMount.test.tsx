@@ -39,7 +39,7 @@ describe('WorldMount', () => {
     expect(layer).toHaveAttribute('aria-hidden', 'true')
     expect(layer.className).toContain('pointer-events-none')
     expect(layer.className).toContain('fixed')
-    expect(layer.querySelector('[class*="hero-still"]')).not.toBeNull()
+    expect(layer.querySelector('[class*="--still-dark"]')).not.toBeNull()
     expect(sceneStore.get().scene).toBe('java')
     expect(container.querySelector('button, a, [tabindex]')).toBeNull()
   })
