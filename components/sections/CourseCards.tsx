@@ -1,0 +1,45 @@
+import Link from 'next/link'
+import { ViewTransition } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { Reveal } from '@/components/motion/Reveal'
+import { TiltCard } from '@/components/motion/TiltCard'
+import { Button } from '@/components/ui/button'
+import { T } from '@/components/providers/lang'
+import { courseList } from '@/content/courses'
+import { cn } from '@/lib/utils'
+
+export function CourseCards() {
+  return (
+    <section id="courses" aria-labelledby="courses-title" className="container-v section-v">
+      <Reveal><h2 id="courses-title" className="font-display text-3xl font-semibold md:text-5xl"><T k="home.coursesTitle" /></h2></Reveal>
+      <ul className="mt-10 grid gap-6 md:grid-cols-2">
+        {courseList.map((c, i) => (
+          <Reveal as="li" key={c.slug} delay={i * 100}>
+            <TiltCard className="h-full rounded-[var(--card-radius)]">
+              <div className="flex h-full min-w-0 flex-col rounded-[var(--card-radius)] border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
+                <ViewTransition name={`course-${c.slug}`} share="morph" default="none">
+                  <div>
+                    <p className={cn('eyebrow', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.kicker}</p>
+                    <h3 className={cn('mt-3 font-display text-3xl font-semibold', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.shortTitle}</h3>
+                  </div>
+                </ViewTransition>
+                <p className="mt-4 text-muted-foreground">{c.heroLine}</p>
+                <ul className="mt-5 space-y-2 text-sm">
+                  {c.outcomes.slice(0, 3).map((o) => (
+                    <li key={o} className="flex gap-2"><span aria-hidden className={c.accent === 'python' ? 'text-python' : 'text-java'}>→</span><span className="min-w-0">{o}</span></li>
+                  ))}
+                </ul>
+                <p className="mt-5 font-mono text-xs text-muted-foreground">{c.modules.length} modules</p>
+                <div className="mt-6 pt-2">
+                  <Button asChild variant="ghost">
+                    <Link href={`/courses/${c.slug}`}><T k="cta.viewCourse" /> <ArrowRight aria-hidden /><span className="sr-only"> {c.shortTitle}</span></Link>
+                  </Button>
+                </div>
+              </div>
+            </TiltCard>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+  )
+}
