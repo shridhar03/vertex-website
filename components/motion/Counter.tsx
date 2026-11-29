@@ -14,10 +14,11 @@ export function Counter({ value, suffix = '' }: { value: string; suffix?: string
     if (!real) return
     const el = ref.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(target); return }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
+      if (reduced) { setN(target); return }
       const start = performance.now()
       const step = (t: number) => {
         const p = Math.min(1, (t - start) / 1400)

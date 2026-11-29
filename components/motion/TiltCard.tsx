@@ -6,7 +6,9 @@ import { cn } from '@/lib/utils'
 /** 3D tilt with a moving glare on hover (fine pointer + motion allowed only). */
 export function TiltCard({ children, className, max = 8 }: { children: React.ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null)
-  const enabled = useFinePointer() && !useReducedMotion()
+  const fine = useFinePointer()
+  const reduced = useReducedMotion()
+  const enabled = fine && !reduced
   const onMove = (e: React.PointerEvent) => {
     const el = ref.current
     if (!el || !enabled) return
