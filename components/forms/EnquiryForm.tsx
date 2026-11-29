@@ -29,16 +29,13 @@ export interface EnquiryFormProps {
   id?: string
 }
 
+function initialValues(defaultCourse?: CourseChoice): Values {
+  return { name: '', phone: '', email: '', course: defaultCourse ?? '', preferredBatch: '', consent: false }
+}
+
 export function EnquiryForm({ defaultCourse, compact = false, id = 'enquiry-form' }: EnquiryFormProps) {
   const router = useRouter()
-  const [values, setValues] = useState<Values>({
-    name: '',
-    phone: '',
-    email: '',
-    course: defaultCourse ?? '',
-    preferredBatch: '',
-    consent: false,
-  })
+  const [values, setValues] = useState<Values>(() => initialValues(defaultCourse))
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -89,8 +86,13 @@ export function EnquiryForm({ defaultCourse, compact = false, id = 'enquiry-form
     const res = await submitEnquiry(result.data)
     if (res.ok) {
       const first = result.data.name.split(/\s+/)[0]
+      // Clear the form before leaving: with cacheComponents the route stays mounted (hidden) and is restored on Back,
+      // so the next visitor on a shared phone must not see these details, and the button must work again.
+      setValues(initialValues(defaultCourse))
+      inFlight.current = false
+      setPending(false)
       router.push(`/thank-you?${new URLSearchParams({ name: first, course: result.data.course })}`)
-      return // stay disabled while navigating
+      return
     }
     inFlight.current = false
     setPending(false)

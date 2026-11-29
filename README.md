@@ -53,7 +53,7 @@ Deploy (Supabase CLI):
 supabase link --project-ref <project-ref>
 supabase db push
 supabase secrets set ALLOWED_ORIGIN=https://your-domain IP_SALT=$(openssl rand -hex 16)
-supabase functions deploy submit-enquiry
+supabase functions deploy submit-enquiry --no-verify-jwt   # also pinned in supabase/config.toml
 ```
 
 ## Deploy to Vercel

@@ -1,3 +1,5 @@
+import { site } from './site'
+
 /**
  * Course content: single source of truth for course pages, JSON-LD and the Notion content database seed.
  * Modules and projects follow the institute's brief. Bracketed values are placeholders for staff to fill.
@@ -74,7 +76,7 @@ const sharedFaq: Faq[] = [
   },
   {
     q: 'Is the course online or at the Satara campus?',
-    a: 'Mode: [ONLINE / OFFLINE / BOTH]. Visit us at [ADDRESS] to see the lab.',
+    a: `Mode: [ONLINE / OFFLINE / BOTH]. Visit us at ${site.address}, ${site.locality} to see the lab.`,
   },
 ]
 

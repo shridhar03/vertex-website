@@ -31,7 +31,7 @@ function makeDeps(over: Record<string, unknown> = {}) {
 function req(body: unknown, init: { method?: string; origin?: string; ip?: string } = {}) {
   const headers: Record<string, string> = { 'content-type': 'application/json' }
   if (init.origin) headers.origin = init.origin
-  headers['x-forwarded-for'] = init.ip ?? '1.2.3.4, 10.0.0.1'
+  headers['cf-connecting-ip'] = init.ip ?? '1.2.3.4'
   return new Request('https://x.supabase.co/functions/v1/submit-enquiry', {
     method: init.method ?? 'POST',
     headers,
@@ -136,5 +136,22 @@ describe('submit-enquiry handler', () => {
   it('non-POST -> 405', async () => {
     const res = await createHandler(deps)(req(null, { method: 'GET' }))
     expect(res.status).toBe(405)
+  })
+})
+
+describe('clientIp (review I-3)', async () => {
+  const { clientIp } = await import('../../supabase/functions/submit-enquiry/handler')
+  const req = (h: Record<string, string>) => new Request('https://x/', { headers: h })
+  it('prefers cf-connecting-ip over a spoofable X-Forwarded-For', () => {
+    expect(clientIp(req({ 'x-forwarded-for': '1.1.1.1, 9.9.9.9', 'cf-connecting-ip': '5.5.5.5' }))).toBe('5.5.5.5')
+  })
+  it('uses x-real-ip next', () => {
+    expect(clientIp(req({ 'x-forwarded-for': '1.1.1.1', 'x-real-ip': '6.6.6.6' }))).toBe('6.6.6.6')
+  })
+  it('takes the right-most XFF hop, not the caller-controlled first one', () => {
+    expect(clientIp(req({ 'x-forwarded-for': 'spoofed, 7.7.7.7' }))).toBe('7.7.7.7')
+  })
+  it('falls back to unknown', () => {
+    expect(clientIp(req({}))).toBe('unknown')
   })
 })

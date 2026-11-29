@@ -64,3 +64,11 @@ describe('i18n', () => {
     expect(t('cta.enquire', 'mr')).not.toBe('Enquire Now')
   })
 })
+
+describe('contact placeholders only in site.ts (review I-5)', () => {
+  const dir = path.resolve(__dirname, '../content')
+  const files = readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'site.ts')
+  it.each(files)('%s has no hard-coded contact placeholders', (f) => {
+    expect(readFileSync(path.join(dir, f), 'utf8')).not.toMatch(/\[(ADDRESS|PHONE|EMAIL|WHATSAPP NUMBER)\]/)
+  })
+})

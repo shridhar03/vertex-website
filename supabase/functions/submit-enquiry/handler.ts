@@ -63,7 +63,7 @@ export function createHandler(deps: HandlerDeps) {
 
     try {
       const sinceIso = new Date(deps.now().getTime() - WINDOW_MS).toISOString()
-      const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || req.headers.get('cf-connecting-ip') || 'unknown'
+      const ip = clientIp(req)
       const ipHash = await deps.hashIp(ip)
 
       if ((await deps.countRecentByIp(ipHash, sinceIso)) >= RATE_LIMIT) {
@@ -85,4 +85,17 @@ export function createHandler(deps: HandlerDeps) {
       return json(500, { ok: false, error: 'server' })
     }
   }
+}
+
+/**
+ * Client IP for rate limiting. Prefer headers set by the edge itself; a caller can prepend anything to
+ * X-Forwarded-For, so from that header we only trust the right-most hop (added by the nearest proxy).
+ */
+export function clientIp(req: Request): string {
+  const cf = req.headers.get('cf-connecting-ip')?.trim()
+  if (cf) return cf
+  const real = req.headers.get('x-real-ip')?.trim()
+  if (real) return real
+  const hops = (req.headers.get('x-forwarded-for') ?? '').split(',').map((h) => h.trim()).filter(Boolean)
+  return hops.at(-1) ?? 'unknown'
 }

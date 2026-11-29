@@ -78,6 +78,9 @@ describe('EnquiryForm', () => {
     expect(payload).toMatchObject({ name: 'Sridhar Patil', phone: '+919876543210', course: 'java', preferredBatch: 'evening', source: '/contact?utm_source=x' })
     resolve({ ok: true })
     await waitFor(() => expect(push).toHaveBeenCalledWith('/thank-you?name=Sridhar&course=java'))
+    // review I-1: the (kept-alive) form is cleared and usable again after success
+    expect(screen.getByLabelText(/name/i, { selector: 'input[name="name"]' })).toHaveValue('')
+    expect(screen.getByRole('button', { name: /send enquiry/i })).toBeEnabled()
   })
 
   it('on failure keeps values and offers a WhatsApp fallback', async () => {

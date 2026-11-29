@@ -39,7 +39,7 @@ const panes = [
 ]
 
 export function StackStory() {
-  const root = useRef<HTMLElement>(null)
+  const root = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 
   useEffect(() => {
@@ -71,7 +71,10 @@ export function StackStory() {
   }, [reduced])
 
   return (
-    <section ref={root} aria-labelledby="stack-title" className="container-v section-v md:flex md:min-h-screen md:flex-col md:justify-center md:py-16">
+    // The outer <section> is the node React hides when this route goes into a hidden <Activity>.
+    // GSAP pins and later reverts only the inner wrapper, so its cleanup can never undo React's display:none.
+    <section aria-labelledby="stack-title">
+     <div ref={root} className="container-v section-v md:flex md:min-h-screen md:flex-col md:justify-center md:py-16">
       <div id="stack-title"><SplitReveal text="One project, three layers" as="h2" className="font-display text-3xl font-semibold md:text-5xl" /></div>
       <p className="mt-4 font-mono text-sm text-[var(--color-signal-text)]">frontend → API → database</p>
       <div className="mt-8 grid gap-4 md:grid-cols-3 md:[perspective:1400px]">
@@ -89,6 +92,7 @@ export function StackStory() {
           </div>
         ))}
       </div>
+     </div>
     </section>
   )
 }

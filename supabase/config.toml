@@ -1,0 +1,4 @@
+# The enquiry function needs no caller identity: it validates, rate-limits and writes with the service role itself.
+# verify_jwt = false is required for the new sb_publishable_ keys, which are not JWTs.
+[functions.submit-enquiry]
+verify_jwt = false

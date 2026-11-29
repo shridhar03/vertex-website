@@ -33,3 +33,25 @@ describe('submitEnquiry', () => {
     expect(await submitEnquiry({ ...e })).toEqual({ ok: false, error: 'rate_limited' })
   })
 })
+
+describe('submitEnquiry timeout (review I-2)', () => {
+  it('returns timeout instead of hanging when the request is aborted by the timeout signal', async () => {
+    const { submitEnquiry } = await import('@/lib/enquiry/submit')
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://x.supabase.co')
+    const fetchMock = vi.fn((_url: string, init: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init.signal?.addEventListener('abort', () => reject(Object.assign(new Error('t'), { name: 'TimeoutError' })))
+      }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    const realTimeout = AbortSignal.timeout
+    AbortSignal.timeout = () => realTimeout.call(AbortSignal, 5)
+    try {
+      await expect(submitEnquiry({ name: 'Asha' })).resolves.toEqual({ ok: false, error: 'timeout' })
+    } finally {
+      AbortSignal.timeout = realTimeout
+      vi.unstubAllGlobals()
+      vi.unstubAllEnvs()
+    }
+  })
+})
