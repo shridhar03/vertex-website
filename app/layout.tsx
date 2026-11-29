@@ -11,6 +11,8 @@ import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { Cursor } from '@/components/layout/Cursor'
 import { WorldMount } from '@/components/three/WorldMount'
 import { site } from '@/content/site'
+import { JsonLd } from '@/components/shared/JsonLd'
+import { orgJsonLd } from '@/lib/seo/jsonld'
 
 const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' })
 const body = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' })
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${body.variable} ${code.variable} ${deva.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
+        <JsonLd data={orgJsonLd()} />
         <Providers>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground">
             Skip to content

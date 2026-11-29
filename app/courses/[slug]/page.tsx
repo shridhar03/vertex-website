@@ -13,6 +13,8 @@ import { CertificatePreview } from '@/components/course/CertificatePreview'
 import { ClosingCta } from '@/components/course/ClosingCta'
 import { Faq } from '@/components/shared/Faq'
 import { Roadmap } from '@/components/shared/Roadmap'
+import { JsonLd } from '@/components/shared/JsonLd'
+import { breadcrumbJsonLd, courseJsonLd } from '@/lib/seo/jsonld'
 
 // Note: `dynamicParams` is not supported with cacheComponents; unknown slugs 404 via notFound().
 export async function generateStaticParams() {
@@ -40,6 +42,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (!course) notFound()
   return (
     <>
+      <JsonLd data={courseJsonLd(course)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: course.shortTitle, path: `/courses/${course.slug}` }])} />
       <CourseHero course={course} />
       <Audience course={course} />
       <Outcomes course={course} />
