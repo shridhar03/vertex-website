@@ -3,7 +3,7 @@
  * Persistent 3D world layer, rendered once by the root layout (behind <main>, which is z-10).
  *
  * 1. Always paints the generative still immediately (never a blank hero; the still, not WebGL, is LCP).
- * 2. After idle (requestIdleCallback, 2.5 s timeout) computes the capability tier on the client.
+ * 2. After the first user interaction + idle (requestIdleCallback, 1.5 s timeout) computes the capability tier.
  * 3. Only for tier high/mid (and no reduced motion) lazy-loads WorldCanvas (the only three.js entry) and fades it in.
  * 4. Slow FPS probe or WebGL context loss → unmount the canvas for the rest of the session, keep the still.
  */
@@ -42,25 +42,28 @@ export function WorldMount() {
     sceneStore.set({ scene: defaultSceneForPath(pathname), progress: 0 })
   }, [pathname])
 
-  // Tier detection after first paint + idle.
+  // Tier detection after first paint, the visitor's first interaction (scroll, touch, pointer, key) and idle.
+  // Waiting for interaction keeps three.js entirely off the critical path on phones; the still image covers the wait.
   useEffect(() => {
     if (reduced || failed) return
     let cancelled = false
+    let idleId = 0
+    const w = window as Window & { requestIdleCallback?: Ric; cancelIdleCallback?: (id: number) => void }
     const run = () => {
       if (!cancelled) setTier(getTier(detectTierEnv()))
     }
-    const w = window as Window & { requestIdleCallback?: Ric; cancelIdleCallback?: (id: number) => void }
-    if (typeof w.requestIdleCallback === 'function') {
-      const id = w.requestIdleCallback(run, { timeout: 2500 })
-      return () => {
-        cancelled = true
-        w.cancelIdleCallback?.(id)
-      }
+    const events = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'] as const
+    const onFirst = () => {
+      events.forEach((e) => window.removeEventListener(e, onFirst))
+      if (typeof w.requestIdleCallback === 'function') idleId = w.requestIdleCallback(run, { timeout: 1500 })
+      else idleId = window.setTimeout(run, 300)
     }
-    const id = window.setTimeout(run, 1200)
+    events.forEach((e) => window.addEventListener(e, onFirst, { passive: true, once: true }))
     return () => {
       cancelled = true
-      window.clearTimeout(id)
+      events.forEach((e) => window.removeEventListener(e, onFirst))
+      if (typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(idleId)
+      else window.clearTimeout(idleId)
     }
   }, [reduced, failed])
 

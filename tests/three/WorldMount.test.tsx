@@ -66,7 +66,7 @@ describe('WorldMount', () => {
     expect(queryByTestId('world-canvas')).toBeNull()
   })
 
-  it('mounts the canvas after idle on a capable device', async () => {
+  it('waits for the first interaction, then mounts the canvas after idle on a capable device', async () => {
     mockMatchMedia(() => false)
     HTMLCanvasElement.prototype.getContext = (() => ({ getExtension: () => null })) as unknown as HTMLCanvasElement['getContext']
     Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8, configurable: true })
@@ -74,6 +74,11 @@ describe('WorldMount', () => {
     const { queryByTestId } = render(<WorldMount />)
     expect(queryByTestId('world-canvas')).toBeNull()
     await act(async () => {
+      vi.advanceTimersByTime(10000)
+    })
+    expect(queryByTestId('world-canvas')).toBeNull()
+    await act(async () => {
+      window.dispatchEvent(new Event('scroll'))
       vi.advanceTimersByTime(5000)
     })
     expect(queryByTestId('world-canvas')).not.toBeNull()

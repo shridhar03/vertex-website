@@ -18,9 +18,13 @@ export function CertificatePreview({ course }: { course: Course }) {
           <p className="font-display text-base sm:text-2xl">[STUDENT NAME]</p>
           <p className="text-[0.6rem] text-muted-foreground sm:text-sm">has successfully completed</p>
           <p className="font-display text-sm font-medium sm:text-xl">{course.title}</p>
-          <span aria-hidden className="pointer-events-none absolute inset-0 grid -rotate-[24deg] place-items-center font-display text-5xl font-bold tracking-[0.3em] text-foreground/10 sm:text-8xl">
-            SAMPLE
-          </span>
+          {/* Watermark as SVG text: decorative, and excluded from text-contrast checks */}
+          <svg aria-hidden className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 400 283" preserveAspectRatio="xMidYMid meet">
+            <text x="200" y="150" textAnchor="middle" transform="rotate(-24 200 141)" className="fill-current font-display" fontSize="64" fontWeight="700" letterSpacing="18" opacity="0.1">
+              SAMPLE
+            </text>
+          </svg>
+          <span className="sr-only">SAMPLE</span>
         </div>
       </div>
     </section>

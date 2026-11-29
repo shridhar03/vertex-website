@@ -18,7 +18,14 @@ export function Roadmap({ course }: { course?: Course }) {
     if (!el || reduced) return
     let ctx: { revert: () => void } | undefined
     let cancelled = false
-    ;(async () => {
+    // Load GSAP only when the roadmap is about to scroll into view (keeps it off the initial main thread).
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      void init()
+    }, { rootMargin: '600px 0px' })
+    io.observe(el)
+    const init = async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
       if (cancelled) return
       gsap.registerPlugin(ScrollTrigger)
@@ -27,8 +34,8 @@ export function Roadmap({ course }: { course?: Course }) {
         tl.fromTo('[data-rm-line]', { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
         tl.fromTo('[data-rm-step]', { y: 60, opacity: 0, rotateX: -25 }, { y: 0, opacity: 1, rotateX: 0, stagger: 0.18, ease: 'power2.out' }, 0)
       }, el)
-    })()
-    return () => { cancelled = true; ctx?.revert() }
+    }
+    return () => { cancelled = true; io.disconnect(); ctx?.revert() }
   }, [reduced])
 
   return (
