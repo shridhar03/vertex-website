@@ -5,16 +5,15 @@ import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { Logo } from '@/components/brand/Logo'
 import { Button } from '@/components/ui/button'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 import { ThemeToggle } from './ThemeToggle'
-import { LangToggle } from './LangToggle'
 import { cn } from '@/lib/utils'
 
 const nav = [
   { href: '/courses/python-full-stack', label: 'Python Full Stack' },
   { href: '/courses/java-full-stack', label: 'Java Full Stack' },
-  { href: '/about', label: <T k="nav.about" /> },
-  { href: '/contact', label: <T k="nav.contact" /> },
+  { href: '/about', label: copy['nav.about'] },
+  { href: '/contact', label: copy['nav.contact'] },
 ]
 
 export function Header() {
@@ -62,10 +61,9 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-1.5">
-          <LangToggle />
           <ThemeToggle />
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/contact#enquire"><T k="cta.enquire" /></Link>
+            <Link href="/contact#enquire">{copy['cta.enquire']}</Link>
           </Button>
           <button
             type="button"

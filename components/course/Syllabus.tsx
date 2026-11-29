@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import type { Course } from '@/content/courses'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 
 /** Syllabus: a vertical line fills as the section scrolls past (static/full under reduced motion) beside a multi-open accordion. */
 export function Syllabus({ course }: { course: Course }) {
@@ -36,7 +36,7 @@ export function Syllabus({ course }: { course: Course }) {
 
   return (
     <section aria-labelledby="syllabus-h" className="container-v section-v">
-      <h2 id="syllabus-h" className="text-h2 font-display"><T k="course.syllabusTitle" /></h2>
+      <h2 id="syllabus-h" className="text-h2 font-display">{copy['course.syllabusTitle']}</h2>
       <div ref={root} style={{ '--p': 1 } as React.CSSProperties} className="relative mt-8 grid grid-cols-[1.5rem_1fr] gap-4 md:gap-8">
         <div aria-hidden className="relative">
           <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-border" />

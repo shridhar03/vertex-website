@@ -40,7 +40,6 @@
   --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   --font-body: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
   --font-code: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
-  --font-deva: var(--font-mukta), "Mukta", "Noto Sans Devanagari", sans-serif;
 
   /* spacing: 4px base */
   --space-1: 0.25rem;

@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 import { WhatsAppIcon } from './WhatsAppIcon'
 import { buildWhatsAppLink } from '@/lib/enquiry/whatsapp'
 import { site } from '@/content/site'
@@ -17,7 +17,7 @@ export function StickyEnquireBar() {
       data-testid="sticky-enquire"
       className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-[var(--sticky-bar-bg)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
       <Button asChild className="flex-1">
-        <Link href={course ? `/contact?course=${course}#enquire` : '/contact#enquire'}><T k="cta.enquire" /></Link>
+        <Link href={course ? `/contact?course=${course}#enquire` : '/contact#enquire'}>{copy['cta.enquire']}</Link>
       </Button>
       <Button asChild variant="whatsapp" className="flex-1">
         <a href={buildWhatsAppLink(site.whatsapp, { course })} target="_blank" rel="noopener noreferrer">

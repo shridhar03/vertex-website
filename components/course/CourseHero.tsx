@@ -8,7 +8,7 @@ import { useScene } from '@/lib/three/scene-store'
 import { Button } from '@/components/ui/button'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { WhatsAppIcon } from '@/components/layout/WhatsAppIcon'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 import { cn } from '@/lib/utils'
 
 export function Fact({ label, value }: { label: string; value: string }) {
@@ -33,12 +33,12 @@ export function CourseHero({ course }: { course: Course }) {
       <div className="mt-8 flex flex-wrap gap-3">
         <Magnetic>
           <Button asChild size="lg">
-            <Link href={`/contact?course=${course.accent}#enquire`}><T k="cta.enquire" /></Link>
+            <Link href={`/contact?course=${course.accent}#enquire`}>{copy['cta.enquire']}</Link>
           </Button>
         </Magnetic>
         <Button asChild size="lg" variant="whatsapp">
           <a href={buildWhatsAppLink(site.whatsapp, { course: course.accent })} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon /> <T k="cta.whatsapp" />
+            <WhatsAppIcon /> {copy['cta.whatsapp']}
           </a>
         </Button>
       </div>

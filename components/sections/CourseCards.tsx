@@ -4,14 +4,14 @@ import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/motion/Reveal'
 import { TiltCard } from '@/components/motion/TiltCard'
 import { Button } from '@/components/ui/button'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 import { courseList } from '@/content/courses'
 import { cn } from '@/lib/utils'
 
 export function CourseCards() {
   return (
     <section id="courses" aria-labelledby="courses-title" className="container-v section-v">
-      <Reveal><h2 id="courses-title" className="font-display text-3xl font-semibold md:text-5xl"><T k="home.coursesTitle" /></h2></Reveal>
+      <Reveal><h2 id="courses-title" className="font-display text-3xl font-semibold md:text-5xl">{copy['home.coursesTitle']}</h2></Reveal>
       <ul className="mt-10 grid gap-6 md:grid-cols-2">
         {courseList.map((c, i) => (
           <Reveal as="li" key={c.slug} delay={i * 100}>
@@ -32,7 +32,7 @@ export function CourseCards() {
                 <p className="mt-5 font-mono text-xs text-muted-foreground">{c.modules.length} modules</p>
                 <div className="mt-6 pt-2">
                   <Button asChild variant="ghost">
-                    <Link href={`/courses/${c.slug}`}><T k="cta.viewCourse" /> <ArrowRight aria-hidden /><span className="sr-only"> {c.shortTitle}</span></Link>
+                    <Link href={`/courses/${c.slug}`}>{copy['cta.viewCourse']} <ArrowRight aria-hidden /><span className="sr-only"> {c.shortTitle}</span></Link>
                   </Button>
                 </div>
               </div>

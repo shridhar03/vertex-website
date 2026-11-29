@@ -17,7 +17,7 @@ Students want to feel this is modern and real; parents want clarity, trust and a
 | Honest | Placeholders until real numbers exist | Invented stats, fake reviews, guaranteed placements |
 
 Rules: simple English (Class 10 reading level), one idea per sentence, address the reader as "you", numbers only when
-real. Marathi versions for key headings/CTAs, reviewed by a native speaker before launch.
+real.
 
 ## Messaging framework
 - **Core message:** Learn it. Build it. Ship it. In Satara.
@@ -51,7 +51,7 @@ the usual purple/blue gradients, and glowing code-node imagery.
 | Java accent | `#F89820` | `#B45309` |
 | WhatsApp | `#25D366` (button only, with icon) | same |
 
-**Type:** Space Grotesk (display/headings), DM Sans (body), JetBrains Mono (code, labels), Mukta (Marathi/Devanagari).
+**Type:** Space Grotesk (display/headings), DM Sans (body), JetBrains Mono (code, labels).
 Pairing from the database "Tech Startup" + "Developer Mono" entries; Nunito (the default suggestion) rejected as too
 childish for parents.
 

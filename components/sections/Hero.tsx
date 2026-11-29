@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { WhatsAppIcon } from '@/components/layout/WhatsAppIcon'
 import { Button } from '@/components/ui/button'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 import { buildWhatsAppLink } from '@/lib/enquiry/whatsapp'
 import { site } from '@/content/site'
 import { SceneTrigger } from './SceneTrigger'
@@ -15,20 +15,20 @@ export function Hero() {
       <div className="min-w-0 max-w-4xl">
         <p className="eyebrow">Technical Institute of Computer Science · Satara</p>
         <h1 id="hero-title" className="heading-mask mt-5 break-words font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-          <T k="home.heroTitle" />
+          {copy['home.heroTitle']}
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-          <T k="home.heroSub" />
+          {copy['home.heroSub']}
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Magnetic>
             <Button asChild size="lg">
-              <Link href="/contact#enquire"><T k="cta.enquire" /></Link>
+              <Link href="/contact#enquire">{copy['cta.enquire']}</Link>
             </Button>
           </Magnetic>
           <Button asChild variant="whatsapp" size="lg">
             <a href={buildWhatsAppLink(site.whatsapp)} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon aria-hidden /> <T k="cta.whatsapp" />
+              <WhatsAppIcon aria-hidden /> {copy['cta.whatsapp']}
             </a>
           </Button>
         </div>

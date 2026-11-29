@@ -1,5 +1,5 @@
 import type { Course } from '@/content/courses'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 import { Reveal } from '@/components/motion/Reveal'
 
 function Chips({ items }: { items: string[] }) {
@@ -16,7 +16,7 @@ export function Projects({ course }: { course: Course }) {
   return (
     <>
       <section aria-labelledby="projects-h" className="container-v section-v">
-        <h2 id="projects-h" className="text-h2 font-display"><T k="course.projectsTitle" /></h2>
+        <h2 id="projects-h" className="text-h2 font-display">{copy['course.projectsTitle']}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {regular.map((p, i) => (
             <Reveal key={p.title} delay={i * 80}>

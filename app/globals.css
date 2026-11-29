@@ -64,7 +64,6 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  [lang="mr"] { font-family: var(--font-deva); letter-spacing: 0; }
   :focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);

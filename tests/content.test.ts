@@ -3,7 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { courses, courseList } from '@/content/courses'
 import { site } from '@/content/site'
-import { dict, t, type I18nKey } from '@/content/i18n'
+import { copy } from '@/content/copy'
 
 describe('courses', () => {
   it('has both slugs', () => {
@@ -52,16 +52,12 @@ describe('no invented statistics in content', () => {
   })
 })
 
-describe('i18n', () => {
-  it('every key has en and mr', () => {
-    for (const k of Object.keys(dict) as I18nKey[]) {
-      expect(dict[k].en.length).toBeGreaterThan(0)
-      expect(dict[k].mr.length).toBeGreaterThan(0)
+describe('copy', () => {
+  it('every label is non-empty English text', () => {
+    for (const v of Object.values(copy)) {
+      expect(v.length).toBeGreaterThan(0)
+      expect(v).not.toMatch(/[\u0900-\u097F]/)
     }
-  })
-  it('t returns language string', () => {
-    expect(t('cta.enquire', 'en')).toBe('Enquire Now')
-    expect(t('cta.enquire', 'mr')).not.toBe('Enquire Now')
   })
 })
 

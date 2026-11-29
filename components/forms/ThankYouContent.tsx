@@ -2,7 +2,7 @@
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { WhatsAppIcon } from '@/components/layout/WhatsAppIcon'
-import { T } from '@/components/providers/lang'
+import { copy } from '@/content/copy'
 import { buildWhatsAppLink } from '@/lib/enquiry/whatsapp'
 import { site } from '@/content/site'
 
@@ -13,7 +13,7 @@ export function ThankYouContent() {
   return (
     <>
       <h1 className="font-display text-4xl md:text-5xl">
-        <T k="thanks.title" />
+        {copy['thanks.title']}
       </h1>
       {name && <p className="mt-4 text-lg text-muted-foreground">Thanks, {name}.</p>}
       <h2 className="mt-8 font-display text-2xl">What happens next</h2>
