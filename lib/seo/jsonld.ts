@@ -1,7 +1,7 @@
-import { site, isPlaceholder } from '@/content/site'
+import { site, isPlaceholder, absUrl } from '@/content/site'
 import type { Course } from '@/content/courses'
 
-const abs = (path: string) => new URL(path, site.url).toString()
+const abs = absUrl
 /** Drop placeholder values so structured data never publishes "[PHONE]" etc. */
 const real = (v: string) => (isPlaceholder(v) ? undefined : v)
 

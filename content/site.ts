@@ -30,6 +30,11 @@ export const site = {
   },
 } as const
 
+/** Absolute URL for a site path. Keeps any path in site.url (e.g. a GitHub Pages /repo prefix). */
+export function absUrl(path: string): string {
+  return site.url.replace(/\/$/, '') + (path.startsWith('/') ? path : `/${path}`)
+}
+
 export function isPlaceholder(value: string): boolean {
   return /^\[.*\]$/.test(value.trim())
 }
