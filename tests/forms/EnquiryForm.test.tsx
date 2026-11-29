@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, waitFor, cleanup } from '@testing-library/react'
+import { render, screen, waitFor, cleanup, fireEvent } from "@testing-library/react"
 import userEvent from '@testing-library/user-event'
 
 const push = vi.fn()
@@ -53,7 +53,7 @@ describe('EnquiryForm', () => {
 
   it('has a hidden honeypot that is not reachable by keyboard or assistive tech', () => {
     render(<EnquiryForm />)
-    const hp = document.querySelector('input[name="website"]') as HTMLInputElement
+    const hp = document.querySelector('input[name="vt_hp_field"]') as HTMLInputElement
     expect(hp).toHaveAttribute('tabindex', '-1')
     expect(hp).toHaveAttribute('autocomplete', 'off')
     expect(hp.closest('[aria-hidden="true"]')).not.toBeNull()
@@ -97,5 +97,19 @@ describe('EnquiryForm', () => {
     expect(wa).toHaveAttribute('href', buildWhatsAppLink(site.whatsapp, { name: 'Sridhar Patil', course: 'java' }))
     expect(push).not.toHaveBeenCalled()
     expect(screen.getByRole('button', { name: /send enquiry/i })).toBeEnabled()
+  })
+})
+
+describe('honeypot autofill (review M-4)', () => {
+  it('still submits when the browser autofills the trap; the server decides', async () => {
+    const user = userEvent.setup()
+    submit.mockResolvedValue({ ok: true })
+    render(<EnquiryForm />)
+    await fillValid(user)
+    const hp = document.querySelector('input[name="vt_hp_field"]') as HTMLInputElement
+    fireEvent.change(hp, { target: { value: 'autofilled' } })
+    await user.click(screen.getByRole('button', { name: /send enquiry/i }))
+    await waitFor(() => expect(submit).toHaveBeenCalledTimes(1))
+    expect(submit.mock.calls[0][0]).toMatchObject({ website: 'autofilled' })
   })
 })

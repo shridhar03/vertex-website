@@ -2,7 +2,7 @@
  * Enquiry validation shared by the browser form and the Supabase Edge Function.
  * Keep this file free of Node/Next imports: it is copied into supabase/functions/_shared by `npm run sync:edge`.
  */
-import { z } from 'npm:zod@4'
+import { z } from 'npm:zod@4.6.7'
 
 export const COURSES = ['python', 'java', 'not-sure'] as const
 export const BATCHES = ['morning', 'afternoon', 'evening', 'weekend'] as const

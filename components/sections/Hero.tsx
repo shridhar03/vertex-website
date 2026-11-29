@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { WhatsAppIcon } from '@/components/layout/WhatsAppIcon'
 import { Button } from '@/components/ui/button'
@@ -22,7 +23,7 @@ export function Hero() {
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Magnetic>
             <Button asChild size="lg">
-              <a href="/contact#enquire"><T k="cta.enquire" /></a>
+              <Link href="/contact#enquire"><T k="cta.enquire" /></Link>
             </Button>
           </Magnetic>
           <Button asChild variant="whatsapp" size="lg">

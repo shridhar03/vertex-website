@@ -46,7 +46,8 @@ export function EnquiryForm({ defaultCourse, compact = false, id = 'enquiry-form
   const toInput = (v: Values) => ({
     ...v,
     source: typeof window === 'undefined' ? '' : window.location.pathname + window.location.search,
-    website: trap,
+    // Honeypot is judged only by the server, so a browser that autofills it can never block a real person silently.
+    website: '',
   })
 
   function validate(v: Values) {
@@ -83,7 +84,7 @@ export function EnquiryForm({ defaultCourse, compact = false, id = 'enquiry-form
     inFlight.current = true
     setPending(true)
     setFailed(false)
-    const res = await submitEnquiry(result.data)
+    const res = await submitEnquiry({ ...result.data, website: trap })
     if (res.ok) {
       const first = result.data.name.split(/\s+/)[0]
       // Clear the form before leaving: with cacheComponents the route stays mounted (hidden) and is restored on Back,
@@ -172,7 +173,7 @@ export function EnquiryForm({ defaultCourse, compact = false, id = 'enquiry-form
 
       {/* Honeypot: real users never see or reach this. */}
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+        <input type="text" name="vt_hp_field" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
       </div>
 
       <div className={cn('flex flex-col gap-3', !compact && 'md:col-span-2')}>

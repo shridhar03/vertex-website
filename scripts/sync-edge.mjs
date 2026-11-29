@@ -8,7 +8,7 @@ const src = path.join(root, 'lib/enquiry/schema.ts')
 const dest = path.join(root, 'supabase/functions/_shared/schema.ts')
 
 export function transformSchema(source) {
-  return source.replace(/from 'zod'/g, "from 'npm:zod@4'")
+  return source.replace(/from 'zod'/g, "from 'npm:zod@4.6.7'")
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
