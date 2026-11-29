@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
+
+/* Tailwind theme mapped to semantic tokens (shadcn names kept for component compatibility) */
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-text);
+  --color-muted: var(--color-surface-raised);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-signal: var(--color-signal);
+  --color-border: var(--color-border);
+  --color-input: var(--input-border);
+  --color-ring: var(--color-ring);
+  --color-destructive: var(--color-danger);
+  --color-python: var(--color-accent-python);
+  --color-java: var(--color-accent-java);
+  --color-wa: var(--wa-green);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --text-display: var(--text-5xl);
+  --text-h1: var(--text-4xl);
+  --text-h2: var(--text-3xl);
+  --text-h3: var(--text-2xl);
+
+  --ease-out-expo: var(--ease-out);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  [lang="mr"] { font-family: var(--font-deva); letter-spacing: 0; }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+  }
+  ::selection { background: var(--color-primary); color: var(--color-on-primary); }
+}
+
+@layer components {
+  .container-v {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+  .section-v {
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+  .eyebrow {
+    font-family: var(--font-code);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-signal-text);
+  }
+  /* Gradient-mask heading: text fades from full to muted along the line */
+  .heading-mask {
+    background: linear-gradient(100deg, var(--color-text) 30%, var(--color-text-muted) 70%, var(--color-text) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: color-mix(in oklab, var(--color-surface) 70%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--color-border);
+  }
+  .placeholder-tag {
+    font-family: var(--font-code);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.125rem 0.5rem;
+  }
+}
+
+/* Route + shared-element view transitions (React <ViewTransition>) */
+::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+::view-transition-image-pair(.morph) { animation-name: vt-blur; }
+@keyframes vt-blur { 35% { filter: blur(4px); } }
+
+::view-transition-old(.curtain) { animation: 380ms var(--ease-in-out) both vt-fade-out; }
+::view-transition-new(.curtain) { animation: 620ms var(--ease-out) both vt-curtain-in; }
+@keyframes vt-fade-out { to { opacity: 0; transform: scale(0.985); } }
+@keyframes vt-curtain-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

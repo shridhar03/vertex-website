@@ -1,0 +1,153 @@
+/* Vertex Technologies design tokens
+   Layer 1 primitive → Layer 2 semantic → Layer 3 component.
+   Dark is the default theme; [data-theme="light"] overrides the semantic layer only. */
+
+:root {
+  /* ── Layer 1: primitives ───────────────────────────── */
+  --ink-950: #05070d;
+  --ink-900: #0a0e1a;
+  --ink-850: #0f1424;
+  --ink-800: #161c2e;
+  --ink-700: #232b42;
+  --ink-600: #3a4360;
+  --ink-500: #4a5372;
+  --ink-400: #8c95ae;
+  --ink-300: #b4bbcd;
+  --ink-100: #e6e9f2;
+  --ink-50: #f5f7fb;
+  --white: #ffffff;
+
+  --volt-300: #d9fa6e;
+  --volt-400: #c6f432;
+  --volt-500: #a8d61a;
+  --volt-800: #3f5600;
+
+  --cyan-300: #7fe6fa;
+  --cyan-400: #3dd6f5;
+  --cyan-700: #0e7490;
+
+  --py-yellow: #ffd43b;
+  --py-blue: #3776ab;
+  --py-blue-dark: #2b5f8c;
+  --java-orange: #f89820;
+  --java-orange-dark: #b45309;
+
+  --red-400: #f87171;
+  --red-700: #b91c1c;
+  --wa-green: #25d366;
+  --wa-ink: #04220f;
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-code: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-deva: var(--font-mukta), "Mukta", "Noto Sans Devanagari", sans-serif;
+
+  /* spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* type scale: fluid, 360px → 1440px */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);
+  --text-5xl: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 2rem;
+  --radius-full: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 600ms;
+
+  /* ── Layer 2: semantic (dark default) ───────────────── */
+  --color-bg: var(--ink-950);
+  --color-surface: var(--ink-900);
+  --color-surface-raised: var(--ink-850);
+  --color-border: var(--ink-700);
+  --color-border-strong: var(--ink-600);
+  --color-text: var(--ink-50);
+  --color-text-muted: var(--ink-400);
+  --color-primary: var(--volt-400);
+  --color-primary-hover: var(--volt-300);
+  --color-on-primary: var(--ink-950);
+  --color-signal: var(--cyan-400);
+  --color-signal-text: var(--cyan-400);
+  --color-accent-python: var(--py-yellow);
+  --color-accent-python-text: var(--py-yellow);
+  --color-accent-java: var(--java-orange);
+  --color-accent-java-text: var(--java-orange);
+  --color-danger: var(--red-400);
+  --color-ring: var(--volt-400);
+  --color-glow: rgb(198 244 50 / 0.35);
+  --color-scrim: rgb(5 7 13 / 0.72);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+
+  /* ── Layer 3: component ─────────────────────────────── */
+  --button-primary-bg: var(--color-primary);
+  --button-primary-bg-hover: var(--color-primary-hover);
+  --button-primary-fg: var(--color-on-primary);
+  --button-ghost-border: var(--color-border-strong);
+  --button-wa-bg: var(--wa-green);
+  --button-wa-fg: var(--wa-ink);
+  --button-height: 3rem;
+  --button-radius: var(--radius-full);
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-5);
+  --input-bg: var(--color-surface-raised);
+  --input-border: var(--color-border-strong);
+  --input-height: 3rem;
+  --input-radius: var(--radius-md);
+  --header-bg: rgb(5 7 13 / 0.6);
+  --header-height: 4rem;
+  --sticky-bar-bg: rgb(10 14 26 / 0.92);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-ring);
+}
+
+[data-theme="light"] {
+  --color-bg: var(--ink-50);
+  --color-surface: var(--white);
+  --color-surface-raised: var(--white);
+  --color-border: var(--ink-100);
+  --color-border-strong: var(--ink-300);
+  --color-text: var(--ink-950);
+  --color-text-muted: var(--ink-500);
+  --color-primary: var(--volt-400);
+  --color-primary-hover: var(--volt-500);
+  --color-on-primary: var(--ink-950);
+  --color-signal: var(--cyan-700);
+  --color-signal-text: var(--cyan-700);
+  --color-accent-python: var(--py-blue);
+  --color-accent-python-text: var(--py-blue-dark);
+  --color-accent-java: var(--java-orange);
+  --color-accent-java-text: var(--java-orange-dark);
+  --color-danger: var(--red-700);
+  --color-ring: var(--ink-950);
+  --color-glow: rgb(63 86 0 / 0.18);
+  --color-scrim: rgb(245 247 251 / 0.8);
+  --shadow-card: 0 1px 2px rgb(5 7 13 / 0.06), 0 20px 40px -24px rgb(5 7 13 / 0.18);
+  --header-bg: rgb(245 247 251 / 0.75);
+  --sticky-bar-bg: rgb(255 255 255 / 0.95);
+}

@@ -1,0 +1,32 @@
+/**
+ * Institute details. Every bracketed value is a placeholder the Vertex team must replace before launch.
+ * This is the ONLY file that holds contact placeholders.
+ */
+export const site = {
+  name: 'Vertex Technologies',
+  legalName: 'Vertex Technologies – Technical Institute of Computer Science',
+  tagline: 'From first line of code to first deploy.',
+  description:
+    'Python Full Stack and Java Full Stack courses in Satara, Maharashtra. Learn, build real projects and work on live projects in a team.',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+  address: '[ADDRESS]',
+  locality: 'Satara',
+  region: 'Maharashtra',
+  postalCode: '[PIN CODE]',
+  country: 'IN',
+  phone: '[PHONE]',
+  whatsapp: '[WHATSAPP NUMBER]',
+  email: '[EMAIL]',
+  hours: '[OPENING HOURS]',
+  /** Google Maps "Embed a map" src URL. Empty until the team adds it. */
+  mapsEmbedUrl: '',
+  social: {
+    instagram: '[INSTAGRAM URL]',
+    facebook: '[FACEBOOK URL]',
+    youtube: '[YOUTUBE URL]',
+  },
+} as const
+
+export function isPlaceholder(value: string): boolean {
+  return /^\[.*\]$/.test(value.trim())
+}
