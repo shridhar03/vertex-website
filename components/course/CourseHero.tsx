@@ -27,7 +27,7 @@ export function CourseHero({ course }: { course: Course }) {
     <section className="container-v pt-28 pb-16 md:pt-36 md:pb-24">
       <p className={cn('eyebrow', accentText)}>{course.kicker}</p>
       <ViewTransition name={`course-${course.slug}`} share="morph" default="none">
-        <h1 className="mt-4 max-w-4xl font-display text-h1">{course.title}</h1>
+        <h1 className="mt-4 max-w-4xl font-display uppercase text-h1">{course.title}</h1>
       </ViewTransition>
       <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{course.heroLine}</p>
       <div className="mt-8 flex flex-wrap gap-3">

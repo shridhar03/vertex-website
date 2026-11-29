@@ -11,7 +11,7 @@ const steps = [
 export function LearningPath() {
   return (
     <section aria-labelledby="path-title" className="container-v section-v">
-      <Reveal><h2 id="path-title" className="font-display text-3xl font-semibold md:text-5xl">{copy['home.pathTitle']}</h2></Reveal>
+      <Reveal><h2 id="path-title" className="font-display uppercase text-3xl md:text-5xl">{copy['home.pathTitle']}</h2></Reveal>
       <ol className="mt-10 grid gap-4 md:grid-cols-4">
         {steps.map((s, i) => (
           <Reveal as="li" key={s.n} delay={i * 80}>

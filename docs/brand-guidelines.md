@@ -33,7 +33,7 @@ real.
 
 ## Visual identity
 **Logo concept:** a "V" drawn as two graph edges meeting at a single glowing node (the vertex). The node is the volt
-accent; the edges are ink/white. Wordmark "VERTEX" in Space Grotesk 600, tracking +4%, "TECHNOLOGIES" small caps beneath.
+accent; the edges are ink/white. Wordmark "VERTEX" in Bricolage Grotesque 600, tracking +4%, "TECHNOLOGIES" small caps beneath.
 Works as a single node mark for favicon.
 
 **Style:** Dark Mode (OLED) base from the UI/UX Pro Max database, made distinctive with an acid "volt" accent instead of
@@ -51,7 +51,7 @@ the usual purple/blue gradients, and glowing code-node imagery.
 | Java accent | `#F89820` | `#B45309` |
 | WhatsApp | `#25D366` (button only, with icon) | same |
 
-**Type:** Space Grotesk (display/headings), DM Sans (body), JetBrains Mono (code, labels).
+**Type:** matches the owner's portfolio. Anton (h1/h2, uppercase, weight 400), Bricolage Grotesque (h3/h4, card titles, wordmark), Geist (body), Geist Mono (labels, code).
 Pairing from the database "Tech Startup" + "Developer Mono" entries; Nunito (the default suggestion) rejected as too
 childish for parents.
 

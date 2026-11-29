@@ -12,7 +12,7 @@ const items = [
 export function LiveProject() {
   return (
     <section aria-labelledby="live-title" className="container-v section-v">
-      <div id="live-title"><SplitReveal text="Work like a real software team" className="font-display text-3xl font-semibold md:text-5xl" /></div>
+      <div id="live-title"><SplitReveal text="Work like a real software team" className="font-display uppercase text-3xl md:text-5xl" /></div>
       <p className="mt-4 max-w-2xl text-muted-foreground">In the live project you join a small team and follow the same workflow companies use.</p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
         {items.map((it, i) => (

@@ -10,7 +10,7 @@ export function Fees({ course }: { course: Course }) {
     <section aria-labelledby="fees-h" className="container-v section-v">
       <div className="flex flex-col gap-6 rounded-[var(--card-radius)] border border-border bg-card p-8 shadow-[var(--shadow-card)] md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 id="fees-h" className="text-h2 font-display">Fees</h2>
+          <h2 id="fees-h" className="text-h2 font-display uppercase">Fees</h2>
           <p className={cn('mt-4 text-2xl font-medium', isPlaceholder(course.fees) && 'placeholder-tag inline-block text-base')}>{course.fees}</p>
           <p className="mt-3 text-muted-foreground">
             Instalment options: <span className="placeholder-tag">[INSTALMENT DETAILS]</span>

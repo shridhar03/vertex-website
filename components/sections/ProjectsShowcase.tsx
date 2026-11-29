@@ -7,7 +7,7 @@ export function ProjectsShowcase() {
   const items = courseList.flatMap((c) => c.projects.filter((p) => p.kind !== 'live').map((p) => ({ ...p, course: c })))
   return (
     <section aria-labelledby="projects-title" className="container-v section-v">
-      <div id="projects-title"><SplitReveal text="Projects you will build" className="font-display text-3xl font-semibold md:text-5xl" /></div>
+      <div id="projects-title"><SplitReveal text="Projects you will build" className="font-display uppercase text-3xl md:text-5xl" /></div>
       <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {items.map((p, i) => (
           <Reveal as="li" key={`${p.course.slug}-${p.label}`} delay={(i % 3) * 80}>

@@ -13,7 +13,7 @@ const pillars = [
 export function WhyVertex() {
   return (
     <section aria-labelledby="why-title" className="container-v section-v">
-      <Reveal><h2 id="why-title" className="font-display text-3xl font-semibold md:text-5xl">{copy['home.whyTitle']}</h2></Reveal>
+      <Reveal><h2 id="why-title" className="font-display uppercase text-3xl md:text-5xl">{copy['home.whyTitle']}</h2></Reveal>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {pillars.map((p, i) => (
           <Reveal as="li" key={p.title} delay={i * 80}>

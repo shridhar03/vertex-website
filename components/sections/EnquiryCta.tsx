@@ -11,7 +11,7 @@ export function EnquiryCta() {
     <section aria-labelledby="cta-title" className="container-v section-v">
       <Reveal>
         <div className="glass rounded-[var(--card-radius)] p-8 text-center md:p-16">
-          <h2 id="cta-title" className="font-display text-4xl font-semibold md:text-6xl">{copy['enquiry.title']}</h2>
+          <h2 id="cta-title" className="font-display uppercase text-4xl md:text-6xl">{copy['enquiry.title']}</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">{copy['enquiry.sub']}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg"><Link href="/contact#enquire">{copy['cta.enquire']}</Link></Button>

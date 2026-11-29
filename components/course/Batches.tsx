@@ -10,7 +10,7 @@ export function Batches({ course }: { course: Course }) {
   ]
   return (
     <section aria-labelledby="batches-h" className="container-v section-v">
-      <h2 id="batches-h" className="text-h2 font-display">Duration, batches and mode</h2>
+      <h2 id="batches-h" className="text-h2 font-display uppercase">Duration, batches and mode</h2>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {items.map((i) => (
           <div key={i.label} className="rounded-[var(--card-radius)] border border-border bg-card p-6 shadow-[var(--shadow-card)]">

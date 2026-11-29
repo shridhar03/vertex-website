@@ -51,14 +51,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <Tools course={course} />
       <Projects course={course} />
       <section aria-labelledby="roadmap-h" className="container-v section-v">
-        <h2 id="roadmap-h" className="text-h2 font-display">2 Mini Projects + 1 Major Project + Live Project</h2>
+        <h2 id="roadmap-h" className="text-h2 font-display uppercase">2 Mini Projects + 1 Major Project + Live Project</h2>
         <div className="mt-10"><Roadmap course={course} /></div>
       </section>
       <Batches course={course} />
       <Fees course={course} />
       <CertificatePreview course={course} />
       <section aria-labelledby="faq-h" className="container-v section-v">
-        <h2 id="faq-h" className="mb-8 text-h2 font-display">Frequently asked questions</h2>
+        <h2 id="faq-h" className="mb-8 text-h2 font-display uppercase">Frequently asked questions</h2>
         <Faq items={course.faq} idPrefix={slug} />
       </section>
       <ClosingCta course={course} />

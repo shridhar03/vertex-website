@@ -14,7 +14,7 @@ export function Hero() {
       <SceneTrigger scene="vertex" initial />
       <div className="min-w-0 max-w-4xl">
         <p className="eyebrow">Technical Institute of Computer Science · Satara</p>
-        <h1 id="hero-title" className="heading-mask mt-5 break-words font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
+        <h1 id="hero-title" className="heading-mask mt-5 break-words font-display uppercase text-5xl leading-[0.92] sm:text-6xl md:text-7xl lg:text-8xl">
           {copy['home.heroTitle']}
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">

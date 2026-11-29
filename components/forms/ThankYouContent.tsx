@@ -12,11 +12,11 @@ export function ThankYouContent() {
   const course = sp.get('course')
   return (
     <>
-      <h1 className="font-display text-4xl md:text-5xl">
+      <h1 className="font-display uppercase text-4xl md:text-5xl">
         {copy['thanks.title']}
       </h1>
       {name && <p className="mt-4 text-lg text-muted-foreground">Thanks, {name}.</p>}
-      <h2 className="mt-8 font-display text-2xl">What happens next</h2>
+      <h2 className="mt-8 font-display uppercase text-2xl">What happens next</h2>
       <p className="mt-2 text-muted-foreground">
         Our team will call you back during {site.hours}. Keep your phone nearby.
       </p>

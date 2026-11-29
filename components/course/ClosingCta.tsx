@@ -11,7 +11,7 @@ export function ClosingCta({ course }: { course: Course }) {
   return (
     <section aria-labelledby="cta-h" className="container-v section-v">
       <div className="glass rounded-[var(--card-radius)] p-8 text-center md:p-14">
-        <h2 id="cta-h" className="text-h2 font-display">Ready to start {course.shortTitle}?</h2>
+        <h2 id="cta-h" className="text-h2 font-display uppercase">Ready to start {course.shortTitle}?</h2>
         <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Send an enquiry and we will help you pick a batch.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Magnetic>

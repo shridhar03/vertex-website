@@ -23,7 +23,7 @@ export default function ContactPage() {
       <UseScene scene="calm" />
       <section className="container-v section-v pt-28 md:pt-36">
         <p className="eyebrow">Admissions</p>
-        <h1 className="mt-3 font-display text-4xl md:text-5xl">Admissions &amp; Contact</h1>
+        <h1 className="mt-3 font-display uppercase text-4xl md:text-5xl">Admissions &amp; Contact</h1>
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Tell us a little about yourself and our team will call you back. Prefer to talk right now? Call or message us.
         </p>
@@ -31,7 +31,7 @@ export default function ContactPage() {
 
       <section id="enquire" aria-labelledby="enquire-title" className="container-v pb-16 scroll-mt-28">
         <div className={card}>
-          <h2 id="enquire-title" className="mb-6 font-display text-2xl">Start your enquiry</h2>
+          <h2 id="enquire-title" className="mb-6 font-display uppercase text-2xl">Start your enquiry</h2>
           <Suspense fallback={<div className="min-h-96" aria-hidden />}>
             <ContactEnquiry />
           </Suspense>
@@ -39,7 +39,7 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="reach-title" className="container-v pb-16">
-        <h2 id="reach-title" className="mb-6 font-display text-2xl">Reach us directly</h2>
+        <h2 id="reach-title" className="mb-6 font-display uppercase text-2xl">Reach us directly</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className={card}>
             <Phone aria-hidden className="mb-3 size-6 text-primary" />

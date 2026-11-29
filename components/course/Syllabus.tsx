@@ -36,7 +36,7 @@ export function Syllabus({ course }: { course: Course }) {
 
   return (
     <section aria-labelledby="syllabus-h" className="container-v section-v">
-      <h2 id="syllabus-h" className="text-h2 font-display">{copy['course.syllabusTitle']}</h2>
+      <h2 id="syllabus-h" className="text-h2 font-display uppercase">{copy['course.syllabusTitle']}</h2>
       <div ref={root} style={{ '--p': 1 } as React.CSSProperties} className="relative mt-8 grid grid-cols-[1.5rem_1fr] gap-4 md:gap-8">
         <div aria-hidden className="relative">
           <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-border" />

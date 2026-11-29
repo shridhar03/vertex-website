@@ -18,7 +18,7 @@ export function Logo({ className }: { className?: string }) {
     <span className={cn('inline-flex items-center gap-2.5', className)}>
       <LogoMark />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.05rem] font-semibold tracking-[0.04em]">VERTEX</span>
+        <span className="font-heading text-[1.05rem] font-semibold tracking-[0.04em]">VERTEX</span>
         <span className="font-mono text-[0.58rem] tracking-[0.2em] text-muted-foreground">TECHNOLOGIES</span>
       </span>
     </span>

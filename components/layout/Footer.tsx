@@ -16,7 +16,7 @@ export async function Footer() {
         <div className="space-y-4">
           <Logo />
           <p className="max-w-xs text-sm text-muted-foreground">{site.legalName}, {site.locality}, {site.region}.</p>
-          <p className="font-display text-lg">{site.tagline}</p>
+          <p className="font-heading text-lg">{site.tagline}</p>
         </div>
         <div>
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Courses</h2>

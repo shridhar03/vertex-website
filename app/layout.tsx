@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { ViewTransition } from 'react'
-import { DM_Sans, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
+import { Anton, Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers/Providers'
 import { Header } from '@/components/layout/Header'
@@ -14,9 +14,11 @@ import { site } from '@/content/site'
 import { JsonLd } from '@/components/shared/JsonLd'
 import { orgJsonLd } from '@/lib/seo/jsonld'
 
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' })
-const body = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' })
-const code = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap', preload: false })
+// Typography matches the owner's portfolio: Anton (display), Bricolage Grotesque (headings), Geist (body), Geist Mono (labels).
+const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton', display: 'swap' })
+const heading = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' })
+const body = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
+const code = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', preload: false })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${body.variable} ${code.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${heading.variable} ${body.variable} ${code.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
         <JsonLd data={orgJsonLd()} />
         <Providers>

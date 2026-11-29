@@ -37,9 +37,10 @@
   --wa-green: #25d366;
   --wa-ink: #04220f;
 
-  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
-  --font-body: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  --font-code: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-display: var(--font-anton), "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-heading: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-code: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
 
   /* spacing: 4px base */
   --space-1: 0.25rem;

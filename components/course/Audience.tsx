@@ -4,7 +4,7 @@ import { Reveal } from '@/components/motion/Reveal'
 export function Audience({ course }: { course: Course }) {
   return (
     <section aria-labelledby="audience-h" className="container-v section-v">
-      <h2 id="audience-h" className="text-h2 font-display">Who it&rsquo;s for</h2>
+      <h2 id="audience-h" className="text-h2 font-display uppercase">Who it&rsquo;s for</h2>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {course.audience.map((a, i) => (
           <Reveal key={a.title} delay={i * 80}>

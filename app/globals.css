@@ -23,6 +23,7 @@
   --color-wa: var(--wa-green);
 
   --font-display: var(--font-display);
+  --font-heading: var(--font-heading);
   --font-sans: var(--font-body);
   --font-mono: var(--font-code);
 
@@ -57,10 +58,18 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 {
+  h1, h2 {
     font-family: var(--font-display);
-    line-height: var(--leading-tight);
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+  h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }

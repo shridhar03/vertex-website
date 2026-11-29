@@ -16,7 +16,7 @@ export function Projects({ course }: { course: Course }) {
   return (
     <>
       <section aria-labelledby="projects-h" className="container-v section-v">
-        <h2 id="projects-h" className="text-h2 font-display">{copy['course.projectsTitle']}</h2>
+        <h2 id="projects-h" className="text-h2 font-display uppercase">{copy['course.projectsTitle']}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {regular.map((p, i) => (
             <Reveal key={p.title} delay={i * 80}>
@@ -34,7 +34,7 @@ export function Projects({ course }: { course: Course }) {
         <section aria-labelledby="live-h" className="container-v section-v">
           <div className="rounded-[var(--card-radius)] border border-primary bg-card p-8 shadow-[0_0_48px_var(--color-glow)] md:p-12">
             <p className="eyebrow">{live.label}</p>
-            <h2 id="live-h" className="mt-3 text-h2 font-display">{live.title}</h2>
+            <h2 id="live-h" className="mt-3 text-h2 font-display uppercase">{live.title}</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{live.summary}</p>
             <Chips items={live.stack} />
           </div>

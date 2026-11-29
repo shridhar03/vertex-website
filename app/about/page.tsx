@@ -25,14 +25,14 @@ export default function AboutPage() {
     <>
       <SceneSetter id="calm" />
       <section className="container-v pt-28 pb-12 md:pt-36">
-        <h1 className="font-display text-h1">About Vertex Technologies</h1>
+        <h1 className="font-display uppercase text-h1">About Vertex Technologies</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
           A technical institute of computer science in Satara that takes students from their first line of code to a deployed, team-built product.
         </p>
       </section>
 
       <section aria-labelledby="story-h" className="container-v section-v">
-        <h2 id="story-h" className="text-h2 font-display">Our story</h2>
+        <h2 id="story-h" className="text-h2 font-display uppercase">Our story</h2>
         <p className="mt-4 max-w-3xl text-muted-foreground">
           Our promise is practical, project-first training: 2 mini projects, 1 major project and live-project experience, taught locally in Satara.
         </p>
@@ -40,7 +40,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="campus-h" className="container-v section-v">
-        <h2 id="campus-h" className="text-h2 font-display">Satara campus</h2>
+        <h2 id="campus-h" className="text-h2 font-display uppercase">Satara campus</h2>
         <p className="mt-4 text-muted-foreground">{site.address}, {site.locality}, {site.region}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {[0, 1].map((i) => (
@@ -52,7 +52,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="lab-h" className="container-v section-v">
-        <h2 id="lab-h" className="text-h2 font-display">Lab facilities</h2>
+        <h2 id="lab-h" className="text-h2 font-display uppercase">Lab facilities</h2>
         <ul className="mt-8 grid gap-3 md:grid-cols-2">
           <li className="rounded-[var(--card-radius)] border border-border bg-card p-4">Hands-on lab sessions</li>
           <li className="rounded-[var(--card-radius)] border border-border bg-card p-4">Project work in teams</li>
@@ -62,7 +62,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="teach-h" className="container-v section-v">
-        <h2 id="teach-h" className="text-h2 font-display">How we teach</h2>
+        <h2 id="teach-h" className="text-h2 font-display uppercase">How we teach</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-4">
           {steps.map(([t, d], i) => (
             <Reveal key={t} as="li" delay={i * 80}>
@@ -78,7 +78,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="about-cta-h" className="container-v section-v">
         <div className="glass rounded-[var(--card-radius)] p-8 text-center md:p-14">
-          <h2 id="about-cta-h" className="text-h2 font-display">Visit us or send an enquiry</h2>
+          <h2 id="about-cta-h" className="text-h2 font-display uppercase">Visit us or send an enquiry</h2>
           <div className="mt-8 flex justify-center">
             <Button asChild size="lg"><Link href="/contact#enquire">Enquire Now</Link></Button>
           </div>

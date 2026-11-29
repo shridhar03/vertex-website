@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 export function CourseCards() {
   return (
     <section id="courses" aria-labelledby="courses-title" className="container-v section-v">
-      <Reveal><h2 id="courses-title" className="font-display text-3xl font-semibold md:text-5xl">{copy['home.coursesTitle']}</h2></Reveal>
+      <Reveal><h2 id="courses-title" className="font-display uppercase text-3xl md:text-5xl">{copy['home.coursesTitle']}</h2></Reveal>
       <ul className="mt-10 grid gap-6 md:grid-cols-2">
         {courseList.map((c, i) => (
           <Reveal as="li" key={c.slug} delay={i * 100}>
@@ -20,7 +20,7 @@ export function CourseCards() {
                 <ViewTransition name={`course-${c.slug}`} share="morph" default="none">
                   <div>
                     <p className={cn('eyebrow', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.kicker}</p>
-                    <h3 className={cn('mt-3 font-display text-3xl font-semibold', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.shortTitle}</h3>
+                    <h3 className={cn('mt-3 font-heading text-3xl font-semibold', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.shortTitle}</h3>
                   </div>
                 </ViewTransition>
                 <p className="mt-4 text-muted-foreground">{c.heroLine}</p>
