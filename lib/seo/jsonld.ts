@@ -26,6 +26,12 @@ export function orgJsonLd() {
       postalCode: real(site.postalCode),
       addressCountry: site.country,
     },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '20:00',
+    },
     areaServed: { '@type': 'City', name: 'Satara' },
     sameAs: Object.values(site.social).filter((s) => !isPlaceholder(s)),
   }
@@ -41,6 +47,10 @@ export function courseJsonLd(course: Course) {
     inLanguage: 'en-IN',
     provider: { '@type': 'EducationalOrganization', name: site.name, '@id': abs('/#org'), url: abs('/') },
     teaches: course.outcomes,
+    offers: [
+      { '@type': 'Offer', category: 'Paid', price: course.pricing.oneTime, priceCurrency: 'INR', description: 'One-time payment' },
+      { '@type': 'Offer', category: 'Paid', price: course.pricing.monthly * course.pricing.months, priceCurrency: 'INR', description: `₹${course.pricing.monthly.toLocaleString('en-IN')} a month for ${course.pricing.months} months` },
+    ],
     syllabusSections: course.modules.map((m) => ({ '@type': 'Syllabus', name: m.title, description: m.topics.join(', ') })),
     hasCourseInstance: {
       '@type': 'CourseInstance',

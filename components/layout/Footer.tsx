@@ -39,7 +39,7 @@ export async function Footer() {
             <p>{site.address}, {site.locality}, {site.region} {site.postalCode}</p>
             <p>Phone: {site.phone}</p>
             <p>Email: {site.email}</p>
-            <p>Hours: {site.hours}</p>
+            <p>Hours: {site.days}, {site.hours}</p>
           </address>
         </div>
       </div>

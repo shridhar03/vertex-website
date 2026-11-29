@@ -42,8 +42,12 @@ export function CourseHero({ course }: { course: Course }) {
           </a>
         </Button>
       </div>
-      <dl className="mt-12 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
+      <p className="mt-6 inline-flex rounded-full border border-primary/60 bg-primary/10 px-4 py-2 text-sm font-medium">
+        Launch offer:&nbsp;<span className="text-primary">{site.launchOffer.text}</span>
+      </p>
+      <dl className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
         <Fact label="Duration" value={course.duration} />
+        <Fact label="Fees from" value={`₹${course.pricing.oneTime.toLocaleString('en-IN')}`} />
         <Fact label="Batches" value={course.batches} />
         <Fact label="Mode" value={course.mode} />
       </dl>

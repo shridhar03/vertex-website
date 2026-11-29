@@ -41,6 +41,8 @@ export interface Course {
   batches: string
   mode: string
   fees: string
+  /** Fees in rupees. Paying monthly runs for `months` months; paying once costs `oneTime`. */
+  pricing: { monthly: number; months: number; oneTime: number }
   faq: Faq[]
 }
 
@@ -64,7 +66,7 @@ const sharedFaq: Faq[] = [
   },
   {
     q: 'How long is the course and what are the fees?',
-    a: 'Duration: [COURSE DURATION]. Fees: [FEES]. Ask us about instalment options when you enquire.',
+    a: 'Both courses run for 3 months. Python Full Stack is ₹4,000 paid at once or ₹1,500 a month (₹4,500 in total). Java Full Stack is ₹5,000 paid at once or ₹2,000 a month (₹6,000 in total). The first 10 students get ₹1,000 off.',
   },
   {
     q: 'Will I get a certificate?',
@@ -140,10 +142,11 @@ export const courses: Record<CourseSlug, Course> = {
       },
       liveProject(['Python', 'React']),
     ],
-    duration: '[COURSE DURATION]',
+    duration: '3 months',
     batches: '[BATCH TIMINGS]',
     mode: '[ONLINE / OFFLINE / BOTH]',
-    fees: '[FEES]',
+    fees: '₹4,000 paid at once, or ₹1,500 a month for 3 months (₹4,500)',
+    pricing: { monthly: 1500, months: 3, oneTime: 4000 },
     faq: [
       { q: 'Why Python for full stack?', a: 'Python is readable for beginners and widely used for web back ends, automation and data work, so the skills carry over to many roles.' },
       ...sharedFaq,
@@ -210,10 +213,11 @@ export const courses: Record<CourseSlug, Course> = {
       },
       liveProject(['Java', 'Spring Boot']),
     ],
-    duration: '[COURSE DURATION]',
+    duration: '3 months',
     batches: '[BATCH TIMINGS]',
     mode: '[ONLINE / OFFLINE / BOTH]',
-    fees: '[FEES]',
+    fees: '₹5,000 paid at once, or ₹2,000 a month for 3 months (₹6,000)',
+    pricing: { monthly: 2000, months: 3, oneTime: 5000 },
     faq: [
       { q: 'Why Java for full stack?', a: 'Java and Spring Boot are widely used for enterprise and banking software, and the strong typing builds good engineering habits.' },
       ...sharedFaq,

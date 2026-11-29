@@ -26,9 +26,16 @@ describe('courses', () => {
     expect(m[10].title).toBe('Deployment')
   })
   it.each(courseList)('$slug keeps placeholders for unknown facts', (c) => {
-    expect(c.duration).toBe('[COURSE DURATION]')
-    expect(c.fees).toBe('[FEES]')
     expect(c.batches).toBe('[BATCH TIMINGS]')
+  })
+  it('uses the real fees from the institute', () => {
+    expect(courses['python-full-stack'].pricing).toEqual({ monthly: 1500, months: 3, oneTime: 4000 })
+    expect(courses['java-full-stack'].pricing).toEqual({ monthly: 2000, months: 3, oneTime: 5000 })
+    for (const c of courseList) {
+      expect(c.duration).toBe('3 months')
+      expect(c.pricing.oneTime).toBeLessThan(c.pricing.monthly * c.pricing.months)
+    }
+    expect(site.launchOffer).toMatchObject({ amount: 1000, seats: 10 })
   })
   it.each(courseList)('$slug has SEO title for Satara', (c) => {
     expect(c.seoTitle).toMatch(/Full Stack Course in Satara \| Vertex Technologies$/)
@@ -51,7 +58,8 @@ describe('no invented statistics in content', () => {
   const dir = path.resolve(__dirname, '../content')
   const files = readdirSync(dir).filter((f) => f.endsWith('.ts'))
   it.each(files)('%s has no stat-like claims', (f) => {
-    const src = readFileSync(path.join(dir, f), 'utf8')
+    // "first 10 students" is the institute's own launch offer (supplied by the owner), not a claim.
+    const src = readFileSync(path.join(dir, f), 'utf8').replace(/first 10 students/gi, '')
     expect(src).not.toMatch(/\d+\s*%|\d+\+?\s*(students|placements|placed|LPA|alumni|companies|reviews)/i)
   })
 })

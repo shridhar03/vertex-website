@@ -40,8 +40,8 @@ const roadmap = (fs: number, accent: string) =>
     .join('')}</div>`
 
 const courses = {
-  python: { name: 'Python Full Stack', accent: C.py, stack: ['Python', 'React', 'Django REST', 'PostgreSQL', 'Git', 'Deploy'], seed: 41 },
-  java: { name: 'Java Full Stack', accent: C.java, stack: ['Core Java', 'Spring Boot', 'Hibernate', 'React', 'MySQL', 'Deploy'], seed: 53 },
+  python: { name: 'Python Full Stack', fee: '₹4,000', accent: C.py, stack: ['Python', 'React', 'Django REST', 'PostgreSQL', 'Git', 'Deploy'], seed: 41 },
+  java: { name: 'Java Full Stack', fee: '₹5,000', accent: C.java, stack: ['Core Java', 'Spring Boot', 'Hibernate', 'React', 'MySQL', 'Deploy'], seed: 53 },
 } as const
 
 type Asset = { file: string; w: number; h: number; html: string; pdf?: { format: 'A4' | 'A3' } }
@@ -57,6 +57,7 @@ for (const [key, c] of Object.entries(courses)) {
       <h1 style="font-size:132px;margin-top:22px">${c.name.replace(' ', '<br>')}</h1>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">${c.stack.map((s) => `<span class="chip" style="font-size:24px;padding:8px 18px">${s}</span>`).join('')}</div>
       <p style="font-size:32px;color:#c7ccda;margin-top:34px;max-width:860px">Build 2 mini projects, 1 major project and work on a live project in a team.</p>
+      <p style="font-size:30px;margin-top:26px">3 months · from <b>${c.fee}</b> · <span style="color:${C.volt}">₹1,000 off for the first 10 students</span></p>
       <div style="display:flex;gap:18px;margin-top:44px;align-items:center"><span class="cta" style="font-size:32px;padding:22px 40px">Enquire Now</span><span style="font-size:28px">WhatsApp <span>+91 70572 62648</span></span></div></div>`, c.seed, c.accent),
   })
   assets.push({
@@ -66,6 +67,8 @@ for (const [key, c] of Object.entries(courses)) {
       <div><p class="eyebrow" style="font-size:28px;color:${c.accent}">Admissions open</p>
       <h1 style="font-size:150px;margin-top:24px">${c.name.replace(' ', '<br>')}</h1>
       <p style="font-family:'Geist Mono';font-size:30px;color:#c7ccda;margin-top:36px;line-height:1.6">${c.stack.join(' · ')}</p>
+      <p style="font-size:34px;margin-top:40px">3 months · from <b>${c.fee}</b></p>
+      <p style="font-size:34px;margin-top:12px;color:${C.volt}">₹1,000 off for the first 10 students</p>
       <div style="margin-top:60px">${roadmap(30, c.accent)}</div>
       <div style="display:flex;flex-direction:column;gap:20px;margin-top:70px;align-items:flex-start"><span class="cta" style="font-size:36px;padding:26px 48px">Enquire Now</span><span style="font-size:30px">WhatsApp <span>+91 70572 62648</span></span></div></div>`, c.seed + 1, c.accent),
   })
@@ -117,8 +120,9 @@ assets.push({ file: 'print/course-brochure-A4', w: a4W, h: a4H * 2, pdf: { forma
     <p style="font-size:20px;color:#c7ccda;margin-top:20px;max-width:560px">Python Full Stack and Java Full Stack courses in Satara. Learn the skills, build real projects and work in a team on a live project.</p>
     <div style="margin-top:40px">${roadmap(15, C.cyan)}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:40px;font-size:15px">
-      <div>Duration: <span class="ph">[COURSE DURATION]</span></div><div>Fees: <span class="ph">[FEES]</span></div>
-      <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Mode: <span class="ph">[ONLINE / OFFLINE / BOTH]</span></div></div></div>
+      <div>Duration: 3 months</div><div>Fees: Python ₹4,000 · Java ₹5,000 (one-time)</div>
+      <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Mode: <span class="ph">[ONLINE / OFFLINE / BOTH]</span></div>
+      <div style="grid-column:1/-1;color:${C.volt}">Launch offer: ₹1,000 off for the first 10 students</div></div></div>
   </section>
   <section style="position:absolute;top:${a4H}px;left:0;width:${a4W}px;height:${a4H}px;padding:56px;display:flex;flex-direction:column;gap:22px;background:${C.bg}">
     <div style="display:flex;gap:18px">
