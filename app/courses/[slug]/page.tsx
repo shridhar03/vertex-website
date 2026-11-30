@@ -8,6 +8,7 @@ import { Syllabus } from '@/components/course/Syllabus'
 import { Tools } from '@/components/course/Tools'
 import { Projects } from '@/components/course/Projects'
 import { Batches } from '@/components/course/Batches'
+import { CareerProgram } from '@/components/course/CareerProgram'
 import { Fees } from '@/components/course/Fees'
 import { CertificatePreview } from '@/components/course/CertificatePreview'
 import { ClosingCta } from '@/components/course/ClosingCta'
@@ -54,6 +55,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <h2 id="roadmap-h" className="text-h2 font-display uppercase">2 Mini Projects + 1 Major Project + Live Project</h2>
         <div className="mt-10"><Roadmap course={course} /></div>
       </section>
+      <CareerProgram course={course} />
       <Batches course={course} />
       <Fees course={course} />
       <CertificatePreview course={course} />

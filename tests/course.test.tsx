@@ -50,3 +50,18 @@ describe('course page', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 })
+
+describe('career accelerator program', () => {
+  it.each([
+    ['python-full-stack', 'Python Full Stack + Career Accelerator Program', '₹4,500', 'Django and databases'],
+    ['java-full-stack', 'Java Full Stack + Career Accelerator Program', '₹6,000', 'JDBC, Spring Boot and MySQL'],
+  ])('%s shows its program, price, pillars and journey', async (slug, name, total, month2) => {
+    await renderCourse(slug)
+    expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy()
+    expect(screen.getAllByText(total, { exact: false }).length).toBeGreaterThan(0)
+    for (const w of ['Code', 'Career', 'Compete', 'Innovate', 'Connect']) expect(screen.getByText(w)).toBeTruthy()
+    expect(screen.getByText(/Pillar 6/)).toBeTruthy()
+    expect(screen.getByText(month2)).toBeTruthy()
+    expect(screen.getByRole('table', { name: /included in the course fee/i })).toBeTruthy()
+  })
+})
