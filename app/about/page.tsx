@@ -4,6 +4,7 @@ import { site } from '@/content/site'
 import { Button } from '@/components/ui/button'
 import { SceneSetter } from '@/components/course/SceneSetter'
 import { Reveal } from '@/components/motion/Reveal'
+import { EducatorProfile } from '@/components/shared/EducatorProfile'
 
 export const metadata: Metadata = {
   title: 'About Vertex Technologies | Computer Institute in Satara',
@@ -60,6 +61,8 @@ export default function AboutPage() {
           <li className="rounded-[var(--card-radius)] border border-border bg-card p-4">Lab specifications: <Ph>[LAB SPECS]</Ph></li>
         </ul>
       </section>
+
+      <EducatorProfile />
 
       <section aria-labelledby="teach-h" className="container-v section-v">
         <h2 id="teach-h" className="text-h2 font-display uppercase">How we teach</h2>

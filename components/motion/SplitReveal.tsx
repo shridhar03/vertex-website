@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { cn } from '@/lib/utils'
 
 /**
@@ -23,10 +23,13 @@ export function SplitReveal({ text, as: Tag = 'h2', className, stagger = 40 }: {
     // @ts-expect-error polymorphic ref
     <Tag ref={ref} className={cn('split', className)} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} aria-hidden className="split-mask">
-          <span className="split-word" style={{ transitionDelay: `${i * stagger}ms` }}>{w}</span>
+        // The space sits between the inline-block masks: inside one, it would be trimmed as trailing whitespace.
+        <Fragment key={i}>
+          <span aria-hidden className="split-mask">
+            <span className="split-word" style={{ transitionDelay: `${i * stagger}ms` }}>{w}</span>
+          </span>
           {i < words.length - 1 ? ' ' : null}
-        </span>
+        </Fragment>
       ))}
     </Tag>
   )

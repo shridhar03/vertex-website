@@ -1,5 +1,6 @@
 import { site, isPlaceholder, absUrl } from '@/content/site'
 import type { Course } from '@/content/courses'
+import { educator } from '@/content/educator'
 
 const abs = absUrl
 /** Drop placeholder values so structured data never publishes "[PHONE]" etc. */
@@ -55,6 +56,7 @@ export function courseJsonLd(course: Course) {
     hasCourseInstance: {
       '@type': 'CourseInstance',
       courseMode: isPlaceholder(course.mode) ? undefined : course.mode,
+      instructor: { '@type': 'Person', name: educator.name, url: educator.portfolio, sameAs: [educator.linkedin] },
       location: { '@type': 'Place', name: site.name, address: { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: site.country } },
     },
   }
