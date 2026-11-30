@@ -19,15 +19,15 @@ export function Footer() {
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Courses</h2>
           <ul className="space-y-2 text-sm">
             {courseList.map((c) => (
-              <li key={c.slug}><Link className="hover:text-primary" href={`/courses/${c.slug}`}>{c.shortTitle}</Link></li>
+              <li key={c.slug}><Link className="hover:text-brand" href={`/courses/${c.slug}`}>{c.shortTitle}</Link></li>
             ))}
           </ul>
         </div>
         <div>
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Institute</h2>
           <ul className="space-y-2 text-sm">
-            <li><Link className="hover:text-primary" href="/about">About &amp; campus</Link></li>
-            <li><Link className="hover:text-primary" href="/contact">Admissions</Link></li>
+            <li><Link className="hover:text-brand" href="/about">About &amp; campus</Link></li>
+            <li><Link className="hover:text-brand" href="/contact">Admissions</Link></li>
           </ul>
         </div>
         <div>

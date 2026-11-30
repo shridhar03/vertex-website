@@ -16,7 +16,7 @@ export function Fees({ course }: { course: Course }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id="fees-h" className="text-h2 font-display uppercase">Fees</h2>
         <p className="rounded-full border border-primary/60 bg-primary/10 px-4 py-2 text-sm font-medium text-foreground">
-          Launch offer: <span className="text-primary">{offer.text}</span>
+          Launch offer: <span className="text-brand">{offer.text}</span>
         </p>
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2">

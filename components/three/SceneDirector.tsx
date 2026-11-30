@@ -176,9 +176,9 @@ class NodeWorld {
   setColors(colors: WorldColors) {
     this.colors = colors
     const u = this.pointsMat.uniforms
-    setColor(u.uSignal.value, colors.signal, '#3dd6f5')
-    setColor(u.uPrimary.value, colors.primary, '#c6f432')
-    setColor(this.lineMat.color, colors.signal, '#3dd6f5')
+    setColor(u.uSignal.value, colors.signal, '#990011')
+    setColor(u.uPrimary.value, colors.primary, '#990011')
+    setColor(this.lineMat.color, colors.signal, '#990011')
     const blending = colors.dark ? AdditiveBlending : NormalBlending
     this.pointsMat.blending = blending
     this.lineMat.blending = blending

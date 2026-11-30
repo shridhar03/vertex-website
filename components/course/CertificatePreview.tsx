@@ -11,7 +11,7 @@ export function CertificatePreview({ course }: { course: Course }) {
         aria-label="Sample certificate design"
         className="relative mx-auto mt-8 aspect-[1.414/1] w-full max-w-3xl overflow-hidden rounded-[var(--card-radius)] border-2 border-border-strong bg-card p-3 shadow-[var(--shadow-card)] sm:p-5">
         <div className="relative flex h-full flex-col items-center justify-center gap-[2%] rounded-md border border-primary/60 p-4 text-center">
-          <LogoMark className="size-8 text-primary sm:size-12" />
+          <LogoMark className="size-8 text-brand sm:size-12" />
           <p className="font-mono text-[0.55rem] tracking-[0.25em] text-muted-foreground sm:text-xs">VERTEX TECHNOLOGIES</p>
           <p className="font-heading text-lg font-semibold sm:text-3xl md:text-4xl">Certificate of Completion</p>
           <p className="text-[0.6rem] text-muted-foreground sm:text-sm">This is to certify that</p>

@@ -80,7 +80,7 @@ export function Header() {
         <ul className="container-v flex flex-col py-4">
           {nav.map((n) => (
             <li key={n.href}>
-              <Link href={n.href} aria-current={pathname === n.href ? 'page' : undefined} className="flex min-h-12 items-center text-lg font-heading aria-[current=page]:text-primary">
+              <Link href={n.href} aria-current={pathname === n.href ? 'page' : undefined} className="flex min-h-12 items-center text-lg font-heading aria-[current=page]:text-brand">
                 {n.label}
               </Link>
             </li>

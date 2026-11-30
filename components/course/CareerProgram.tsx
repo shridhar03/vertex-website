@@ -44,7 +44,7 @@ export function CareerProgram({ course }: { course: Course }) {
       <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="The Vertex career ecosystem">
         {ecosystem.map((e) => (
           <li key={e.word} className={cn(card, 'p-5')}>
-            <p className="font-display text-3xl uppercase text-primary">{e.word}</p>
+            <p className="font-display text-3xl uppercase text-brand">{e.word}</p>
             <p className="mt-2 text-sm text-muted-foreground">{e.text}</p>
           </li>
         ))}

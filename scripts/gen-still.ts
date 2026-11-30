@@ -14,9 +14,9 @@ const LIMIT = 60 * 1024
 
 const variants = [
   // [bg ink-950, nodes cyan-400, glow volt-400, faint ink-500]
-  { file: 'hero-still.svg', palette: ['#05070d', '#3dd6f5', '#c6f432', '#4a5372'] },
+  { file: 'hero-still.svg', palette: ['#140607', '#ff8a94', '#990011', '#5a2b30'] },
   // [bg ink-50, nodes cyan-700, glow volt-500, faint ink-400]
-  { file: 'hero-still-light.svg', palette: ['#f5f7fb', '#0e7490', '#a8d61a', '#8c95ae'] },
+  { file: 'hero-still-light.svg', palette: ['#fcf6f5', '#990011', '#7a000e', '#cdb3ae'] },
 ]
 
 for (const { file, palette } of variants) {

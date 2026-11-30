@@ -32,6 +32,22 @@
   --java-orange: #f89820;
   --java-orange-dark: #b45309;
 
+  /* Brand: rich dark red + light warm grey */
+  --ruby-950: #140607;
+  --ruby-900: #1e0b0d;
+  --ruby-850: #26100f;
+  --ruby-800: #3a1c1f;
+  --ruby-700: #5a2b30;
+  --ruby-600: #7a000e;
+  --ruby-500: #990011;
+  --ruby-300: #ff8a94;
+  --warm-50: #fcf6f5;
+  --warm-100: #f3e7e5;
+  --warm-200: #ead9d6;
+  --warm-300: #cdb3ae;
+  --warm-400: #c9b3b1;
+  --warm-600: #6b4f52;
+  --warm-950: #2a0a0d;
   --red-400: #f87171;
   --red-700: #b91c1c;
   --wa-green: #25d366;
@@ -80,27 +96,29 @@
   --dur-base: 260ms;
   --dur-slow: 600ms;
 
-  /* ── Layer 2: semantic (dark default) ───────────────── */
-  --color-bg: var(--ink-950);
-  --color-surface: var(--ink-900);
-  --color-surface-raised: var(--ink-850);
-  --color-border: var(--ink-700);
-  --color-border-strong: var(--ink-600);
-  --color-text: var(--ink-50);
-  --color-text-muted: var(--ink-400);
-  --color-primary: var(--volt-400);
-  --color-primary-hover: var(--volt-300);
-  --color-on-primary: var(--ink-950);
-  --color-signal: var(--cyan-400);
-  --color-signal-text: var(--cyan-400);
+  /* ── Layer 2: semantic (dark) ───────────────────────── */
+  --color-bg: var(--ruby-950);
+  --color-surface: var(--ruby-900);
+  --color-surface-raised: var(--ruby-850);
+  --color-border: var(--ruby-800);
+  --color-border-strong: var(--ruby-700);
+  --color-text: var(--warm-50);
+  --color-text-muted: var(--warm-400);
+  --color-primary: var(--ruby-500);
+  --color-primary-hover: var(--ruby-600);
+  --color-on-primary: var(--warm-50);
+  /* Red used as text: #990011 is too dark on the dark background, so text uses a lighter tint (8.8:1). */
+  --color-brand-text: var(--ruby-300);
+  --color-signal: var(--ruby-300);
+  --color-signal-text: var(--ruby-300);
   --color-accent-python: var(--py-yellow);
   --color-accent-python-text: var(--py-yellow);
   --color-accent-java: var(--java-orange);
   --color-accent-java-text: var(--java-orange);
   --color-danger: var(--red-400);
-  --color-ring: var(--volt-400);
-  --color-glow: rgb(198 244 50 / 0.35);
-  --color-scrim: rgb(5 7 13 / 0.72);
+  --color-ring: var(--ruby-300);
+  --color-glow: rgb(153 0 17 / 0.45);
+  --color-scrim: rgb(20 6 7 / 0.72);
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
 
   /* ── Layer 3: component ─────────────────────────────── */
@@ -120,35 +138,36 @@
   --input-border: var(--color-border-strong);
   --input-height: 3rem;
   --input-radius: var(--radius-md);
-  --header-bg: rgb(5 7 13 / 0.6);
+  --header-bg: rgb(20 6 7 / 0.6);
   --header-height: 4rem;
-  --sticky-bar-bg: rgb(10 14 26 / 0.92);
+  --sticky-bar-bg: rgb(30 11 13 / 0.92);
   --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-ring);
 }
 
 [data-theme="light"] {
-  --color-bg: var(--ink-50);
+  --color-bg: var(--warm-50);
   --color-surface: var(--white);
   --color-surface-raised: var(--white);
-  --color-border: var(--ink-100);
-  --color-border-strong: var(--ink-300);
-  --color-text: var(--ink-950);
-  --color-text-muted: var(--ink-500);
-  --color-primary: var(--volt-400);
-  --color-primary-hover: var(--volt-500);
-  --color-on-primary: var(--ink-950);
-  --color-signal: var(--cyan-700);
-  --color-signal-text: var(--cyan-700);
+  --color-border: var(--warm-200);
+  --color-border-strong: var(--warm-300);
+  --color-text: var(--warm-950);
+  --color-text-muted: var(--warm-600);
+  --color-primary: var(--ruby-500);
+  --color-primary-hover: var(--ruby-600);
+  --color-on-primary: var(--warm-50);
+  --color-brand-text: var(--ruby-500);
+  --color-signal: var(--ruby-500);
+  --color-signal-text: var(--ruby-500);
   --color-accent-python: var(--py-blue);
   --color-accent-python-text: var(--py-blue-dark);
   --color-accent-java: var(--java-orange);
   --color-accent-java-text: var(--java-orange-dark);
   --color-danger: var(--red-700);
-  --color-ring: var(--ink-950);
-  --color-glow: rgb(63 86 0 / 0.18);
-  --color-scrim: rgb(245 247 251 / 0.8);
-  --shadow-card: 0 1px 2px rgb(5 7 13 / 0.06), 0 20px 40px -24px rgb(5 7 13 / 0.18);
-  --header-bg: rgb(245 247 251 / 0.75);
+  --color-ring: var(--ruby-500);
+  --color-glow: rgb(153 0 17 / 0.22);
+  --color-scrim: rgb(252 246 245 / 0.8);
+  --shadow-card: 0 1px 2px rgb(42 10 13 / 0.06), 0 20px 40px -24px rgb(42 10 13 / 0.18);
+  --header-bg: rgb(252 246 245 / 0.78);
   --sticky-bar-bg: rgb(255 255 255 / 0.95);
 }
 

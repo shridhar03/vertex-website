@@ -13,6 +13,7 @@
   --color-muted-foreground: var(--color-text-muted);
   --color-primary: var(--color-primary);
   --color-primary-foreground: var(--color-on-primary);
+  --color-brand: var(--color-brand-text);
   --color-signal: var(--color-signal);
   --color-border: var(--color-border);
   --color-input: var(--input-border);

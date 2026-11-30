@@ -42,7 +42,7 @@ export default function ContactPage() {
         <h2 id="reach-title" className="mb-6 font-display uppercase text-2xl">Reach us directly</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className={card}>
-            <Phone aria-hidden className="mb-3 size-6 text-primary" />
+            <Phone aria-hidden className="mb-3 size-6 text-brand" />
             <h3 className="font-medium">Call</h3>
             <Button asChild variant="ghost" className="mt-3">
               <a href={`tel:${telDigits}`}><span className={ph(site.phone)}>{site.phone}</span></a>
@@ -56,14 +56,14 @@ export default function ContactPage() {
             </Button>
           </div>
           <div className={card}>
-            <Mail aria-hidden className="mb-3 size-6 text-primary" />
+            <Mail aria-hidden className="mb-3 size-6 text-brand" />
             <h3 className="font-medium">Email</h3>
             <Button asChild variant="ghost" className="mt-3">
               <a href={`mailto:${site.email}`}><span className={ph(site.email)}>{site.email}</span></a>
             </Button>
           </div>
           <div className={card}>
-            <MapPin aria-hidden className="mb-3 size-6 text-primary" />
+            <MapPin aria-hidden className="mb-3 size-6 text-brand" />
             <h3 className="font-medium">Visit</h3>
             <p className="mt-3"><span className={ph(site.address)}>{site.address}</span>, {site.locality}, {site.region}</p>
             <p className="mt-2 text-muted-foreground">Open: {site.days}, {site.hours}</p>
