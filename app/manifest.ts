@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Python and Java Full Stack courses in Satara',
     start_url: '/',
     display: 'standalone',
-    background_color: '#fcf6f5',
-    theme_color: '#990011',
+    background_color: '#09090a',
+    theme_color: '#d92b20',
     icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: '/apple-icon', sizes: '180x180', type: 'image/png' }],
   }
 }

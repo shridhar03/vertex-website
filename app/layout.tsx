@@ -30,14 +30,14 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [{ color: '#fcf6f5' }],
+  themeColor: [{ color: '#09090a' }],
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${display.variable} ${heading.variable} ${body.variable} ${code.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${heading.variable} ${body.variable} ${code.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
         <JsonLd data={orgJsonLd()} />
         <Providers>

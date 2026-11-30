@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
 <defs>
-<radialGradient id="vg" cx="0.67" cy="0.53" r="0.75"><stop offset="0" stop-color="#990011" stop-opacity="0.10"/><stop offset="1" stop-color="#fcf6f5" stop-opacity="0"/></radialGradient>
-<radialGradient id="gl"><stop offset="0" stop-color="#7a000e" stop-opacity="0.9"/><stop offset="0.25" stop-color="#7a000e" stop-opacity="0.35"/><stop offset="1" stop-color="#7a000e" stop-opacity="0"/></radialGradient>
+<radialGradient id="vg" cx="0.67" cy="0.53" r="0.75"><stop offset="0" stop-color="#c81f17" stop-opacity="0.10"/><stop offset="1" stop-color="#f4f1ec" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#b3170f" stop-opacity="0.9"/><stop offset="0.25" stop-color="#b3170f" stop-opacity="0.35"/><stop offset="1" stop-color="#b3170f" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="1600" height="1000" fill="#fcf6f5"/>
+<rect width="1600" height="1000" fill="#f4f1ec"/>
 <rect width="1600" height="1000" fill="url(#vg)"/>
-<g stroke="#990011" stroke-width="0.8" stroke-linecap="round">
+<g stroke="#c81f17" stroke-width="0.8" stroke-linecap="round">
 <line x1="857.1" y1="376.3" x2="851.8" y2="426.7" stroke-opacity="0.37"/>
 <line x1="857.1" y1="376.3" x2="880.2" y2="328.7" stroke-opacity="0.36"/>
 <line x1="857.1" y1="376.3" x2="791.4" y2="324" stroke-opacity="0.28"/>
@@ -359,7 +359,7 @@
 <line x1="897.2" y1="541.8" x2="863.3" y2="589.2" stroke-opacity="0.35"/>
 <line x1="868.5" y1="518.1" x2="863.3" y2="589.2" stroke-opacity="0.31"/>
 </g>
-<g fill="#990011">
+<g fill="#c81f17">
 <circle cx="857.1" cy="376.3" r="2.4" fill-opacity="0.58"/>
 <circle cx="1241.3" cy="651.4" r="1.8" fill-opacity="0.58"/>
 <circle cx="997.6" cy="463.3" r="1.3" fill-opacity="0.72"/>
@@ -524,7 +524,7 @@
 <circle cx="957.3" cy="590.7" r="1.5" fill-opacity="0.64"/>
 <circle cx="863.3" cy="589.2" r="2.2" fill-opacity="0.94"/>
 </g>
-<g fill="#cdb3ae">
+<g fill="#dcd1c4">
 <circle cx="501.9" cy="2.5" r="1.5" fill-opacity="0.58"/>
 <circle cx="318.2" cy="698.9" r="1.6" fill-opacity="0.42"/>
 <circle cx="354.2" cy="866.2" r="1.5" fill-opacity="0.57"/>
@@ -555,16 +555,16 @@
 </g>
 <g>
 <circle cx="1016.6" cy="437.4" r="34.6" fill="url(#gl)"/>
-<circle cx="1016.6" cy="437.4" r="3.9" fill="#7a000e"/>
+<circle cx="1016.6" cy="437.4" r="3.9" fill="#b3170f"/>
 <circle cx="1003.9" cy="497.9" r="30" fill="url(#gl)"/>
-<circle cx="1003.9" cy="497.9" r="3.4" fill="#7a000e"/>
+<circle cx="1003.9" cy="497.9" r="3.4" fill="#b3170f"/>
 <circle cx="1167.4" cy="407.5" r="21.7" fill="url(#gl)"/>
-<circle cx="1167.4" cy="407.5" r="2.9" fill="#7a000e"/>
+<circle cx="1167.4" cy="407.5" r="2.9" fill="#b3170f"/>
 <circle cx="1205.4" cy="656.7" r="19.1" fill="url(#gl)"/>
-<circle cx="1205.4" cy="656.7" r="2.6" fill="#7a000e"/>
+<circle cx="1205.4" cy="656.7" r="2.6" fill="#b3170f"/>
 <circle cx="1088.3" cy="665.5" r="20.7" fill="url(#gl)"/>
-<circle cx="1088.3" cy="665.5" r="2.7" fill="#7a000e"/>
+<circle cx="1088.3" cy="665.5" r="2.7" fill="#b3170f"/>
 <circle cx="851.7" cy="486.5" r="31.9" fill="url(#gl)"/>
-<circle cx="851.7" cy="486.5" r="3.5" fill="#7a000e"/>
+<circle cx="851.7" cy="486.5" r="3.5" fill="#b3170f"/>
 </g>
 </svg>

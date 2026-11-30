@@ -30,24 +30,27 @@
   --py-blue: #3776ab;
   --py-blue-dark: #2b5f8c;
   --java-orange: #f89820;
-  --java-orange-dark: #b45309;
+  --java-orange-dark: #9a4508;
 
   /* Brand: rich dark red + light warm grey */
-  --ruby-950: #140607;
-  --ruby-900: #1e0b0d;
-  --ruby-850: #26100f;
-  --ruby-800: #3a1c1f;
-  --ruby-700: #5a2b30;
-  --ruby-600: #7a000e;
-  --ruby-500: #990011;
-  --ruby-300: #ff8a94;
-  --warm-50: #fcf6f5;
-  --warm-100: #f3e7e5;
-  --warm-200: #ead9d6;
-  --warm-300: #cdb3ae;
-  --warm-400: #c9b3b1;
-  --warm-600: #6b4f52;
-  --warm-950: #2a0a0d;
+  /* Ember palette, matched to the owner's portfolio (shridhar03.github.io/portfolio) */
+  --ember-bg: #09090a;
+  --ember-surface: #141416;
+  --ember-surface-2: #1d1d20;
+  --ember-border: #2b2b30;
+  --ember-border-strong: #3d3d44;
+  --ember-fg: #f5f2ef;
+  --ember-muted: #a9a4a0;
+  --ember-red: #d92b20;
+  --ember-red-deep: #c81f17;
+  --ember-red-ink: #b3170f;
+  --ember-red-soft: #ff6a5c;
+  --paper-bg: #f4f1ec;
+  --paper-surface-2: #ebe6df;
+  --paper-border: #d9d1c6;
+  --paper-border-strong: #c4b8aa;
+  --paper-fg: #141212;
+  --paper-muted: #57514c;
   --red-400: #f87171;
   --red-700: #b91c1c;
   --wa-green: #25d366;
@@ -97,28 +100,28 @@
   --dur-slow: 600ms;
 
   /* ── Layer 2: semantic (dark) ───────────────────────── */
-  --color-bg: var(--ruby-950);
-  --color-surface: var(--ruby-900);
-  --color-surface-raised: var(--ruby-850);
-  --color-border: var(--ruby-800);
-  --color-border-strong: var(--ruby-700);
-  --color-text: var(--warm-50);
-  --color-text-muted: var(--warm-400);
-  --color-primary: var(--ruby-500);
-  --color-primary-hover: var(--ruby-600);
-  --color-on-primary: var(--warm-50);
-  /* Red used as text: #990011 is too dark on the dark background, so text uses a lighter tint (8.8:1). */
-  --color-brand-text: var(--ruby-300);
-  --color-signal: var(--ruby-300);
-  --color-signal-text: var(--ruby-300);
+  --color-bg: var(--ember-bg);
+  --color-surface: var(--ember-surface);
+  --color-surface-raised: var(--ember-surface-2);
+  --color-border: var(--ember-border);
+  --color-border-strong: var(--ember-border-strong);
+  --color-text: var(--ember-fg);
+  --color-text-muted: var(--ember-muted);
+  --color-primary: var(--ember-red);
+  --color-primary-hover: var(--ember-red-deep);
+  --color-on-primary: var(--white);
+  /* Red used as text on the dark background uses the soft tint (AA). */
+  --color-brand-text: var(--ember-red-soft);
+  --color-signal: var(--ember-red-soft);
+  --color-signal-text: var(--ember-red-soft);
   --color-accent-python: var(--py-yellow);
   --color-accent-python-text: var(--py-yellow);
   --color-accent-java: var(--java-orange);
   --color-accent-java-text: var(--java-orange);
   --color-danger: var(--red-400);
-  --color-ring: var(--ruby-300);
-  --color-glow: rgb(153 0 17 / 0.45);
-  --color-scrim: rgb(20 6 7 / 0.72);
+  --color-ring: var(--ember-red-soft);
+  --color-glow: rgb(217 43 32 / 0.45);
+  --color-scrim: rgb(9 9 10 / 0.72);
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
 
   /* ── Layer 3: component ─────────────────────────────── */
@@ -138,36 +141,36 @@
   --input-border: var(--color-border-strong);
   --input-height: 3rem;
   --input-radius: var(--radius-md);
-  --header-bg: rgb(20 6 7 / 0.6);
+  --header-bg: rgb(9 9 10 / 0.6);
   --header-height: 4rem;
-  --sticky-bar-bg: rgb(30 11 13 / 0.92);
+  --sticky-bar-bg: rgb(20 20 22 / 0.92);
   --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-ring);
 }
 
 [data-theme="light"] {
-  --color-bg: var(--warm-50);
+  --color-bg: var(--paper-bg);
   --color-surface: var(--white);
   --color-surface-raised: var(--white);
-  --color-border: var(--warm-200);
-  --color-border-strong: var(--warm-300);
-  --color-text: var(--warm-950);
-  --color-text-muted: var(--warm-600);
-  --color-primary: var(--ruby-500);
-  --color-primary-hover: var(--ruby-600);
-  --color-on-primary: var(--warm-50);
-  --color-brand-text: var(--ruby-500);
-  --color-signal: var(--ruby-500);
-  --color-signal-text: var(--ruby-500);
+  --color-border: var(--paper-border);
+  --color-border-strong: var(--paper-border-strong);
+  --color-text: var(--paper-fg);
+  --color-text-muted: var(--paper-muted);
+  --color-primary: var(--ember-red-deep);
+  --color-primary-hover: var(--ember-red-ink);
+  --color-on-primary: var(--white);
+  --color-brand-text: var(--ember-red-ink);
+  --color-signal: var(--ember-red-ink);
+  --color-signal-text: var(--ember-red-ink);
   --color-accent-python: var(--py-blue);
   --color-accent-python-text: var(--py-blue-dark);
   --color-accent-java: var(--java-orange);
   --color-accent-java-text: var(--java-orange-dark);
   --color-danger: var(--red-700);
-  --color-ring: var(--ruby-500);
-  --color-glow: rgb(153 0 17 / 0.22);
-  --color-scrim: rgb(252 246 245 / 0.8);
-  --shadow-card: 0 1px 2px rgb(42 10 13 / 0.06), 0 20px 40px -24px rgb(42 10 13 / 0.18);
-  --header-bg: rgb(252 246 245 / 0.78);
+  --color-ring: var(--ember-red-deep);
+  --color-glow: rgb(200 31 23 / 0.22);
+  --color-scrim: rgb(244 241 236 / 0.8);
+  --shadow-card: 0 1px 2px rgb(20 18 18 / 0.06), 0 20px 40px -24px rgb(20 18 18 / 0.18);
+  --header-bg: rgb(244 241 236 / 0.78);
   --sticky-bar-bg: rgb(255 255 255 / 0.95);
 }
 
