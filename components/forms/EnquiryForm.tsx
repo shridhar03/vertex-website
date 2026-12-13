@@ -1,4 +1,6 @@
 'use client'
+
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -165,7 +167,8 @@ export function EnquiryForm({ defaultCourse, compact = false, id = 'enquiry-form
             className="mt-0.5 size-6 shrink-0 cursor-pointer accent-[var(--color-signal-text)]"
           />
           <Label htmlFor={`${id}-consent`} className="min-h-6 cursor-pointer font-normal leading-6">
-            I agree that Vertex Technologies may contact me by phone or WhatsApp about courses.
+            I agree that Vertex Technologies may use my name, phone, email and course choice to contact me by phone, WhatsApp or email about admissions, as explained in the{' '}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-brand">Privacy Policy</Link>. I can withdraw consent anytime. If I am under 18, my parent or guardian agrees.
           </Label>
         </div>
         {err('consent')}

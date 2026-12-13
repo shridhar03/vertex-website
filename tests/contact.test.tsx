@@ -26,7 +26,8 @@ describe('/contact', () => {
     expect(tel).not.toBeNull()
     expect(container.querySelector('a[href^="https://wa.me/"]')).not.toBeNull()
     expect(site.mapsEmbedUrl).toContain('Fortune+Plaza')
-    expect(container.querySelector('iframe')?.getAttribute('src')).toBe(site.mapsEmbedUrl)
+    expect(container.querySelector('iframe')).toBeNull() // map waits for cookie consent
+    expect(screen.getByRole('button', { name: 'Load map' })).toBeInTheDocument()
     expect(screen.getByLabelText(/^course/i)).toHaveValue('java')
   })
 })

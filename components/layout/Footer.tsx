@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CookieSettingsButton } from '@/components/legal/CookieConsent'
 import { Logo } from '@/components/brand/Logo'
 import { site } from '@/content/site'
 import { courseList } from '@/content/courses'
@@ -28,6 +29,11 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link className="hover:text-brand" href="/about">About &amp; campus</Link></li>
             <li><Link className="hover:text-brand" href="/contact">Admissions</Link></li>
+            <li><Link className="hover:text-brand" href="/privacy">Privacy Policy</Link></li>
+            <li><Link className="hover:text-brand" href="/terms">Terms &amp; Conditions</Link></li>
+            <li><Link className="hover:text-brand" href="/cookies">Cookie Policy</Link></li>
+            <li><Link className="hover:text-brand" href="/refund">Refund Policy</Link></li>
+            <li><CookieSettingsButton className="hover:text-brand" /></li>
           </ul>
         </div>
         <div>
@@ -41,7 +47,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container-v mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-        <p>© {year} {site.name}. All rights reserved.</p>
+        <p>© {year} {site.name}. All rights reserved. Course material, brochures and videos may not be copied or resold. Tech School lessons adapted from open-source content under the MIT licence.</p>
         <p>Python Full Stack &amp; Java Full Stack courses in Satara</p>
         <p>Designed and developed by {site.name}</p>
       </div>
