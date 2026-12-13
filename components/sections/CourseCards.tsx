@@ -1,3 +1,4 @@
+import { site } from '@/content/site'
 import Link from 'next/link'
 import { ViewTransition } from 'react'
 import { ArrowRight } from 'lucide-react'
@@ -24,6 +25,12 @@ export function CourseCards() {
                   </div>
                 </ViewTransition>
                 <p className="mt-4 text-muted-foreground">{c.heroLine}</p>
+                <p className="mt-4 font-heading text-lg">
+                  Learn from a UGC NET Qualified Professor. <span className="text-brand">Only ₹{c.pricing.price.toLocaleString('en-IN')}</span>
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Course completion certificate included · First {site.launchOffer.seats} admissions pay ₹{(c.pricing.price - site.launchOffer.amount).toLocaleString('en-IN')}
+                </p>
                 <ul className="mt-5 space-y-2 text-sm">
                   {c.outcomes.slice(0, 3).map((o) => (
                     <li key={o} className="flex gap-2"><span aria-hidden className={c.accent === 'python' ? 'text-python' : 'text-java'}>→</span><span className="min-w-0">{o}</span></li>
