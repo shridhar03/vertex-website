@@ -9,10 +9,10 @@ export const site = {
   description:
     'Python Full Stack and Java Full Stack courses in Satara, Maharashtra. Learn, build real projects and work on live projects in a team.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
-  address: '[ADDRESS]',
+  address: 'Hall No. 206, Fortune Plaza, Godoli',
   locality: 'Satara',
   region: 'Maharashtra',
-  postalCode: '[PIN CODE]',
+  postalCode: '415002',
   country: 'IN',
   phone: '+91 70572 62648',
   whatsapp: '+91 70572 62648',
@@ -22,7 +22,7 @@ export const site = {
   /** Launch offer shown on course pages and the fees section. */
   launchOffer: { amount: 1000, seats: 10, text: '₹1,000 off for the first 10 admissions' },
   /** Google Maps "Embed a map" src URL. Empty until the team adds it. */
-  mapsEmbedUrl: '',
+  mapsEmbedUrl: 'https://www.google.com/maps?q=Fortune+Plaza,+Godoli,+Satara+415002&output=embed',
   social: {
     instagram: '[INSTAGRAM URL]',
     facebook: '[FACEBOOK URL]',

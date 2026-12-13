@@ -42,7 +42,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="campus-h" className="container-v section-v">
         <h2 id="campus-h" className="text-h2 font-display uppercase">Satara campus</h2>
-        <p className="mt-4 text-muted-foreground">{site.address}, {site.locality}, {site.region}</p>
+        <p className="mt-4 text-muted-foreground">{site.address}, {site.locality} {site.postalCode}, {site.region}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {[0, 1].map((i) => (
             <div key={i} className="grid aspect-[4/3] place-items-center rounded-[var(--card-radius)] border border-dashed border-border-strong bg-card">

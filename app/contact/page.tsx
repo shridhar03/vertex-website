@@ -65,7 +65,7 @@ export default function ContactPage() {
           <div className={card}>
             <MapPin aria-hidden className="mb-3 size-6 text-brand" />
             <h3 className="font-medium">Visit</h3>
-            <p className="mt-3"><span className={ph(site.address)}>{site.address}</span>, {site.locality}, {site.region}</p>
+            <p className="mt-3"><span className={ph(site.address)}>{site.address}</span>, {site.locality} {site.postalCode}, {site.region}</p>
             <p className="mt-2 text-muted-foreground">Open: {site.days}, {site.hours}</p>
           </div>
         </div>
