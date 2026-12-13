@@ -1,7 +1,6 @@
 import { GitPullRequest, Layers, MapPin, Rocket } from 'lucide-react'
 import { Reveal } from '@/components/motion/Reveal'
 import { copy } from '@/content/copy'
-import { Stats } from './Stats'
 
 const pillars = [
   { icon: Rocket, title: 'Project-first', text: 'You learn by building: 2 mini projects, 1 major project and a live project.' },
@@ -25,7 +24,6 @@ export function WhyVertex() {
           </Reveal>
         ))}
       </ul>
-      <Stats />
     </section>
   )
 }

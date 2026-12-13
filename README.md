@@ -70,7 +70,7 @@ supabase functions deploy submit-enquiry --no-verify-jwt   # also pinned in supa
 | Address, phone, WhatsApp, email, hours, Maps embed, social links | `content/site.ts` |
 | Course titles, modules, projects, tools, FAQs, duration, fees, batches | `content/courses.ts` |
 | Headings and button labels | `content/copy.ts` |
-| Mentors, testimonials, stats | `components/sections/Mentors.tsx`, `components/sections/Stats.tsx` |
+| Mentors, testimonials | `components/sections/Mentors.tsx` |
 | Campus photos | `app/about/page.tsx` (put images in `public/`) |
 
 Everything in `[SQUARE BRACKETS]` is a placeholder. Search the repo for `\[` to find them all. Never replace a
