@@ -93,7 +93,9 @@ WCAG 2.2 AA target: one H1 per page, skip link, visible focus rings, labelled fo
 44px touch targets, AA contrast in both themes (checked by `tests/tokens.test.ts`), and `prefers-reduced-motion`
 disables smooth scroll, tilt, magnetic buttons, cursor, 3D and transitions.
 
-## Vertex Handbook (paid, 1-year access)
+## Vertex Tech School (handbook; free for now, paid 1-year access ready)
+
+Free mode is on (`HANDBOOK_FREE` in `lib/handbook/access.ts`): everyone can read it, and content is served from `public/handbook-data/subjects.json`. To go paid, set it to `false`, delete `public/handbook-data/`, and set up Supabase as below.
 
 Pages: `/handbook` (landing), `/handbook/account` (sign up, submit payment reference, see status), `/handbook/read`
 (the handbook), `/handbook/admin` (staff approvals).

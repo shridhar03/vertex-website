@@ -34,6 +34,13 @@ export function formatDate(iso: string | null) {
   return iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : ''
 }
 
+/**
+ * Free mode: the handbook is open to everyone and loads from the static public/handbook-data/subjects.json.
+ * Set to false to switch back to paid access (accounts + approval + RLS-protected content in Supabase),
+ * and delete public/handbook-data/ so the content is no longer public.
+ */
+export const HANDBOOK_FREE = true
+
 export const BATCH_START = '20 December 2026'
 
 export type Subject = {
