@@ -11,14 +11,12 @@ beforeAll(() => {
 })
 
 describe('about page', () => {
-  it('has one h1 and placeholders', async () => {
+  it('has one h1 and no placeholders', async () => {
     const { default: About } = await import('@/app/about/page')
     render(<About />)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('About Vertex Technologies')
-    expect(screen.getAllByText('[ADD CAMPUS PHOTO]').length).toBe(2)
-    expect(screen.getByText('[NUMBER OF SYSTEMS]')).toBeInTheDocument()
-    expect(screen.getByText('[ADD FOUNDING YEAR AND STORY]')).toBeInTheDocument()
+    expect(screen.queryByText(/\[ADD /)).toBeNull()
   })
 })
 
