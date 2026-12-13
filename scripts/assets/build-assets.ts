@@ -104,7 +104,7 @@ assets.push({ file: 'print/admission-poster-A3', w: posterW, h: posterH, pdf: { 
   <div style="margin-top:44px">${roadmap(24, C.cyan)}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:50px;font-size:24px">
     <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Call: <span>+91 70572 62648</span></div>
-    <div>Visit: <span>Hall No. 206, Fortune Plaza, Godoli, Satara 415002</span></div><div>WhatsApp: <span>+91 70572 62648</span></div></div>
+    <div>Visit: <span>Hall No. 206, Fortune Plaza, Kamathipura, Satara 415002</span></div><div>WhatsApp: <span>+91 70572 62648</span></div></div>
   <span class="cta" style="font-size:34px;padding:24px 48px;margin-top:50px">Enquire Now</span></div></div>`, 31) })
 
 const a4W = 794, a4H = 1123
@@ -135,7 +135,7 @@ assets.push({ file: 'print/course-brochure-A4', w: a4W, h: a4H * 2, pdf: { forma
     ${brochureCol('java', ['Core Java &amp; OOP', 'Collections &amp; exceptions', 'JDBC', 'HTML, CSS &amp; JavaScript', 'React', 'Spring Boot', 'Spring Data JPA / Hibernate', 'REST APIs &amp; Spring Security', 'MySQL', 'Git &amp; GitHub', 'Deployment'], ['Mini 1: Library Management System', 'Mini 2: Employee Management REST API', 'Major: Banking or Hospital system', 'Live project in a team'])}
     </div>
     <div style="border:1px solid #232b42;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px">
-      <div style="font-size:14px;line-height:1.9"><div>Visit: <span>Hall No. 206, Fortune Plaza, Godoli, Satara 415002</span></div><div>Call: <span>+91 70572 62648</span> · WhatsApp: <span>+91 70572 62648</span></div><div>Email: <span>vertextechnologie@gmail.com</span></div></div>
+      <div style="font-size:14px;line-height:1.9"><div>Visit: <span>Hall No. 206, Fortune Plaza, Kamathipura, Satara 415002</span></div><div>Call: <span>+91 70572 62648</span> · WhatsApp: <span>+91 70572 62648</span></div><div>Email: <span>vertextechnologie@gmail.com</span></div></div>
       <span class="cta" style="font-size:18px;padding:14px 26px">Enquire Now</span></div>
   </section>`, 33) })
 

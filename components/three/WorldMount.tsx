@@ -98,7 +98,7 @@ export function WorldMount() {
 
   return (
     <>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div aria-hidden="true" className={cn('pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-500', pathname.startsWith('/handbook') && 'opacity-15')}>
         <StillHero hidden={visible} />
         {mountCanvas && (
           <div

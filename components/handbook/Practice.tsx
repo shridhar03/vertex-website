@@ -9,10 +9,11 @@ import { cn } from '@/lib/utils'
 type Problem = { title: string; difficulty?: string; prompt: string; starter?: string; solution?: string; tests?: string; expected?: string }
 export type PracticeSet = { lang: string; schema?: string; problems: Problem[] }
 
-const ONLINE: Record<string, { name: string; url: string }> = {
-  java: { name: 'Java', url: 'https://onecompiler.com/java' },
-  cpp: { name: 'C++', url: 'https://onecompiler.com/cpp' },
-  csharp: { name: 'C#', url: 'https://onecompiler.com/csharp' },
+/** Compiled languages can't run in the browser: same as the original handbook, show how to run them locally. */
+const LOCAL: Record<string, { name: string; cmd: string }> = {
+  java: { name: 'Java', cmd: 'javac Main.java && java Main' },
+  cpp: { name: 'C++', cmd: 'g++ file.cpp && ./a.out' },
+  csharp: { name: 'C#', cmd: 'dotnet new console && dotnet run' },
 }
 
 /** Practice must be typed by hand: block paste, drop, copy, cut and the context menu (a deterrent, not a lock). */
@@ -55,7 +56,7 @@ function Editor({ lang, schema, p }: { lang: string; schema?: string; p: Problem
   const [busy, setBusy] = useState(false)
   const [showSol, setShowSol] = useState(false)
   const prompt = useMemo(() => marked.parse(p.prompt, { async: false }) as string, [p.prompt])
-  const online = ONLINE[lang]
+  const local = LOCAL[lang]
   const canCheck = (lang === 'python' || lang === 'javascript') ? Boolean(p.tests) : lang === 'sql' && Boolean(p.solution)
 
   async function run(check: boolean) {
@@ -75,10 +76,6 @@ function Editor({ lang, schema, p }: { lang: string; schema?: string; p: Problem
         setOut({ table: mine.results, ok, bad: !ok, text: ok ? 'Correct! Your result matches the expected rows.' : 'Not quite. Your rows differ from the expected result.' })
       } else if (lang === 'html') {
         setOut({ html: code })
-      } else if (online) {
-        await navigator.clipboard?.writeText(code).catch(() => {})
-        window.open(online.url, '_blank', 'noopener')
-        setOut({ text: `Your code is copied. Paste it into the ${online.name} compiler that just opened, run it, and compare with the expected output below.` })
       }
     } finally {
       setBusy(false)
@@ -105,11 +102,12 @@ function Editor({ lang, schema, p }: { lang: string; schema?: string; p: Problem
         }}
         className="min-h-72 w-full rounded-[var(--radius-md)] border border-border bg-muted p-4 font-mono text-sm leading-relaxed text-foreground focus-visible:outline-2" />
       <div className="flex flex-wrap gap-3">
-        <Button size="sm" disabled={busy} onClick={() => run(false)}>{online ? `Run online (${online.name})` : lang === 'html' ? 'Preview' : 'Run'}</Button>
+        {!local && <Button size="sm" disabled={busy} onClick={() => run(false)}>{lang === 'html' ? 'Preview' : 'Run'}</Button>}
         {canCheck && <Button size="sm" variant="ghost" disabled={busy} onClick={() => run(true)}>Check</Button>}
         <Button size="sm" variant="ghost" onClick={() => { setCode(p.starter ?? ''); setOut(null) }}>Reset</Button>
         {p.solution && <Button size="sm" variant="link" onClick={() => setShowSol(!showSol)}>{showSol ? 'Hide solution' : 'Show solution'}</Button>}
       </div>
+      {local && <p className="text-sm text-muted-foreground">{local.name} is compiled, so it can&apos;t run in the browser. Run it on your computer with <code>{local.cmd}</code>, then compare with the solution and expected output.</p>}
       {out && (
         <div role="status" className={cn('rounded-[var(--radius-md)] border p-4 grid gap-3', out.ok ? 'border-[var(--color-signal)]' : out.bad ? 'border-destructive' : 'border-border')}>
           {out.ok && <p className="font-semibold text-brand">All tests passed. Well done!</p>}
