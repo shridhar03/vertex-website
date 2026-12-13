@@ -1,5 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
+import type React from 'react'
 import { marked } from 'marked'
 import { Button } from '@/components/ui/button'
 import { PASS_MARK, runJS, runPython, runSQL, type SqlResult } from '@/lib/handbook/runner'
@@ -12,6 +13,15 @@ const ONLINE: Record<string, { name: string; url: string }> = {
   java: { name: 'Java', url: 'https://onecompiler.com/java' },
   cpp: { name: 'C++', url: 'https://onecompiler.com/cpp' },
   csharp: { name: 'C#', url: 'https://onecompiler.com/csharp' },
+}
+
+/** Practice must be typed by hand: block paste, drop, copy, cut and the context menu (a deterrent, not a lock). */
+const noCopy = {
+  onCopy: (e: React.ClipboardEvent) => e.preventDefault(),
+  onCut: (e: React.ClipboardEvent) => e.preventDefault(),
+  onPaste: (e: React.ClipboardEvent) => e.preventDefault(),
+  onDrop: (e: React.DragEvent) => e.preventDefault(),
+  onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
 }
 
 type Out = { text?: string; table?: SqlResult[]; html?: string; ok?: boolean; bad?: boolean }
@@ -81,13 +91,14 @@ function Editor({ lang, schema, p }: { lang: string; schema?: string; p: Problem
         <h3 className="text-h3 font-heading">{p.title}</h3>
         {p.difficulty && <span className="eyebrow">{p.difficulty}</span>}
       </div>
-      <div className="hb-prose" dangerouslySetInnerHTML={{ __html: prompt }} />
+      <div className="hb-prose select-none" {...noCopy} dangerouslySetInnerHTML={{ __html: prompt }} />
+      <p className="text-xs text-muted-foreground">Copy and paste are turned off here. Type your code yourself, that is how it sticks.</p>
       {lang === 'sql' && schema && (
         <details className="rounded-md border border-border p-3"><summary className="cursor-pointer text-sm">Tables used</summary>
           <pre className="mt-2 overflow-x-auto text-xs">{schema}</pre></details>
       )}
       <label className="sr-only" htmlFor="code">Your code</label>
-      <textarea id="code" value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false}
+      <textarea id="code" {...noCopy} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false}
         onKeyDown={(e) => {
           if (e.key === 'Tab') { e.preventDefault(); const t = e.currentTarget, s = t.selectionStart; setCode(code.slice(0, s) + '  ' + code.slice(t.selectionEnd)); requestAnimationFrame(() => { t.selectionStart = t.selectionEnd = s + 2 }) }
           if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(false) }
@@ -112,8 +123,8 @@ function Editor({ lang, schema, p }: { lang: string; schema?: string; p: Problem
           {out.html !== undefined && <iframe title="Preview" sandbox="allow-scripts allow-modals" srcDoc={out.html} className="h-80 w-full rounded-md bg-white" />}
         </div>
       )}
-      {p.expected && <div><p className="eyebrow">Expected output</p><pre className="mt-2 overflow-x-auto rounded-md bg-muted p-4 text-sm">{p.expected}</pre></div>}
-      {showSol && p.solution && <pre className="overflow-x-auto rounded-md bg-muted p-4 text-sm"><code>{p.solution}</code></pre>}
+      {p.expected && <div><p className="eyebrow">Expected output</p><pre {...noCopy} className="select-none mt-2 overflow-x-auto rounded-md bg-muted p-4 text-sm">{p.expected}</pre></div>}
+      {showSol && p.solution && <pre {...noCopy} className="select-none overflow-x-auto rounded-md bg-muted p-4 text-sm"><code>{p.solution}</code></pre>}
     </div>
   )
 }
