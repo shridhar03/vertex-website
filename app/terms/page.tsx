@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms and Conditions" intro={<p>By using this website or enrolling in a course you agree to these terms. Please read them with our <Link href="/privacy">Privacy Policy</Link>.</p>}>
+    <LegalPage title="Terms and Conditions" intro={<p>By using this website or enrolling in a course you agree to these terms. Please read them with our <Link href="/privacy">Privacy Policy</Link> and <Link href="/refund">Refund Policy</Link>.</p>}>
       <h2>1. About us</h2>
       <p>This website is run by {site.legalName}, {site.address}, {site.locality} {site.postalCode}, {site.region}, India (“Vertex”, “we”).</p>
 

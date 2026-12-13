@@ -32,6 +32,7 @@ export function Footer() {
             <li><Link className="hover:text-brand" href="/privacy">Privacy Policy</Link></li>
             <li><Link className="hover:text-brand" href="/terms">Terms &amp; Conditions</Link></li>
             <li><Link className="hover:text-brand" href="/cookies">Cookie Policy</Link></li>
+            <li><Link className="hover:text-brand" href="/refund">Refund Policy</Link></li>
             <li><CookieSettingsButton className="hover:text-brand" /></li>
           </ul>
         </div>
