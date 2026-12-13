@@ -161,3 +161,20 @@
   transition: opacity 300ms ease-out;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.14), transparent 45%);
 }
+
+/* Vertex Handbook: rendered Markdown notes */
+@layer components {
+  .hb-prose { line-height: 1.7; max-width: 75ch; }
+  .hb-prose > * + * { margin-top: 1em; }
+  .hb-prose h1, .hb-prose h2, .hb-prose h3, .hb-prose h4 { font-family: var(--font-heading); line-height: 1.25; margin-top: 1.6em; }
+  .hb-prose h2 { font-size: var(--text-xl, 1.25rem); }
+  .hb-prose ul { list-style: disc; padding-left: 1.4em; }
+  .hb-prose ol { list-style: decimal; padding-left: 1.4em; }
+  .hb-prose a { color: var(--color-signal-text); text-decoration: underline; }
+  .hb-prose code { font-family: var(--font-code); font-size: 0.9em; background: var(--color-surface-raised); padding: 0.1em 0.35em; border-radius: var(--radius-sm); }
+  .hb-prose pre { background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem; overflow-x: auto; }
+  .hb-prose pre code { background: none; padding: 0; }
+  .hb-prose table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+  .hb-prose th, .hb-prose td { border: 1px solid var(--color-border); padding: 0.5em 0.75em; text-align: left; }
+  .hb-prose blockquote { border-left: 3px solid var(--color-signal); padding-left: 1em; color: var(--color-text-muted); }
+}

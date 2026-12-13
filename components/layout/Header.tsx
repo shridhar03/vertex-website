@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 const nav = [
   { href: '/courses/python-full-stack', label: 'Python Full Stack' },
   { href: '/courses/java-full-stack', label: 'Java Full Stack' },
+  { href: '/handbook', label: 'Handbook' },
   { href: '/about', label: copy['nav.about'] },
   { href: '/contact', label: copy['nav.contact'] },
 ]
