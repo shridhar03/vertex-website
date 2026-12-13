@@ -17,6 +17,6 @@ export function LogoMark({ className, title }: { className?: string; title?: str
 export function Logo({ className }: { className?: string }) {
   return (
     <img src={`${base}/brand/vertex-logo-sm.png`} alt="Vertex Technologies" width={400} height={400}
-      className={cn('h-16 w-auto rounded-lg', className)} />
+      className={cn('h-14 w-auto rounded-lg', className)} />
   )
 }

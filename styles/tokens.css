@@ -143,6 +143,7 @@
   --input-radius: var(--radius-md);
   --header-bg: rgb(9 9 10 / 0.6);
   --header-height: 4rem;
+  --bulletin-height: 2.25rem;
   --sticky-bar-bg: rgb(20 20 22 / 0.92);
   --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-ring);
 }
