@@ -10,9 +10,19 @@ create table public.handbook_admins (
 alter table public.handbook_admins enable row level security;
 revoke all on public.handbook_admins from anon, authenticated;
 
+-- Approvers can also be listed by email: they become admins once they sign up and confirm that email.
+create table public.handbook_admin_emails (email text primary key check (email = lower(email)));
+alter table public.handbook_admin_emails enable row level security;
+revoke all on public.handbook_admin_emails from anon, authenticated;
+insert into public.handbook_admin_emails (email) values ('vertextechnologie@gmail.com');
+
 create or replace function public.is_handbook_admin()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.handbook_admins where user_id = (select auth.uid()));
+  select exists (select 1 from public.handbook_admins where user_id = (select auth.uid()))
+      or exists (
+        select 1 from auth.users u join public.handbook_admin_emails e on e.email = lower(u.email)
+        where u.id = (select auth.uid()) and u.email_confirmed_at is not null
+      );
 $$;
 
 create table public.handbook_access (

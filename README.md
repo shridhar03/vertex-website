@@ -111,8 +111,8 @@ Setup:
 supabase db push
 # load content from the handbook folder (needs the service role key; never put it in the site env)
 SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=... npx tsx scripts/handbook/import.ts ../ComputerScienceHandbook
-# make a staff account an approver (after they sign up once)
-# insert into public.handbook_admins (user_id) select id from auth.users where email = 'staff@example.com';
+# approvers: vertextechnologie@gmail.com is seeded; add more with
+# insert into public.handbook_admin_emails (email) values ('staff@example.com');
 ```
 
 In Supabase Auth settings, add the site's `/handbook/account/` URL to the redirect allow list for confirmation emails.
