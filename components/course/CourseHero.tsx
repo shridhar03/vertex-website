@@ -30,6 +30,9 @@ export function CourseHero({ course }: { course: Course }) {
         <h1 className="mt-4 max-w-4xl font-display uppercase text-h1">{course.title}</h1>
       </ViewTransition>
       <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{course.heroLine}</p>
+      <p className="mt-4 font-heading text-xl">
+        Learn from a UGC NET Qualified Professor. <span className="text-brand">Only ₹{course.pricing.price.toLocaleString('en-IN')}</span>
+      </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Magnetic>
           <Button asChild size="lg">

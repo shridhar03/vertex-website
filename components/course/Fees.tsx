@@ -28,6 +28,7 @@ export function Fees({ course }: { course: Course }) {
         <div className="relative rounded-[var(--card-radius)] border border-primary/70 bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
           <p className="eyebrow">Complete course</p>
           <p className="mt-3 font-display text-5xl uppercase md:text-6xl">{inr(price)}</p>
+          <p className="mt-3 font-medium">Learn from a UGC NET Qualified Professor. Only {inr(price)}.</p>
           <p className="mt-3 text-muted-foreground">One fee for the whole {course.duration}, certificate included.</p>
           <p className="mt-4 text-sm font-medium text-foreground">
             First {offer.seats} admissions pay <span className="text-brand">{inr(price - offer.amount)}</span>
