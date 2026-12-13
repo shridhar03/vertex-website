@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' },
 }
 
-const Ph = ({ children }: { children: string }) => <span className="placeholder-tag">{children}</span>
 
 const steps = [
   ['Learn', 'Core concepts taught step by step, starting from the basics.'],
@@ -37,19 +36,11 @@ export default function AboutPage() {
         <p className="mt-4 max-w-3xl text-muted-foreground">
           Our promise is practical, project-first training: 2 mini projects, 1 major project and live-project experience, taught locally in Satara.
         </p>
-        <p className="mt-4"><Ph>[ADD FOUNDING YEAR AND STORY]</Ph></p>
       </section>
 
       <section aria-labelledby="campus-h" className="container-v section-v">
         <h2 id="campus-h" className="text-h2 font-display uppercase">Satara campus</h2>
         <p className="mt-4 text-muted-foreground">{site.address}, {site.locality} {site.postalCode}, {site.region}</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {[0, 1].map((i) => (
-            <div key={i} className="grid aspect-[4/3] place-items-center rounded-[var(--card-radius)] border border-dashed border-border-strong bg-card">
-              <span className="placeholder-tag">[ADD CAMPUS PHOTO]</span>
-            </div>
-          ))}
-        </div>
       </section>
 
       <section aria-labelledby="lab-h" className="container-v section-v">
@@ -57,8 +48,6 @@ export default function AboutPage() {
         <ul className="mt-8 grid gap-3 md:grid-cols-2">
           <li className="rounded-[var(--card-radius)] border border-border bg-card p-4">Hands-on lab sessions</li>
           <li className="rounded-[var(--card-radius)] border border-border bg-card p-4">Project work in teams</li>
-          <li className="rounded-[var(--card-radius)] border border-border bg-card p-4">Number of systems: <Ph>[NUMBER OF SYSTEMS]</Ph></li>
-          <li className="rounded-[var(--card-radius)] border border-border bg-card p-4">Lab specifications: <Ph>[LAB SPECS]</Ph></li>
         </ul>
       </section>
 
