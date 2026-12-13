@@ -39,7 +39,7 @@ export function HandbookAdmin() {
 
   if (loading) return <div className="min-h-64" aria-busy="true" />
   if (!session) return <p>Please <Link className="text-brand underline" href="/handbook/account">sign in</Link> with a staff account.</p>
-  if (isAdmin === false) return <p>This account is not a handbook admin.</p>
+  if (isAdmin === false) return <p>This account is not a Vertex Tech School admin.</p>
 
   return (
     <div className="grid gap-6">

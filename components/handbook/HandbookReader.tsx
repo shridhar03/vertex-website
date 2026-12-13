@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { marked } from 'marked'
 import { Button } from '@/components/ui/button'
-import { accessState, formatDate, type Subject } from '@/lib/handbook/access'
+import { accessState, formatDate, HANDBOOK_FREE, type Subject } from '@/lib/handbook/access'
 import { useHandbookSession } from './useHandbookSession'
 import { cn } from '@/lib/utils'
 
@@ -28,30 +28,38 @@ export function HandbookReader() {
   const state = accessState(row)
 
   useEffect(() => {
-    if (!sb || !session || state.kind !== 'active') return
-    sb.from('handbook_subjects').select('*').order('sort').then(({ data, error }) => {
-      if (error) return setError(error.message)
-      const list = (data ?? []) as Subject[]
+    const show = (list: Subject[]) => {
       setSubjects(list)
       const wanted = new URLSearchParams(window.location.search).get('s')
       setActive(list.find((s) => s.id === wanted)?.id ?? list[0]?.id ?? null)
+    }
+    if (HANDBOOK_FREE) {
+      fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/handbook-data/subjects.json`)
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then(show, (e: Error) => setError(e.message))
+      return
+    }
+    if (!sb || !session || state.kind !== 'active') return
+    sb.from('handbook_subjects').select('*').order('sort').then(({ data, error }) => {
+      if (error) return setError(error.message)
+      show((data ?? []) as Subject[])
     })
   }, [sb, session, state.kind])
 
-  if (loading) return <div className="min-h-64" aria-busy="true" />
-  if (!session || state.kind !== 'active') {
+  if (!HANDBOOK_FREE && loading) return <div className="min-h-64" aria-busy="true" />
+  if (!HANDBOOK_FREE && (!session || state.kind !== 'active')) {
     return (
       <div className="rounded-[var(--radius-lg)] border border-border bg-card p-8 max-w-xl grid gap-4">
         <p className="eyebrow">Members only</p>
-        <h2 className="text-h3 font-heading">{state.kind === 'expired' ? `Your access ended on ${formatDate(state.row.expires_at)}` : 'The Vertex Handbook is for enrolled students'}</h2>
-        <p className="text-muted-foreground">Create an account and submit your payment. Once it is approved you get the full handbook for one year.</p>
+        <h2 className="text-h3 font-heading">{state.kind === 'expired' ? `Your access ended on ${formatDate(state.row.expires_at)}` : 'The Vertex Tech School is for enrolled students'}</h2>
+        <p className="text-muted-foreground">Create an account and submit your payment. Once it is approved you get full Vertex Tech School access for one year.</p>
         <div><Button asChild><Link href="/handbook/account">{session ? 'Check my status' : 'Create account or sign in'}</Link></Button></div>
       </div>
     )
   }
-  if (error) return <p role="alert">Could not load the handbook: {error}</p>
+  if (error) return <p role="alert">Could not load Vertex Tech School: {error}</p>
   if (!subjects) return <div className="min-h-64" aria-busy="true" />
-  if (!subjects.length) return <p>The handbook content is being added. Please check back soon.</p>
+  if (!subjects.length) return <p>Content is being added. Please check back soon.</p>
 
   const subject = subjects.find((s) => s.id === active) ?? subjects[0]
   const d = subject.data

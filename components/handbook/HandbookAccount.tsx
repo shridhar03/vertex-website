@@ -77,8 +77,8 @@ export function HandbookAccount() {
       <div className={`${card} grid gap-4 max-w-xl`}>
         <p className="eyebrow">Subscription active</p>
         <h2 className="text-h3 font-heading">Welcome, {s.row.full_name}</h2>
-        <p className="text-muted-foreground">Your Vertex Handbook access runs until <strong className="text-foreground">{formatDate(s.row.expires_at)}</strong> ({s.daysLeft} days left).</p>
-        <div className="flex flex-wrap gap-3"><Button asChild><Link href="/handbook/read">Open the handbook</Link></Button>{signOut}</div>
+        <p className="text-muted-foreground">Your Vertex Tech School access runs until <strong className="text-foreground">{formatDate(s.row.expires_at)}</strong> ({s.daysLeft} days left).</p>
+        <div className="flex flex-wrap gap-3"><Button asChild><Link href="/handbook/read">Start learning</Link></Button>{signOut}</div>
       </div>
     )
   }
@@ -99,12 +99,12 @@ export function HandbookAccount() {
       </div>
       {(s.kind === 'none' || s.kind === 'rejected' || s.kind === 'pending') && (
         <form onSubmit={onRequest} className={`${card} grid gap-5`} aria-labelledby="req-h">
-          <h2 id="req-h" className="text-h3 font-heading">{s.kind === 'none' ? 'Request handbook access' : 'Update your details'}</h2>
+          <h2 id="req-h" className="text-h3 font-heading">{s.kind === 'none' ? 'Request Vertex Tech School access' : 'Update your details'}</h2>
           <div className="grid gap-2"><Label htmlFor="full_name">Full name</Label><Input id="full_name" name="full_name" required minLength={2} maxLength={80} defaultValue={row?.full_name} /></div>
           <div className="grid gap-2"><Label htmlFor="phone">Phone (WhatsApp)</Label><Input id="phone" name="phone" required inputMode="tel" pattern="\+?[0-9 ]{10,15}" defaultValue={row?.phone} /></div>
           <div className="grid gap-2"><Label htmlFor="course">Course</Label>
             <NativeSelect id="course" name="course" defaultValue={row?.course ?? 'python'}>
-              <option value="python">Python Full Stack</option><option value="java">Java Full Stack</option><option value="handbook-only">Handbook only</option>
+              <option value="python">Python Full Stack</option><option value="java">Java Full Stack</option><option value="handbook-only">Vertex Tech School only</option>
             </NativeSelect></div>
           <div className="grid gap-2"><Label htmlFor="payment_reference">Payment reference (UPI transaction ID or receipt number)</Label><Input id="payment_reference" name="payment_reference" required minLength={4} maxLength={64} defaultValue={row?.payment_reference} /></div>
           <p className="text-xs text-muted-foreground">Never enter card numbers or UPI PINs here. We only need the reference to match your payment.</p>

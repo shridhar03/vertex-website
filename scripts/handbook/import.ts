@@ -2,6 +2,7 @@
  * Loads the Computer Science Handbook content (data/*.js) into the handbook_subjects table.
  *
  *   npx tsx scripts/handbook/import.ts <path-to-ComputerScienceHandbook> --sql out.sql   # write an upsert SQL file
+ *   npx tsx scripts/handbook/import.ts <path> --json public/handbook-data/subjects.json   # free mode: static file
  *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx scripts/handbook/import.ts <path>   # upsert directly
  *
  * The content is paid, so it is never committed to this repo or shipped in the site bundle:
@@ -47,6 +48,12 @@ async function main() {
   const [dir, ...rest] = process.argv.slice(2)
   if (!dir) throw new Error('Usage: import.ts <handbook-folder> [--sql out.sql]')
   const rows = toRows(loadSubjects(dir))
+  const jsonAt = rest.indexOf('--json')
+  if (jsonAt >= 0) {
+    writeFileSync(rest[jsonAt + 1], JSON.stringify(rows))
+    console.log(`Wrote ${rows.length} subjects to ${rest[jsonAt + 1]}`)
+    return
+  }
   const sqlAt = rest.indexOf('--sql')
   if (sqlAt >= 0) {
     writeFileSync(rest[sqlAt + 1], toSql(rows))
