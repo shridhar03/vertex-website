@@ -39,7 +39,6 @@ async function main() {
     ['opengraph-image.tsx', 'opengraph-image.png'],
     ['about/opengraph-image.tsx', 'about/opengraph-image.png'],
     ['contact/opengraph-image.tsx', 'contact/opengraph-image.png'],
-    ['apple-icon.tsx', 'apple-icon.png'],
   ]
   for (const [src, out] of images) {
     const mod = await import(app(src))

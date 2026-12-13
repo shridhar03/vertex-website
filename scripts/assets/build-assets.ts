@@ -3,7 +3,7 @@
  * renders them to PNG/PDF with headless Chrome. Run: npx tsx scripts/assets/build-assets.ts <outDir>
  * No invented facts: every unknown is a bracketed placeholder.
  */
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import puppeteer from 'puppeteer-core'
 import { renderNetworkSvg } from '../../lib/art/network'
@@ -11,10 +11,13 @@ import { renderNetworkSvg } from '../../lib/art/network'
 const out = process.argv[2] ?? 'out/assets'
 const C = { bg: '#05070d', ink: '#f5f7fb', muted: '#8c95ae', volt: '#c6f432', cyan: '#3dd6f5', py: '#ffd43b', java: '#f89820', wa: '#25d366' }
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@500;600;700&family=Geist:wght@400;500;700&family=Geist+Mono:wght@500&display=block" rel="stylesheet">`
-let markN = 0
+// The Vertex Technologies logo exactly as supplied (public/brand). Never redraw or recolour it.
+const brandUri = (f: string) => `data:image/png;base64,${readFileSync(path.join(process.cwd(), 'public/brand', f)).toString('base64')}`
+const MARK = brandUri('icon-512.png')
+const LOGO = brandUri('vertex-logo-sm.png')
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const mark = (size: number, _node?: string) => { const g = `vg${++markN}`; return `<svg viewBox="0 0 530 469" width="${size}" height="${Math.round(size * 469 / 530)}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8862b"/><stop offset=".45" stop-color="#f3dc7a"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><path d="M0 0 L165 72 L265 254 L265 469 Z" fill="${C.ink}"/><path d="M265 254 L365 72 L530 0 L265 469 Z" fill="url(#${g})"/></svg>` }
-const logo = (s: number) => `<div style="display:flex;align-items:center;gap:${s * 0.35}px">${mark(s)}<div style="display:flex;flex-direction:column;line-height:1"><span style="font:600 ${s * 0.55}px 'Bricolage Grotesque';letter-spacing:.06em">VERTEX</span><span style="font:500 ${s * 0.2}px 'Geist Mono';letter-spacing:.24em;color:${C.muted};margin-top:${s * 0.08}px">TECHNOLOGIES · SATARA</span></div></div>`
+const mark = (size: number, _node?: string) => `<img src="${MARK}" alt="" style="width:${size}px !important;height:${size}px !important;max-width:none;flex:none;object-fit:contain;border-radius:${Math.round(size / 8)}px;display:block">`
+const logo = (s: number) => `<img src="${LOGO}" alt="Vertex Technologies" style="height:${Math.round(s * 1.3)}px !important;width:${Math.round(s * 1.3 * 0.95)}px !important;max-width:none;flex:none;align-self:flex-start;object-fit:contain;border-radius:${Math.round(s / 8)}px;display:block">`
 const bgArt = (seed: number, w: number, h: number, accent: string) =>
   `url("data:image/svg+xml;base64,${Buffer.from(renderNetworkSvg(seed, w, h, [C.bg, C.cyan, accent, '#232b42'])).toString('base64')}")`
 
@@ -159,7 +162,7 @@ async function main() {
     }
     await p.close()
   }
-  writeFileSync(path.join(out, 'logo', 'vertex-mark.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 469">${mark(32).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`)
+  copyFileSync(path.join(process.cwd(), 'public/brand/vertex-logo.png'), path.join(out, 'logo', 'vertex-logo.png'))
   await browser.close()
   console.log(`rendered ${assets.length} assets to ${out}`)
 }
