@@ -11,7 +11,9 @@ import { renderNetworkSvg } from '../../lib/art/network'
 const out = process.argv[2] ?? 'out/assets'
 const C = { bg: '#05070d', ink: '#f5f7fb', muted: '#8c95ae', volt: '#c6f432', cyan: '#3dd6f5', py: '#ffd43b', java: '#f89820', wa: '#25d366' }
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@500;600;700&family=Geist:wght@400;500;700&family=Geist+Mono:wght@500&display=block" rel="stylesheet">`
-const mark = (size: number, node = C.volt) => `<svg viewBox="0 0 32 32" width="${size}" height="${size}"><path d="M5 6 L16 25 L27 6" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="6" r="2.3" fill="${C.ink}"/><circle cx="27" cy="6" r="2.3" fill="${C.ink}"/><circle cx="16" cy="25" r="5" fill="${node}" opacity=".3"/><circle cx="16" cy="25" r="3.3" fill="${node}"/></svg>`
+let markN = 0
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const mark = (size: number, _node?: string) => { const g = `vg${++markN}`; return `<svg viewBox="0 0 530 469" width="${size}" height="${Math.round(size * 469 / 530)}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8862b"/><stop offset=".45" stop-color="#f3dc7a"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><path d="M0 0 L165 72 L265 254 L265 469 Z" fill="${C.ink}"/><path d="M265 254 L365 72 L530 0 L265 469 Z" fill="url(#${g})"/></svg>` }
 const logo = (s: number) => `<div style="display:flex;align-items:center;gap:${s * 0.35}px">${mark(s)}<div style="display:flex;flex-direction:column;line-height:1"><span style="font:600 ${s * 0.55}px 'Bricolage Grotesque';letter-spacing:.06em">VERTEX</span><span style="font:500 ${s * 0.2}px 'Geist Mono';letter-spacing:.24em;color:${C.muted};margin-top:${s * 0.08}px">TECHNOLOGIES · SATARA</span></div></div>`
 const bgArt = (seed: number, w: number, h: number, accent: string) =>
   `url("data:image/svg+xml;base64,${Buffer.from(renderNetworkSvg(seed, w, h, [C.bg, C.cyan, accent, '#232b42'])).toString('base64')}")`
@@ -157,7 +159,7 @@ async function main() {
     }
     await p.close()
   }
-  writeFileSync(path.join(out, 'logo', 'vertex-mark.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${mark(32).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`)
+  writeFileSync(path.join(out, 'logo', 'vertex-mark.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 469">${mark(32).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`)
   await browser.close()
   console.log(`rendered ${assets.length} assets to ${out}`)
 }

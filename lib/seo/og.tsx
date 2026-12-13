@@ -16,11 +16,9 @@ export function renderOg({ eyebrow, title, seed, accent = '#ff6a5c' }: { eyebrow
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(5,7,13,0.95) 0%, rgba(5,7,13,0.7) 55%, rgba(5,7,13,0) 100%)' }} />
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', position: 'relative', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <svg viewBox="0 0 32 32" width="56" height="56">
-              <path d="M5 6 L16 25 L27 6" fill="none" stroke="#f5f7fb" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="5" cy="6" r="2.3" fill="#f5f7fb" />
-              <circle cx="27" cy="6" r="2.3" fill="#f5f7fb" />
-              <circle cx="16" cy="25" r="3.4" fill="#d92b20" />
+            <svg viewBox="0 0 530 469" width="60" height="53">
+              <path d="M0 0 L165 72 L265 254 L265 469 Z" fill="#f5f7fb" />
+              <path d="M265 254 L365 72 L530 0 L265 469 Z" fill="#e3c25a" />
             </svg>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: 2 }}>VERTEX</span>
