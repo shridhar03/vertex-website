@@ -20,7 +20,7 @@ export const site = {
   days: 'Monday to Saturday',
   hours: '9:00 AM to 8:00 PM',
   /** Launch offer shown on course pages and the fees section. */
-  launchOffer: { amount: 1000, seats: 10, text: '₹1,000 off for the first 10 students' },
+  launchOffer: { amount: 1000, seats: 10, text: '₹1,000 off for the first 10 admissions' },
   /** Google Maps "Embed a map" src URL. Empty until the team adds it. */
   mapsEmbedUrl: '',
   social: {

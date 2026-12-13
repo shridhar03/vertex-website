@@ -47,7 +47,7 @@ export function CourseHero({ course }: { course: Course }) {
       </p>
       <dl className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
         <Fact label="Duration" value={course.duration} />
-        <Fact label="Fees from" value={`₹${course.pricing.oneTime.toLocaleString('en-IN')}`} />
+        <Fact label="Course fee" value={`₹${course.pricing.price.toLocaleString('en-IN')}`} />
         <Fact label="Batches" value={course.batches} />
         <Fact label="Mode" value={course.mode} />
       </dl>

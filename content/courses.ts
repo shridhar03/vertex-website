@@ -41,8 +41,8 @@ export interface Course {
   batches: string
   mode: string
   fees: string
-  /** Fees in rupees. Paying monthly runs for `months` months; paying once costs `oneTime`. */
-  pricing: { monthly: number; months: number; oneTime: number }
+  /** Full course fee in rupees (one price, includes the certificate). */
+  pricing: { price: number }
   faq: Faq[]
 }
 
@@ -66,7 +66,7 @@ const sharedFaq: Faq[] = [
   },
   {
     q: 'How long is the course and what are the fees?',
-    a: 'Both courses run for 3 months. Python Full Stack is ₹4,000 paid at once or ₹1,500 a month (₹4,500 in total). Java Full Stack is ₹5,000 paid at once or ₹2,000 a month (₹6,000 in total). The first 10 students get ₹1,000 off.',
+    a: 'Both courses run for 3 months. Python Full Stack and Java Full Stack are ₹10,000 each for the complete course, including the course completion certificate. The first 10 admissions get ₹1,000 off (₹9,000).',
   },
   {
     q: 'Will I get a certificate?',
@@ -145,8 +145,8 @@ export const courses: Record<CourseSlug, Course> = {
     duration: '3 months',
     batches: 'New batch starts 20 December 2026',
     mode: '[ONLINE / OFFLINE / BOTH]',
-    fees: '₹4,000 paid at once, or ₹1,500 a month for 3 months (₹4,500)',
-    pricing: { monthly: 1500, months: 3, oneTime: 4000 },
+    fees: '₹10,000 for the complete course, including the course completion certificate',
+    pricing: { price: 10000 },
     faq: [
       { q: 'Why Python for full stack?', a: 'Python is readable for beginners and widely used for web back ends, automation and data work, so the skills carry over to many roles.' },
       ...sharedFaq,
@@ -216,8 +216,8 @@ export const courses: Record<CourseSlug, Course> = {
     duration: '3 months',
     batches: 'New batch starts 20 December 2026',
     mode: '[ONLINE / OFFLINE / BOTH]',
-    fees: '₹5,000 paid at once, or ₹2,000 a month for 3 months (₹6,000)',
-    pricing: { monthly: 2000, months: 3, oneTime: 5000 },
+    fees: '₹10,000 for the complete course, including the course completion certificate',
+    pricing: { price: 10000 },
     faq: [
       { q: 'Why Java for full stack?', a: 'Java and Spring Boot are widely used for enterprise and banking software, and the strong typing builds good engineering habits.' },
       ...sharedFaq,
