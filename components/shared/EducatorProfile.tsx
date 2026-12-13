@@ -50,7 +50,7 @@ export function EducatorProfile() {
   const card = 'rounded-[var(--card-radius)] border border-border bg-card p-6'
   return (
     <section id="educator" aria-labelledby="educator-h" className="container-v section-v scroll-mt-24">
-      <p className="eyebrow">Meet your educator</p>
+      <p className="eyebrow">Meet our founder · Vertex Technologies, Satara</p>
       <h2 id="educator-h" className="mt-3 text-h2 font-display uppercase">{educator.name}</h2>
       <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
         <div className="mx-auto aspect-[4/5] w-full max-w-xs md:max-w-none">
