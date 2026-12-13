@@ -49,8 +49,7 @@ export function courseJsonLd(course: Course) {
     provider: { '@type': 'EducationalOrganization', name: site.name, '@id': abs('/#org'), url: abs('/') },
     teaches: course.outcomes,
     offers: [
-      { '@type': 'Offer', category: 'Paid', price: course.pricing.oneTime, priceCurrency: 'INR', description: 'One-time payment' },
-      { '@type': 'Offer', category: 'Paid', price: course.pricing.monthly * course.pricing.months, priceCurrency: 'INR', description: `₹${course.pricing.monthly.toLocaleString('en-IN')} a month for ${course.pricing.months} months` },
+      { '@type': 'Offer', category: 'Paid', price: course.pricing.price, priceCurrency: 'INR', description: 'Complete course with course completion certificate' },
     ],
     syllabusSections: course.modules.map((m) => ({ '@type': 'Syllabus', name: m.title, description: m.topics.join(', ') })),
     hasCourseInstance: {

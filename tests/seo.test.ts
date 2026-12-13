@@ -44,7 +44,7 @@ describe('breadcrumbJsonLd', () => {
 describe('sitemap + robots', () => {
   it('lists the 6 indexable routes, not thank-you', () => {
     const urls = sitemap().map((e) => new URL(e.url).pathname)
-    expect(urls.sort()).toEqual(['/', '/about', '/contact', '/courses/java-full-stack', '/courses/python-full-stack', '/handbook'])
+    expect(urls.sort()).toEqual(['/', '/about', '/contact', '/cookies', '/courses/java-full-stack', '/courses/python-full-stack', '/handbook', '/privacy', '/refund', '/terms'])
   })
   it('robots points to the sitemap and disallows thank-you', () => {
     const r = robots()

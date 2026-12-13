@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { WhatsAppIcon } from '@/components/layout/WhatsAppIcon'
 import { copy } from '@/content/copy'
+import { CourseTags } from './CourseTags'
 import { cn } from '@/lib/utils'
 
 export function Fact({ label, value }: { label: string; value: string }) {
@@ -30,6 +31,7 @@ export function CourseHero({ course }: { course: Course }) {
         <h1 className="mt-4 max-w-4xl font-display uppercase text-h1">{course.title}</h1>
       </ViewTransition>
       <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{course.heroLine}</p>
+      <CourseTags course={course} className="mt-5" />
       <div className="mt-8 flex flex-wrap gap-3">
         <Magnetic>
           <Button asChild size="lg">
@@ -47,7 +49,7 @@ export function CourseHero({ course }: { course: Course }) {
       </p>
       <dl className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
         <Fact label="Duration" value={course.duration} />
-        <Fact label="Fees from" value={`₹${course.pricing.oneTime.toLocaleString('en-IN')}`} />
+        <Fact label="Course fee" value={`₹${course.pricing.price.toLocaleString('en-IN')}`} />
         <Fact label="Batches" value={course.batches} />
         <Fact label="Mode" value={course.mode} />
       </dl>

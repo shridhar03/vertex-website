@@ -10,5 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u('/handbook'), changeFrequency: 'monthly', priority: 0.7 },
     { url: u('/about'), changeFrequency: 'yearly', priority: 0.6 },
     { url: u('/contact'), changeFrequency: 'yearly', priority: 0.8 },
+    ...['/privacy', '/terms', '/cookies', '/refund'].map((p) => ({ url: u(p), changeFrequency: 'yearly' as const, priority: 0.3 })),
   ]
 }

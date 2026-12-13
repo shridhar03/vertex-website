@@ -4,7 +4,9 @@ import { Anton, Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers/Providers'
 import { Header } from '@/components/layout/Header'
+import { Bulletin } from '@/components/layout/Bulletin'
 import { Footer } from '@/components/layout/Footer'
+import { CookieConsent } from '@/components/legal/CookieConsent'
 import { StickyEnquireBar } from '@/components/layout/StickyEnquireBar'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </a>
           <ScrollProgress />
           <WorldMount />
+          <Bulletin />
           <Header />
           <ViewTransition default="curtain">
             <main id="main" tabIndex={-1} className="relative z-10 outline-none">
@@ -54,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </ViewTransition>
           <Footer />
           <StickyEnquireBar />
+          <CookieConsent />
           <Cursor />
           <SmoothScroll />
         </Providers>

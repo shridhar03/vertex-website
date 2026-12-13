@@ -3,7 +3,7 @@
  * renders them to PNG/PDF with headless Chrome. Run: npx tsx scripts/assets/build-assets.ts <outDir>
  * No invented facts: every unknown is a bracketed placeholder.
  */
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import puppeteer from 'puppeteer-core'
 import { renderNetworkSvg } from '../../lib/art/network'
@@ -11,8 +11,13 @@ import { renderNetworkSvg } from '../../lib/art/network'
 const out = process.argv[2] ?? 'out/assets'
 const C = { bg: '#05070d', ink: '#f5f7fb', muted: '#8c95ae', volt: '#c6f432', cyan: '#3dd6f5', py: '#ffd43b', java: '#f89820', wa: '#25d366' }
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@500;600;700&family=Geist:wght@400;500;700&family=Geist+Mono:wght@500&display=block" rel="stylesheet">`
-const mark = (size: number, node = C.volt) => `<svg viewBox="0 0 32 32" width="${size}" height="${size}"><path d="M5 6 L16 25 L27 6" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="6" r="2.3" fill="${C.ink}"/><circle cx="27" cy="6" r="2.3" fill="${C.ink}"/><circle cx="16" cy="25" r="5" fill="${node}" opacity=".3"/><circle cx="16" cy="25" r="3.3" fill="${node}"/></svg>`
-const logo = (s: number) => `<div style="display:flex;align-items:center;gap:${s * 0.35}px">${mark(s)}<div style="display:flex;flex-direction:column;line-height:1"><span style="font:600 ${s * 0.55}px 'Bricolage Grotesque';letter-spacing:.06em">VERTEX</span><span style="font:500 ${s * 0.2}px 'Geist Mono';letter-spacing:.24em;color:${C.muted};margin-top:${s * 0.08}px">TECHNOLOGIES · SATARA</span></div></div>`
+// The Vertex Technologies logo exactly as supplied (public/brand). Never redraw or recolour it.
+const brandUri = (f: string) => `data:image/png;base64,${readFileSync(path.join(process.cwd(), 'public/brand', f)).toString('base64')}`
+const MARK = brandUri('icon-512.png')
+const LOGO = brandUri('vertex-logo-sm.png')
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const mark = (size: number, _node?: string) => `<img src="${MARK}" alt="" style="width:${size}px !important;height:${size}px !important;max-width:none;flex:none;object-fit:contain;border-radius:${Math.round(size / 8)}px;display:block">`
+const logo = (s: number) => `<img src="${LOGO}" alt="Vertex Technologies" style="height:${Math.round(s * 1.3)}px !important;width:${Math.round(s * 1.3)}px !important;max-width:none;flex:none;align-self:flex-start;object-fit:contain;border-radius:${Math.round(s / 8)}px;display:block">`
 const bgArt = (seed: number, w: number, h: number, accent: string) =>
   `url("data:image/svg+xml;base64,${Buffer.from(renderNetworkSvg(seed, w, h, [C.bg, C.cyan, accent, '#232b42'])).toString('base64')}")`
 
@@ -40,8 +45,8 @@ const roadmap = (fs: number, accent: string) =>
     .join('')}</div>`
 
 const courses = {
-  python: { name: 'Python Full Stack', fee: '₹4,000', accent: C.py, stack: ['Python', 'React', 'Django REST', 'PostgreSQL', 'Git', 'Deploy'], seed: 41 },
-  java: { name: 'Java Full Stack', fee: '₹5,000', accent: C.java, stack: ['Core Java', 'Spring Boot', 'Hibernate', 'React', 'MySQL', 'Deploy'], seed: 53 },
+  python: { name: 'Python Full Stack', fee: '₹9,999', accent: C.py, stack: ['Python', 'React', 'Django REST', 'PostgreSQL', 'Git', 'Deploy'], seed: 41 },
+  java: { name: 'Java Full Stack', fee: '₹9,499', accent: C.java, stack: ['Core Java', 'Spring Boot', 'Hibernate', 'React', 'MySQL', 'Deploy'], seed: 53 },
 } as const
 
 type Asset = { file: string; w: number; h: number; html: string; pdf?: { format: 'A4' | 'A3' } }
@@ -57,7 +62,7 @@ for (const [key, c] of Object.entries(courses)) {
       <h1 style="font-size:132px;margin-top:22px">${c.name.replace(' ', '<br>')}</h1>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">${c.stack.map((s) => `<span class="chip" style="font-size:24px;padding:8px 18px">${s}</span>`).join('')}</div>
       <p style="font-size:32px;color:#c7ccda;margin-top:34px;max-width:860px">Build 2 mini projects, 1 major project and work on a live project in a team.</p>
-      <p style="font-size:30px;margin-top:26px">3 months · from <b>${c.fee}</b> · <span style="color:${C.volt}">₹1,000 off for the first 10 students</span></p>
+      <p style="font-size:30px;margin-top:26px">3 months · <b>${c.fee}</b> · <span style="color:${C.volt}">₹1,000 off for the first 10 admissions</span></p>
       <div style="display:flex;gap:18px;margin-top:44px;align-items:center"><span class="cta" style="font-size:32px;padding:22px 40px">Enquire Now</span><span style="font-size:28px">WhatsApp <span>+91 70572 62648</span></span></div></div>`, c.seed, c.accent),
   })
   assets.push({
@@ -67,8 +72,8 @@ for (const [key, c] of Object.entries(courses)) {
       <div><p class="eyebrow" style="font-size:28px;color:${c.accent}">Admissions open</p>
       <h1 style="font-size:150px;margin-top:24px">${c.name.replace(' ', '<br>')}</h1>
       <p style="font-family:'Geist Mono';font-size:30px;color:#c7ccda;margin-top:36px;line-height:1.6">${c.stack.join(' · ')}</p>
-      <p style="font-size:34px;margin-top:40px">3 months · from <b>${c.fee}</b></p>
-      <p style="font-size:34px;margin-top:12px;color:${C.volt}">₹1,000 off for the first 10 students</p>
+      <p style="font-size:34px;margin-top:40px">3 months · <b>${c.fee}</b></p>
+      <p style="font-size:34px;margin-top:12px;color:${C.volt}">₹1,000 off for the first 10 admissions</p>
       <div style="margin-top:60px">${roadmap(30, c.accent)}</div>
       <div style="display:flex;flex-direction:column;gap:20px;margin-top:70px;align-items:flex-start"><span class="cta" style="font-size:36px;padding:26px 48px">Enquire Now</span><span style="font-size:30px">WhatsApp <span>+91 70572 62648</span></span></div></div>`, c.seed + 1, c.accent),
   })
@@ -99,7 +104,7 @@ assets.push({ file: 'print/admission-poster-A3', w: posterW, h: posterH, pdf: { 
   <div style="margin-top:44px">${roadmap(24, C.cyan)}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:50px;font-size:24px">
     <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Call: <span>+91 70572 62648</span></div>
-    <div>Visit: <span class="ph">[ADDRESS]</span></div><div>WhatsApp: <span>+91 70572 62648</span></div></div>
+    <div>Visit: <span>Hall No. 206, Fortune Plaza, Godoli, Satara 415002</span></div><div>WhatsApp: <span>+91 70572 62648</span></div></div>
   <span class="cta" style="font-size:34px;padding:24px 48px;margin-top:50px">Enquire Now</span></div></div>`, 31) })
 
 const a4W = 794, a4H = 1123
@@ -120,9 +125,9 @@ assets.push({ file: 'print/course-brochure-A4', w: a4W, h: a4H * 2, pdf: { forma
     <p style="font-size:20px;color:#c7ccda;margin-top:20px;max-width:560px">Python Full Stack and Java Full Stack courses in Satara. Learn the skills, build real projects and work in a team on a live project.</p>
     <div style="margin-top:40px">${roadmap(15, C.cyan)}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:40px;font-size:15px">
-      <div>Duration: 3 months</div><div>Fees: Python ₹4,000 · Java ₹5,000 (one-time)</div>
+      <div>Duration: 3 months</div><div>Fees: Python ₹9,999 · Java ₹9,499, certificate included</div>
       <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Mode: <span class="ph">[ONLINE / OFFLINE / BOTH]</span></div>
-      <div style="grid-column:1/-1;color:${C.volt}">Launch offer: ₹1,000 off for the first 10 students</div></div></div>
+      <div style="grid-column:1/-1;color:${C.volt}">Launch offer: ₹1,000 off for the first 10 admissions</div></div></div>
   </section>
   <section style="position:absolute;top:${a4H}px;left:0;width:${a4W}px;height:${a4H}px;padding:56px;display:flex;flex-direction:column;gap:22px;background:${C.bg}">
     <div style="display:flex;gap:18px">
@@ -130,7 +135,7 @@ assets.push({ file: 'print/course-brochure-A4', w: a4W, h: a4H * 2, pdf: { forma
     ${brochureCol('java', ['Core Java &amp; OOP', 'Collections &amp; exceptions', 'JDBC', 'HTML, CSS &amp; JavaScript', 'React', 'Spring Boot', 'Spring Data JPA / Hibernate', 'REST APIs &amp; Spring Security', 'MySQL', 'Git &amp; GitHub', 'Deployment'], ['Mini 1: Library Management System', 'Mini 2: Employee Management REST API', 'Major: Banking or Hospital system', 'Live project in a team'])}
     </div>
     <div style="border:1px solid #232b42;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px">
-      <div style="font-size:14px;line-height:1.9"><div>Visit: <span class="ph">[ADDRESS]</span></div><div>Call: <span>+91 70572 62648</span> · WhatsApp: <span>+91 70572 62648</span></div><div>Email: <span>vertextechnologie@gmail.com</span></div></div>
+      <div style="font-size:14px;line-height:1.9"><div>Visit: <span>Hall No. 206, Fortune Plaza, Godoli, Satara 415002</span></div><div>Call: <span>+91 70572 62648</span> · WhatsApp: <span>+91 70572 62648</span></div><div>Email: <span>vertextechnologie@gmail.com</span></div></div>
       <span class="cta" style="font-size:18px;padding:14px 26px">Enquire Now</span></div>
   </section>`, 33) })
 
@@ -157,7 +162,7 @@ async function main() {
     }
     await p.close()
   }
-  writeFileSync(path.join(out, 'logo', 'vertex-mark.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${mark(32).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`)
+  copyFileSync(path.join(process.cwd(), 'public/brand/vertex-logo.jpg'), path.join(out, 'logo', 'vertex-logo.jpg'))
   await browser.close()
   console.log(`rendered ${assets.length} assets to ${out}`)
 }

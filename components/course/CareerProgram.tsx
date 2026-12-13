@@ -25,7 +25,6 @@ function CheckList({ items, accent, cols = true }: { items: readonly string[]; a
 export function CareerProgram({ course }: { course: Course }) {
   const track = tracks[course.slug]
   const accent = course.accent === 'python' ? 'text-python' : 'text-java'
-  const { monthly, months } = course.pricing
   const card = 'rounded-[var(--card-radius)] border border-border bg-card p-6 shadow-[var(--shadow-card)]'
 
   return (
@@ -37,7 +36,7 @@ export function CareerProgram({ course }: { course: Course }) {
         career development and industry-readiness program.
       </p>
       <p className="mt-4 font-heading text-xl">
-        {inr(monthly * months)} <span className="text-base text-muted-foreground">({inr(monthly)}/month × {months} months)</span>
+        {inr(course.pricing.price)} <span className="text-base text-muted-foreground">complete course, certificate included</span>
       </p>
 
       {/* Ecosystem */}

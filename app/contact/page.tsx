@@ -1,3 +1,4 @@
+import { ConsentMap } from '@/components/legal/CookieConsent'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
@@ -65,7 +66,7 @@ export default function ContactPage() {
           <div className={card}>
             <MapPin aria-hidden className="mb-3 size-6 text-brand" />
             <h3 className="font-medium">Visit</h3>
-            <p className="mt-3"><span className={ph(site.address)}>{site.address}</span>, {site.locality}, {site.region}</p>
+            <p className="mt-3"><span className={ph(site.address)}>{site.address}</span>, {site.locality} {site.postalCode}, {site.region}</p>
             <p className="mt-2 text-muted-foreground">Open: {site.days}, {site.hours}</p>
           </div>
         </div>
@@ -73,20 +74,8 @@ export default function ContactPage() {
 
       <section aria-label="Map" className="container-v pb-24">
         <div className="aspect-[16/9] w-full overflow-hidden rounded-[var(--card-radius)] border border-border bg-card">
-          {site.mapsEmbedUrl ? (
-            <iframe
-              src={site.mapsEmbedUrl}
-              title={`Map showing ${site.name} in ${site.locality}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="size-full border-0"
-            />
-          ) : (
-            <div className="flex size-full flex-col items-center justify-center gap-2 p-6 text-center">
-              <span className="placeholder-tag">[ADD GOOGLE MAPS EMBED]</span>
-              <span className="text-muted-foreground">{site.address}</span>
-            </div>
-          )}
+          <ConsentMap src={site.mapsEmbedUrl} title={`Map showing ${site.name} in ${site.locality}`}
+            fallback={`${site.address}, ${site.locality} ${site.postalCode}`} />
         </div>
       </section>
     </>

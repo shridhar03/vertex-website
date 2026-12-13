@@ -29,11 +29,10 @@ describe('courses', () => {
     expect(c.batches).toBe('New batch starts 20 December 2026')
   })
   it('uses the real fees from the institute', () => {
-    expect(courses['python-full-stack'].pricing).toEqual({ monthly: 1500, months: 3, oneTime: 4000 })
-    expect(courses['java-full-stack'].pricing).toEqual({ monthly: 2000, months: 3, oneTime: 5000 })
+    expect(courses['python-full-stack'].pricing).toEqual({ price: 9999 })
+    expect(courses['java-full-stack'].pricing).toEqual({ price: 9499 })
     for (const c of courseList) {
       expect(c.duration).toBe('3 months')
-      expect(c.pricing.oneTime).toBeLessThan(c.pricing.monthly * c.pricing.months)
     }
     expect(site.launchOffer).toMatchObject({ amount: 1000, seats: 10 })
   })
@@ -44,7 +43,7 @@ describe('courses', () => {
 
 describe('site', () => {
   it('keeps placeholders for details not yet provided', () => {
-    expect(site.address).toBe('[ADDRESS]')
+    expect(site.address).toBe('Hall No. 206, Fortune Plaza, Godoli')
   })
   it('uses the real phone and WhatsApp number with the India country code', () => {
     expect(site.phone).toBe('+91 70572 62648')

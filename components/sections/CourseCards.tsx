@@ -1,3 +1,4 @@
+import { CourseTags } from '@/components/course/CourseTags'
 import Link from 'next/link'
 import { ViewTransition } from 'react'
 import { ArrowRight } from 'lucide-react'
@@ -24,6 +25,7 @@ export function CourseCards() {
                   </div>
                 </ViewTransition>
                 <p className="mt-4 text-muted-foreground">{c.heroLine}</p>
+                <CourseTags course={c} className="mt-4" />
                 <ul className="mt-5 space-y-2 text-sm">
                   {c.outcomes.slice(0, 3).map((o) => (
                     <li key={o} className="flex gap-2"><span aria-hidden className={c.accent === 'python' ? 'text-python' : 'text-java'}>→</span><span className="min-w-0">{o}</span></li>

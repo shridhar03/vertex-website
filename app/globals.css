@@ -45,7 +45,7 @@
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-padding-top: calc(var(--header-height) + var(--bulletin-height) + 1rem);
   }
   html[data-theme="light"] {
     color-scheme: light;

@@ -40,7 +40,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 h-[var(--header-height)] transition-[background-color,border-color] duration-300',
+        'fixed inset-x-0 top-[var(--bulletin-height)] z-50 h-[var(--header-height)] transition-[background-color,border-color] duration-300',
         scrolled || open ? 'bg-[var(--header-bg)] backdrop-blur-xl border-b border-border' : 'border-b border-transparent',
       )}>
       <div className="container-v flex h-full items-center justify-between gap-4">
