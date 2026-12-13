@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms and Conditions" intro={<p>By using this website or enrolling in a course you agree to these terms. Please read them with our <Link href="/privacy">Privacy Policy</Link> and <Link href="/refund">Refund Policy</Link>.</p>}>
+    <LegalPage title="Terms and Conditions" intro={<p>By using this website or enrolling in a course you agree to these terms. Please read them with our <Link href="/privacy">Privacy Policy</Link>.</p>}>
       <h2>1. About us</h2>
       <p>This website is run by {site.legalName}, {site.address}, {site.locality} {site.postalCode}, {site.region}, India (“Vertex”, “we”).</p>
 
@@ -20,7 +20,7 @@ export default function TermsPage() {
         <li>Course details, fees, batch dates and offers shown on this site may change. The fee confirmed on your admission receipt applies to you.</li>
         <li>The launch offer (₹1,000 off) applies to the first 10 confirmed admissions per the order of fee payment, and cannot be exchanged for cash or combined with other offers unless we say so.</li>
         <li>A seat is confirmed only after the fee (or first instalment, if agreed) is paid and a receipt is issued.</li>
-        <li>We may reschedule or merge a batch if too few students enrol. If we cancel a batch, you get a full refund or a seat in another batch.</li>
+        <li>We may reschedule or merge a batch if too few students enrol. If we cancel a batch, you get a seat in another batch.</li>
         <li>Placement support, interview preparation and career guidance are part of the program. We do not guarantee a job, salary or placement.</li>
       </ul>
 
@@ -28,7 +28,7 @@ export default function TermsPage() {
       <p>A course completion certificate is issued after you complete the course, the required projects and the final assessment, and the fee is fully paid. Certificates are issued by Vertex Technologies and are not a university degree or government qualification.</p>
 
       <h2>4. Student conduct</h2>
-      <p>Be respectful to mentors and classmates, use the lab and equipment with care, and do your own work. We may suspend or remove a student for harassment, cheating, damage or misuse of the lab, without refund for the remaining period.</p>
+      <p>Be respectful to mentors and classmates, use the lab and equipment with care, and do your own work. We may suspend or remove a student for harassment, cheating, damage or misuse of the lab.</p>
 
       <h2>5. Vertex Tech School</h2>
       <p>Vertex Tech School (notes, tests, interview Q&amp;A and coding practice) is offered free for now. We may change, limit or end free access, or make it part of paid courses. Code you run in coding practice runs only in your own browser.</p>
