@@ -29,11 +29,10 @@ describe('courses', () => {
     expect(c.batches).toBe('New batch starts 20 December 2026')
   })
   it('uses the real fees from the institute', () => {
-    expect(courses['python-full-stack'].pricing).toEqual({ price: 10000 })
-    expect(courses['java-full-stack'].pricing).toEqual({ price: 10000 })
+    expect(courses['python-full-stack'].pricing).toEqual({ price: 9999 })
+    expect(courses['java-full-stack'].pricing).toEqual({ price: 11999 })
     for (const c of courseList) {
       expect(c.duration).toBe('3 months')
-      expect(c.pricing.price).toBe(10000)
     }
     expect(site.launchOffer).toMatchObject({ amount: 1000, seats: 10 })
   })
