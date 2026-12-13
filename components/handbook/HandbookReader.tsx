@@ -5,6 +5,7 @@ import { marked } from 'marked'
 import { Button } from '@/components/ui/button'
 import { accessState, formatDate, HANDBOOK_FREE, type Subject } from '@/lib/handbook/access'
 import { useHandbookSession } from './useHandbookSession'
+import { Practice, type PracticeSet } from './Practice'
 import { cn } from '@/lib/utils'
 
 type Tab = 'notes' | 'facts' | 'interview' | 'quiz' | 'practice'
@@ -116,15 +117,7 @@ export function HandbookReader() {
               </details>))}</div>
           )}
           {tab === 'quiz' && <Quiz key={subject.id} items={d.quiz ?? []} />}
-          {tab === 'practice' && (
-            <div className="grid gap-3">{d.practice?.problems.map((p, i) => (
-              <details key={i} className="rounded-[var(--radius-md)] border border-border bg-card p-4">
-                <summary className="cursor-pointer font-medium">{p.title} {p.difficulty && <span className="eyebrow ml-2">{p.difficulty}</span>}</summary>
-                <div className="mt-3 grid gap-3"><Md src={p.prompt} />
-                  {p.solution && <details><summary className="cursor-pointer text-sm text-brand">Show solution</summary><pre className="mt-2 overflow-x-auto rounded-md bg-muted p-4 text-sm"><code>{p.solution}</code></pre></details>}
-                </div>
-              </details>))}</div>
-          )}
+          {tab === 'practice' && d.practice && <Practice key={subject.id} set={d.practice as PracticeSet} />}
         </div>
       </article>
     </div>
