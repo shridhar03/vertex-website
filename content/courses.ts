@@ -62,7 +62,7 @@ const sharedFaq: Faq[] = [
   },
   {
     q: 'What are the batch timings?',
-    a: 'Current batches: [BATCH TIMINGS]. Tell us your preferred time in the enquiry form and we will suggest the best batch.',
+    a: 'The next batch starts on 20 December 2026. Tell us your preferred time in the enquiry form and we will suggest the best batch.',
   },
   {
     q: 'How long is the course and what are the fees?',
@@ -143,7 +143,7 @@ export const courses: Record<CourseSlug, Course> = {
       liveProject(['Python', 'React']),
     ],
     duration: '3 months',
-    batches: '[BATCH TIMINGS]',
+    batches: 'New batch starts 20 December 2026',
     mode: '[ONLINE / OFFLINE / BOTH]',
     fees: '₹4,000 paid at once, or ₹1,500 a month for 3 months (₹4,500)',
     pricing: { monthly: 1500, months: 3, oneTime: 4000 },
@@ -214,7 +214,7 @@ export const courses: Record<CourseSlug, Course> = {
       liveProject(['Java', 'Spring Boot']),
     ],
     duration: '3 months',
-    batches: '[BATCH TIMINGS]',
+    batches: 'New batch starts 20 December 2026',
     mode: '[ONLINE / OFFLINE / BOTH]',
     fees: '₹5,000 paid at once, or ₹2,000 a month for 3 months (₹6,000)',
     pricing: { monthly: 2000, months: 3, oneTime: 5000 },

@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: u('/'), changeFrequency: 'monthly', priority: 1 },
     ...courseList.map((c) => ({ url: u(`/courses/${c.slug}`), changeFrequency: 'monthly' as const, priority: 0.9 })),
+    { url: u('/handbook'), changeFrequency: 'monthly', priority: 0.7 },
     { url: u('/about'), changeFrequency: 'yearly', priority: 0.6 },
     { url: u('/contact'), changeFrequency: 'yearly', priority: 0.8 },
   ]

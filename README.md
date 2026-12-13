@@ -92,3 +92,27 @@ Python helix, Java cup, calm). To protect phones:
 WCAG 2.2 AA target: one H1 per page, skip link, visible focus rings, labelled form fields with inline errors,
 44px touch targets, AA contrast in both themes (checked by `tests/tokens.test.ts`), and `prefers-reduced-motion`
 disables smooth scroll, tilt, magnetic buttons, cursor, 3D and transitions.
+
+## Vertex Handbook (paid, 1-year access)
+
+Pages: `/handbook` (landing), `/handbook/account` (sign up, submit payment reference, see status), `/handbook/read`
+(the handbook), `/handbook/admin` (staff approvals).
+
+- Students sign up with Supabase Auth (email + password), then submit name, phone, course and a payment reference
+  (UPI transaction ID or receipt number). No card details are ever collected.
+- Staff approve on `/handbook/admin`. Approval sets `approved_at = now()`; `expires_at` is `approved_at + 1 year`.
+- The content lives only in `public.handbook_subjects`, readable only while `has_handbook_access()` is true (RLS).
+  It is not committed to this repo or bundled into the site.
+- Migration: `supabase/migrations/20261213000000_handbook_access.sql`.
+
+Setup:
+
+```bash
+supabase db push
+# load content from the handbook folder (needs the service role key; never put it in the site env)
+SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=... npx tsx scripts/handbook/import.ts ../ComputerScienceHandbook
+# approvers: vertextechnologie@gmail.com is seeded; add more with
+# insert into public.handbook_admin_emails (email) values ('staff@example.com');
+```
+
+In Supabase Auth settings, add the site's `/handbook/account/` URL to the redirect allow list for confirmation emails.

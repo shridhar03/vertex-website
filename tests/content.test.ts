@@ -26,7 +26,7 @@ describe('courses', () => {
     expect(m[10].title).toBe('Deployment')
   })
   it.each(courseList)('$slug keeps placeholders for unknown facts', (c) => {
-    expect(c.batches).toBe('[BATCH TIMINGS]')
+    expect(c.batches).toBe('New batch starts 20 December 2026')
   })
   it('uses the real fees from the institute', () => {
     expect(courses['python-full-stack'].pricing).toEqual({ monthly: 1500, months: 3, oneTime: 4000 })
