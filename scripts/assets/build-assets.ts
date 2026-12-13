@@ -41,7 +41,7 @@ const roadmap = (fs: number, accent: string) =>
 
 const courses = {
   python: { name: 'Python Full Stack', fee: '₹9,999', accent: C.py, stack: ['Python', 'React', 'Django REST', 'PostgreSQL', 'Git', 'Deploy'], seed: 41 },
-  java: { name: 'Java Full Stack', fee: '₹11,999', accent: C.java, stack: ['Core Java', 'Spring Boot', 'Hibernate', 'React', 'MySQL', 'Deploy'], seed: 53 },
+  java: { name: 'Java Full Stack', fee: '₹11,499', accent: C.java, stack: ['Core Java', 'Spring Boot', 'Hibernate', 'React', 'MySQL', 'Deploy'], seed: 53 },
 } as const
 
 type Asset = { file: string; w: number; h: number; html: string; pdf?: { format: 'A4' | 'A3' } }
@@ -120,7 +120,7 @@ assets.push({ file: 'print/course-brochure-A4', w: a4W, h: a4H * 2, pdf: { forma
     <p style="font-size:20px;color:#c7ccda;margin-top:20px;max-width:560px">Python Full Stack and Java Full Stack courses in Satara. Learn the skills, build real projects and work in a team on a live project.</p>
     <div style="margin-top:40px">${roadmap(15, C.cyan)}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:40px;font-size:15px">
-      <div>Duration: 3 months</div><div>Fees: Python ₹9,999 · Java ₹11,999, certificate included</div>
+      <div>Duration: 3 months</div><div>Fees: Python ₹9,999 · Java ₹11,499, certificate included</div>
       <div>Batches: <span class="ph">[BATCH TIMINGS]</span></div><div>Mode: <span class="ph">[ONLINE / OFFLINE / BOTH]</span></div>
       <div style="grid-column:1/-1;color:${C.volt}">Launch offer: ₹1,000 off for the first 10 admissions</div></div></div>
   </section>

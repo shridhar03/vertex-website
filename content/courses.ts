@@ -66,7 +66,7 @@ const sharedFaq: Faq[] = [
   },
   {
     q: 'How long is the course and what are the fees?',
-    a: 'Both courses run for 3 months. Python Full Stack is ₹9,999 and Java Full Stack is ₹11,999 for the complete course, including the course completion certificate. The first 10 admissions get ₹1,000 off (₹8,999 and ₹10,999).',
+    a: 'Both courses run for 3 months. Python Full Stack is ₹9,999 and Java Full Stack is ₹11,499 for the complete course, including the course completion certificate. The first 10 admissions get ₹1,000 off (₹8,999 and ₹10,499).',
   },
   {
     q: 'Will I get a certificate?',
@@ -216,8 +216,8 @@ export const courses: Record<CourseSlug, Course> = {
     duration: '3 months',
     batches: 'New batch starts 20 December 2026',
     mode: '[ONLINE / OFFLINE / BOTH]',
-    fees: '₹11,999 for the complete course, including the course completion certificate',
-    pricing: { price: 11999 },
+    fees: '₹11,499 for the complete course, including the course completion certificate',
+    pricing: { price: 11499 },
     faq: [
       { q: 'Why Java for full stack?', a: 'Java and Spring Boot are widely used for enterprise and banking software, and the strong typing builds good engineering habits.' },
       ...sharedFaq,

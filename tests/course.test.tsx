@@ -54,7 +54,7 @@ describe('course page', () => {
 describe('career accelerator program', () => {
   it.each([
     ['python-full-stack', 'Python Full Stack + Career Accelerator Program', '₹9,999', 'Django and databases'],
-    ['java-full-stack', 'Java Full Stack + Career Accelerator Program', '₹11,999', 'JDBC, Spring Boot and MySQL'],
+    ['java-full-stack', 'Java Full Stack + Career Accelerator Program', '₹11,499', 'JDBC, Spring Boot and MySQL'],
   ])('%s shows its program, price, pillars and journey', async (slug, name, total, month2) => {
     await renderCourse(slug)
     expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy()

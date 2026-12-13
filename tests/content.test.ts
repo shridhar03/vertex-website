@@ -30,7 +30,7 @@ describe('courses', () => {
   })
   it('uses the real fees from the institute', () => {
     expect(courses['python-full-stack'].pricing).toEqual({ price: 9999 })
-    expect(courses['java-full-stack'].pricing).toEqual({ price: 11999 })
+    expect(courses['java-full-stack'].pricing).toEqual({ price: 11499 })
     for (const c of courseList) {
       expect(c.duration).toBe('3 months')
     }
