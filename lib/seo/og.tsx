@@ -21,7 +21,7 @@ export function renderOg({ eyebrow, title, seed, accent = '#ff6a5c' }: { eyebrow
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(5,7,13,0.95) 0%, rgba(5,7,13,0.7) 55%, rgba(5,7,13,0) 100%)' }} />
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', position: 'relative', width: '100%' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo} width={133} height={140} alt="" style={{ borderRadius: 16 }} />
+          <img src={logo} width={150} height={150} alt="" style={{ borderRadius: 16 }} />
           <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 820 }}>
             <span style={{ fontSize: 22, letterSpacing: 4, color: accent, textTransform: 'uppercase' }}>{eyebrow}</span>
             <span style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05, marginTop: 16 }}>{title}</span>

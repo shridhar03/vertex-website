@@ -17,7 +17,7 @@ const MARK = brandUri('icon-512.png')
 const LOGO = brandUri('vertex-logo-sm.png')
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const mark = (size: number, _node?: string) => `<img src="${MARK}" alt="" style="width:${size}px !important;height:${size}px !important;max-width:none;flex:none;object-fit:contain;border-radius:${Math.round(size / 8)}px;display:block">`
-const logo = (s: number) => `<img src="${LOGO}" alt="Vertex Technologies" style="height:${Math.round(s * 1.3)}px !important;width:${Math.round(s * 1.3 * 0.95)}px !important;max-width:none;flex:none;align-self:flex-start;object-fit:contain;border-radius:${Math.round(s / 8)}px;display:block">`
+const logo = (s: number) => `<img src="${LOGO}" alt="Vertex Technologies" style="height:${Math.round(s * 1.3)}px !important;width:${Math.round(s * 1.3)}px !important;max-width:none;flex:none;align-self:flex-start;object-fit:contain;border-radius:${Math.round(s / 8)}px;display:block">`
 const bgArt = (seed: number, w: number, h: number, accent: string) =>
   `url("data:image/svg+xml;base64,${Buffer.from(renderNetworkSvg(seed, w, h, [C.bg, C.cyan, accent, '#232b42'])).toString('base64')}")`
 
@@ -162,7 +162,7 @@ async function main() {
     }
     await p.close()
   }
-  copyFileSync(path.join(process.cwd(), 'public/brand/vertex-logo.png'), path.join(out, 'logo', 'vertex-logo.png'))
+  copyFileSync(path.join(process.cwd(), 'public/brand/vertex-logo.jpg'), path.join(out, 'logo', 'vertex-logo.jpg'))
   await browser.close()
   console.log(`rendered ${assets.length} assets to ${out}`)
 }

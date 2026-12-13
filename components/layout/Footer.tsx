@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="relative z-10 border-t border-border bg-[var(--color-bg)] pb-28 pt-16 md:pb-12">
       <div className="container-v grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div className="space-y-4">
-          <Logo className="h-24" />
+          <Logo className="h-32" />
           <p className="max-w-xs text-sm text-muted-foreground">{site.legalName}, {site.locality}, {site.region}.</p>
           <p className="font-heading text-lg">{site.tagline}</p>
         </div>
