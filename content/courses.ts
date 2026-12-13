@@ -29,6 +29,8 @@ export interface Course {
   title: string
   shortTitle: string
   kicker: string
+  /** Optional badge shown on the course card, hero and brochure. */
+  badge?: string
   heroLine: string
   seoTitle: string
   seoDescription: string
@@ -89,6 +91,7 @@ export const courses: Record<CourseSlug, Course> = {
     title: 'Python Programming – Full Stack',
     shortTitle: 'Python Full Stack',
     kicker: 'Python · React · Django · PostgreSQL',
+    badge: 'Foundation to FDE',
     heroLine: 'Write Python, build React frontends, power them with Django APIs, and deploy the whole thing.',
     seoTitle: 'Python Full Stack Course in Satara | Vertex Technologies',
     seoDescription:

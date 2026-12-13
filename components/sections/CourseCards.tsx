@@ -20,6 +20,7 @@ export function CourseCards() {
               <div className="flex h-full min-w-0 flex-col rounded-[var(--card-radius)] border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
                 <ViewTransition name={`course-${c.slug}`} share="morph" default="none">
                   <div>
+                    {c.badge && <span className="mb-3 inline-flex rounded-full border border-primary/60 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">{c.badge}</span>}
                     <p className={cn('eyebrow', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.kicker}</p>
                     <h3 className={cn('mt-3 font-heading text-3xl font-semibold', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.shortTitle}</h3>
                   </div>
