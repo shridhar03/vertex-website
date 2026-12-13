@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { WhatsAppIcon } from '@/components/layout/WhatsAppIcon'
 import { copy } from '@/content/copy'
+import { CourseTags } from './CourseTags'
 import { cn } from '@/lib/utils'
 
 export function Fact({ label, value }: { label: string; value: string }) {
@@ -25,15 +26,12 @@ export function CourseHero({ course }: { course: Course }) {
   const accentText = course.accent === 'python' ? 'text-python' : 'text-java'
   return (
     <section className="container-v pt-28 pb-16 md:pt-36 md:pb-24">
-      {course.badge && <span className="mb-3 inline-flex rounded-full border border-primary/60 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">{course.badge}</span>}
       <p className={cn('eyebrow', accentText)}>{course.kicker}</p>
       <ViewTransition name={`course-${course.slug}`} share="morph" default="none">
         <h1 className="mt-4 max-w-4xl font-display uppercase text-h1">{course.title}</h1>
       </ViewTransition>
       <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{course.heroLine}</p>
-      <p className="mt-4 font-heading text-xl">
-        Learn from a UGC NET Qualified Professor. <span className="text-brand">Only ₹{course.pricing.price.toLocaleString('en-IN')}</span>
-      </p>
+      <CourseTags course={course} className="mt-5" />
       <div className="mt-8 flex flex-wrap gap-3">
         <Magnetic>
           <Button asChild size="lg">

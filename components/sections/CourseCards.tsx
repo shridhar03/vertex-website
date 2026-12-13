@@ -1,4 +1,4 @@
-import { site } from '@/content/site'
+import { CourseTags } from '@/components/course/CourseTags'
 import Link from 'next/link'
 import { ViewTransition } from 'react'
 import { ArrowRight } from 'lucide-react'
@@ -20,18 +20,12 @@ export function CourseCards() {
               <div className="flex h-full min-w-0 flex-col rounded-[var(--card-radius)] border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
                 <ViewTransition name={`course-${c.slug}`} share="morph" default="none">
                   <div>
-                    {c.badge && <span className="mb-3 inline-flex rounded-full border border-primary/60 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">{c.badge}</span>}
                     <p className={cn('eyebrow', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.kicker}</p>
                     <h3 className={cn('mt-3 font-heading text-3xl font-semibold', c.accent === 'python' ? 'text-python' : 'text-java')}>{c.shortTitle}</h3>
                   </div>
                 </ViewTransition>
                 <p className="mt-4 text-muted-foreground">{c.heroLine}</p>
-                <p className="mt-4 font-heading text-lg">
-                  Learn from a UGC NET Qualified Professor. <span className="text-brand">Only ₹{c.pricing.price.toLocaleString('en-IN')}</span>
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Course completion certificate included · First {site.launchOffer.seats} admissions pay ₹{(c.pricing.price - site.launchOffer.amount).toLocaleString('en-IN')}
-                </p>
+                <CourseTags course={c} className="mt-4" />
                 <ul className="mt-5 space-y-2 text-sm">
                   {c.outcomes.slice(0, 3).map((o) => (
                     <li key={o} className="flex gap-2"><span aria-hidden className={c.accent === 'python' ? 'text-python' : 'text-java'}>→</span><span className="min-w-0">{o}</span></li>
