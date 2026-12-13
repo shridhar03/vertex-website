@@ -43,7 +43,7 @@ describe('courses', () => {
 
 describe('site', () => {
   it('keeps placeholders for details not yet provided', () => {
-    expect(site.address).toBe('Hall No. 206, Fortune Plaza, Godoli')
+    expect(site.address).toBe('Hall No. 206, Fortune Plaza, Kamathipura')
   })
   it('uses the real phone and WhatsApp number with the India country code', () => {
     expect(site.phone).toBe('+91 70572 62648')
