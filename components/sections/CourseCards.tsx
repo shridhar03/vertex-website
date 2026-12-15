@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/motion/Reveal'
 import { TiltCard } from '@/components/motion/TiltCard'
 import { Button } from '@/components/ui/button'
+import { BrochureButton } from '@/components/shared/BrochureButton'
 import { copy } from '@/content/copy'
 import { courseList } from '@/content/courses'
 import { cn } from '@/lib/utils'
@@ -32,10 +33,11 @@ export function CourseCards() {
                   ))}
                 </ul>
                 <p className="mt-5 font-mono text-xs text-muted-foreground">{c.modules.length} modules</p>
-                <div className="mt-6 pt-2">
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
                   <Button asChild variant="ghost">
                     <Link href={`/courses/${c.slug}`}>{copy['cta.viewCourse']} <ArrowRight aria-hidden /><span className="sr-only"> {c.shortTitle}</span></Link>
                   </Button>
+                  <BrochureButton course={c} size="md" label="Brochure (PDF)" />
                 </div>
               </div>
             </TiltCard>

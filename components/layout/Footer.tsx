@@ -23,6 +23,12 @@ export function Footer() {
               <li key={c.slug}><Link className="hover:text-brand" href={`/courses/${c.slug}`}>{c.shortTitle}</Link></li>
             ))}
           </ul>
+          <h2 className="mb-4 mt-8 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Free brochures</h2>
+          <ul className="space-y-2 text-sm">
+            {courseList.map((c) => (
+              <li key={c.slug}><a className="hover:text-brand" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${c.brochure}`} download>{c.shortTitle} (PDF)</a></li>
+            ))}
+          </ul>
         </div>
         <div>
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Institute</h2>

@@ -10,6 +10,7 @@ import { Magnetic } from '@/components/motion/Magnetic'
 import { WhatsAppIcon } from '@/components/layout/WhatsAppIcon'
 import { copy } from '@/content/copy'
 import { CourseTags } from './CourseTags'
+import { BrochureButton } from '@/components/shared/BrochureButton'
 import { cn } from '@/lib/utils'
 
 export function Fact({ label, value }: { label: string; value: string }) {
@@ -43,6 +44,7 @@ export function CourseHero({ course }: { course: Course }) {
             <WhatsAppIcon /> {copy['cta.whatsapp']}
           </a>
         </Button>
+        <BrochureButton course={course} label="Free brochure (PDF)" />
       </div>
       <p className="mt-6 inline-flex rounded-full border border-primary/60 bg-primary/10 px-4 py-2 text-sm font-medium">
         Launch offer:&nbsp;<span className="text-brand">{site.launchOffer.text}</span>

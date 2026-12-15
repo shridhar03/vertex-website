@@ -23,6 +23,25 @@ function Photo({ className }: { className?: string }) {
   )
 }
 
+/** Wide photo of the educator speaking at an event. */
+export function SpeakingPhoto({ className, sizes = '(min-width: 1024px) 64rem, 100vw' }: { className?: string; sizes?: string }) {
+  const p = educator.speakingPhoto
+  return (
+    <picture>
+      <source srcSet={`${base}${p.src}.webp`} type="image/webp" sizes={sizes} />
+      <img
+        src={`${base}${p.src}.jpg`}
+        alt={p.alt}
+        width={p.width}
+        height={p.height}
+        loading="lazy"
+        decoding="async"
+        className={cn('h-full w-full object-cover', className)}
+      />
+    </picture>
+  )
+}
+
 export function EducatorLinks({ size = 'lg' }: { size?: 'lg' | 'md' }) {
   return (
     <div className="flex flex-wrap gap-3">
@@ -70,6 +89,10 @@ export function EducatorProfile() {
           <div className="mt-6"><EducatorLinks /></div>
         </div>
       </div>
+      <figure className="mt-10 overflow-hidden rounded-[var(--card-radius)] border border-border bg-card">
+        <div className="aspect-[16/9] md:aspect-[21/9]"><SpeakingPhoto className="object-[60%_35%]" /></div>
+        <figcaption className="px-6 py-4 text-sm text-muted-foreground">{educator.name} speaking at a technology event.</figcaption>
+      </figure>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <div className={card}>
           <h3 className="font-heading text-lg">Education</h3>
@@ -99,18 +122,21 @@ export function EducatorProfile() {
 /** Compact educator card for the home page. */
 export function EducatorCard() {
   return (
-    <div className="grid gap-6 rounded-[var(--card-radius)] border border-border bg-card p-6 sm:grid-cols-[10rem_1fr] md:p-8">
-      <div className="aspect-[4/5] w-40"><Photo /></div>
-      <div>
-        <p className="eyebrow">Your educator</p>
-        <h3 className="mt-2 font-heading text-2xl md:text-3xl">{educator.name}</h3>
-        <p className="mt-1 text-muted-foreground">{educator.role}</p>
-        <ul className="mt-4 space-y-1.5 text-sm">
-          {educator.highlights.map((h) => (
-            <li key={h.label}><span className="font-medium">{h.label}:</span> {h.value}</li>
-          ))}
-        </ul>
-        <div className="mt-5"><EducatorLinks size="md" /></div>
+    <div className="overflow-hidden rounded-[var(--card-radius)] border border-border bg-card">
+      <div className="aspect-[16/9] border-b border-border md:aspect-[5/2]"><SpeakingPhoto className="object-[60%_35%]" /></div>
+      <div className="grid gap-6 p-6 sm:grid-cols-[10rem_1fr] md:p-8">
+        <div className="aspect-[4/5] w-40"><Photo /></div>
+        <div>
+          <p className="eyebrow">Your educator</p>
+          <h3 className="mt-2 font-heading text-2xl md:text-3xl">{educator.name}</h3>
+          <p className="mt-1 text-muted-foreground">{educator.role}</p>
+          <ul className="mt-4 space-y-1.5 text-sm">
+            {educator.highlights.map((h) => (
+              <li key={h.label}><span className="font-medium">{h.label}:</span> {h.value}</li>
+            ))}
+          </ul>
+          <div className="mt-5"><EducatorLinks size="md" /></div>
+        </div>
       </div>
     </div>
   )
