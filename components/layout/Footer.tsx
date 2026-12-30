@@ -35,6 +35,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link className="hover:text-brand" href="/about">About &amp; campus</Link></li>
             <li><Link className="hover:text-brand" href="/contact">Admissions</Link></li>
+            <li><Link className="hover:text-brand" href="/assessment">Student online test</Link></li>
             <li><Link className="hover:text-brand" href="/privacy">Privacy Policy</Link></li>
             <li><Link className="hover:text-brand" href="/terms">Terms &amp; Conditions</Link></li>
             <li><Link className="hover:text-brand" href="/cookies">Cookie Policy</Link></li>

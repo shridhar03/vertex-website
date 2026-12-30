@@ -2,3 +2,8 @@
 # verify_jwt = false is required for the new sb_publishable_ keys, which are not JWTs.
 [functions.submit-enquiry]
 verify_jwt = false
+
+# Staff-only account creation. The function checks the caller's session and staff role itself
+# (verify_jwt = false because publishable keys are not JWTs; an unauthenticated call gets 403).
+[functions.assess-create-student]
+verify_jwt = false
