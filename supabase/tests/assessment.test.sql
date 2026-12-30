@@ -138,3 +138,24 @@ do $$ begin
   assert (select count(*) from assess_ranked('technical') r, assess_tests t where t.id = 'technical' and r.rank <= t.advance_top) = 15, 'top 15 selected';
   raise notice 'all assertions passed';
 end $$;
+
+-- roster sign-in: identity comes from app metadata, one account per college + batch + roll number
+insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data, raw_app_meta_data) values
+  ('00000000-0000-0000-0000-000000000201', 's-abc@students.vertextechnologiesatara.online', now(),
+   '{"assess_student":"true","full_name":"Roster One","phone":"+919876500001"}',
+   '{"college":"YBK COLLEGE","batch":"FY BSC","roll_no":"12"}');
+insert into assess_assignments (test_id, user_id, source) values ('aptitude', '00000000-0000-0000-0000-000000000201', 'login');
+do $$ begin
+  assert (select college || '|' || batch || '|' || roll_no from assess_students where user_id = '00000000-0000-0000-0000-000000000201') = 'YBK COLLEGE|FY BSC|12', 'roster fields come from app metadata';
+  begin
+    insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values
+      ('00000000-0000-0000-0000-000000000202', 's-def@students.vertextechnologiesatara.online',
+       '{"assess_student":"true","full_name":"Roster Dup","phone":"+919876500002"}', '{"college":"YBK COLLEGE","batch":"FY BSC","roll_no":"12"}');
+    raise exception 'SHOULD FAIL: duplicate roll number accepted';
+  exception when unique_violation then null;
+  end;
+  raise notice 'roster assertions passed';
+end $$;
+begin; select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select 'roster in admin list', full_name, college, batch, roll_no from assess_admin_students() where roll_no is not null;
+commit;

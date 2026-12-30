@@ -28,27 +28,35 @@ Deno.serve(createHandler({
     const { data: isAdmin } = await asCaller.rpc('is_handbook_admin')
     return isAdmin === true ? user.user.id : null
   },
-  async createUser(s, createdBy) {
+  async findStudent(s) {
+    const { data, error } = await admin.from('assess_students').select('user_id, phone')
+      .eq('college', s.college).eq('batch', s.batch).eq('roll_no', s.roll_no).maybeSingle()
+    if (error) throw error
+    return data
+  },
+  async createUser(s, email, createdBy) {
     const { data, error } = await admin.auth.admin.createUser({
-      email: s.email,
-      password: s.password,
+      email,
       email_confirm: true,
       user_metadata: { assess_student: 'true', full_name: s.full_name, phone: s.phone },
-      app_metadata: createdBy ? { created_by: createdBy } : {},
+      // Roster identity lives in app metadata, which only the server can set.
+      app_metadata: { college: s.college, batch: s.batch, roll_no: s.roll_no, ...(createdBy ? { created_by: createdBy } : {}) },
     })
     if (error || !data.user) {
-      const msg = /already|registered|exists/i.test(error?.message ?? '') ? 'An account with this email already exists.' : (error?.message ?? 'Could not create the account.')
-      return { error: msg }
+      const exists = /already|registered|exists/i.test(error?.message ?? '')
+      return { error: exists ? 'A student with these details already exists.' : (error?.message ?? 'Could not create the account.'), exists }
     }
     return { id: data.user.id }
   },
-  async isStaffEmail(email) {
-    const { data, error } = await admin.from('handbook_admin_emails').select('email').eq('email', email.toLowerCase()).maybeSingle()
-    if (error) throw error
-    return Boolean(data)
+  async signInToken(userId) {
+    const { data: u, error: e1 } = await admin.auth.admin.getUserById(userId)
+    if (e1 || !u.user?.email) throw e1 ?? new Error('user not found')
+    const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email: u.user.email })
+    if (error || !data.properties?.hashed_token) throw error ?? new Error('no token')
+    return data.properties.hashed_token
   },
-  async assignAptitude(userId) {
-    const { error } = await admin.from('assess_assignments').upsert({ test_id: 'aptitude', user_id: userId, source: 'admin' })
+  async assignAptitude(userId, source) {
+    const { error } = await admin.from('assess_assignments').upsert({ test_id: 'aptitude', user_id: userId, source }, { onConflict: 'test_id,user_id', ignoreDuplicates: true })
     if (error) throw error
   },
 }))

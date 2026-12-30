@@ -11,6 +11,7 @@ sed '1d' supabase/tests/auth-stub.sql | $P -d $DB
 $P -d $DB -f supabase/migrations/20261230000000_assessment.sql
 $P -d $DB -f supabase/migrations/20261230000100_assessment_questions.sql
 $P -d $DB -f supabase/migrations/20261230000200_assessment_tweaks.sql
+$P -d $DB -f supabase/migrations/20261230000300_assessment_roster.sql
 out=$($P -d $DB -f supabase/tests/assessment.test.sql 2>&1)
 echo "$out"
 if grep -q 'SHOULD FAIL\|ERROR' <<<"$out"; then echo "assessment SQL tests FAILED"; exit 1; fi

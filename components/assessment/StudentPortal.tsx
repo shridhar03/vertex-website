@@ -19,20 +19,14 @@ function normalisePhone(raw: string) {
   return /^[6-9]\d{9}$/.test(d) ? `+91${d}` : null
 }
 
-function signInMessage(m: string) {
-  if (m === 'Invalid login credentials') return 'Wrong email or password.'
-  if (/email not confirmed/i.test(m)) return 'This email is not confirmed yet. Use Forgot password to get a link by email, then sign in.'
-  return m
-}
-
-async function signupError(error: unknown, data: unknown): Promise<string> {
+async function loginError(error: unknown, data: unknown): Promise<string> {
   let body = data as { error?: string; errors?: Record<string, string> } | null
   // supabase-js puts the response of a non-2xx call on error.context
   const ctx = (error as { context?: Response } | null)?.context
   if (!body && ctx && typeof ctx.json === 'function') { try { body = await ctx.json() } catch { /* not JSON */ } }
   if (body?.errors) return Object.values(body.errors).join(' ')
-  if (body?.error) return body.error === 'An account with this email already exists.' ? 'An account with this email already exists. Sign in instead.' : body.error
-  return 'Could not create the account. Please check your connection and try again.'
+  if (body?.error) return body.error
+  return 'Could not sign you in. Please check your connection and try again.'
 }
 
 export function StudentPortal() {
@@ -44,7 +38,6 @@ export function StudentPortal() {
   const [notice, setNotice] = useState<string | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [mode, setMode] = useState<'signup' | 'signin' | 'reset'>('signup')
 
   const load = useCallback(async () => {
     if (!sb || !session) return
@@ -77,37 +70,25 @@ export function StudentPortal() {
   if (!sb) return <p className={card}>Online tests are not available right now. Please contact us on WhatsApp at {site.phone}.</p>
   if (loading) return <div className="min-h-64" aria-busy="true" />
 
-  async function onAuth(e: FormEvent<HTMLFormElement>) {
+  async function onLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!sb) return
     const f = new FormData(e.currentTarget)
-    const email = String(f.get('email')).trim().toLowerCase()
-    setBusy(true); setMsg(null)
-    if (mode === 'reset') {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: siteHref('/assessment/') })
-      setBusy(false)
-      return setMsg(error ? error.message : 'If an account exists for this email, a reset link is on its way.')
-    }
-    const password = String(f.get('password'))
-    if (mode === 'signin') {
-      const { error } = await sb.auth.signInWithPassword({ email, password })
-      setBusy(false)
-      if (error) setMsg(signInMessage(error.message))
-      return
-    }
     const phone = normalisePhone(String(f.get('phone')))
-    if (!phone) { setBusy(false); return setMsg('Enter a valid 10-digit mobile number.') }
-    // Accounts are created already confirmed by our edge function, so students never wait for a confirmation email.
+    if (!phone) return setMsg('Enter a valid 10-digit mobile number.')
+    setBusy(true); setMsg(null)
     const { data, error } = await sb.functions.invoke('assess-create-student', {
-      body: { self_signup: true, full_name: String(f.get('full_name')).trim(), email, phone, password },
+      body: {
+        action: 'login', full_name: f.get('full_name'), college: f.get('college'), batch: f.get('batch'), roll_no: f.get('roll_no'), phone,
+      },
     })
-    if (error || !data?.ok) {
+    if (error || !data?.ok || !data.token_hash) {
       setBusy(false)
-      return setMsg(await signupError(error, data))
+      return setMsg(await loginError(error, data))
     }
-    const { error: signInError } = await sb.auth.signInWithPassword({ email, password })
+    const { error: otpError } = await sb.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' })
     setBusy(false)
-    if (signInError) { setMode('signin'); setMsg('Account created. Please sign in.') }
+    if (otpError) setMsg('Could not sign you in. Please try again.')
   }
 
   async function onRegister(e: FormEvent<HTMLFormElement>) {
@@ -124,22 +105,24 @@ export function StudentPortal() {
   }
 
   if (!session) {
+    const field = (id: string, label: string, props: Record<string, unknown> = {}) => (
+      <div className="grid gap-2"><Label htmlFor={id}>{label}</Label><Input id={id} name={id} required {...props} /></div>
+    )
     return (
-      <form onSubmit={onAuth} className={`${card} grid gap-5 max-w-md`} aria-labelledby="auth-h">
-        <h2 id="auth-h" className="text-h3 font-heading">{mode === 'signup' ? 'Create your student account' : mode === 'signin' ? 'Student sign in' : 'Reset your password'}</h2>
-        {mode === 'signup' && <>
-          <div className="grid gap-2"><Label htmlFor="full_name">Full name</Label><Input id="full_name" name="full_name" required minLength={2} maxLength={80} autoComplete="name" /></div>
-          <div className="grid gap-2"><Label htmlFor="phone">Mobile number</Label><Input id="phone" name="phone" required inputMode="tel" pattern={PHONE_PATTERN} title="10-digit Indian mobile number" autoComplete="tel" /></div>
-        </>}
-        <div className="grid gap-2"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" required autoComplete="email" /></div>
-        {mode !== 'reset' && <div className="grid gap-2"><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" required minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} /></div>}
-        {msg && <p role="status" className="text-sm text-muted-foreground">{msg}</p>}
-        <Button type="submit" disabled={busy}>{mode === 'signup' ? 'Create account' : mode === 'signin' ? 'Sign in' : 'Send reset link'}</Button>
-        <div className="flex flex-wrap gap-x-6">
-          {mode !== 'signin' && <Button type="button" variant="link" onClick={() => { setMode('signin'); setMsg(null) }}>Already have an account? Sign in</Button>}
-          {mode !== 'signup' && <Button type="button" variant="link" onClick={() => { setMode('signup'); setMsg(null) }}>New student? Create an account</Button>}
-          {mode === 'signin' && <Button type="button" variant="link" onClick={() => { setMode('reset'); setMsg(null) }}>Forgot password?</Button>}
+      <form onSubmit={onLogin} className={`${card} grid gap-5 max-w-md`} aria-labelledby="auth-h">
+        <div className="grid gap-1">
+          <h2 id="auth-h" className="text-h3 font-heading">Start your test</h2>
+          <p className="text-sm text-muted-foreground">Enter your details exactly as given to the institute. Use the same details if you need to come back.</p>
         </div>
+        {field('full_name', 'Full name', { minLength: 2, maxLength: 80, autoComplete: 'name' })}
+        {field('college', 'College name', { minLength: 2, maxLength: 120, autoComplete: 'organization' })}
+        <div className="grid grid-cols-2 gap-4">
+          {field('batch', 'Batch', { maxLength: 40 })}
+          {field('roll_no', 'Roll No', { maxLength: 20 })}
+        </div>
+        {field('phone', 'Mobile number', { inputMode: 'tel', pattern: PHONE_PATTERN, title: '10-digit Indian mobile number', autoComplete: 'tel' })}
+        {msg && <p role="alert" className="text-sm text-destructive">{msg}</p>}
+        <Button type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Continue to test'}</Button>
       </form>
     )
   }

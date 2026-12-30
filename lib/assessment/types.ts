@@ -51,6 +51,9 @@ export type LeaderRow = {
   full_name: string
   phone: string
   email: string
+  college: string | null
+  batch: string | null
+  roll_no: string | null
   score: number
   total: number
   submitted_at: string
@@ -64,6 +67,9 @@ export type AdminStudent = {
   full_name: string
   phone: string
   email: string
+  college: string | null
+  batch: string | null
+  roll_no: string | null
   created_at: string
   admin_created: boolean
   aptitude_assigned: boolean
