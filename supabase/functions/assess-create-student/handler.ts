@@ -32,7 +32,7 @@ export interface StudentDeps {
   createUser(s: Student, email: string, createdBy: string | null): Promise<{ id: string } | { error: string; exists?: boolean }>
   /** A one-time sign-in token hash for this user (nothing is emailed). */
   signInToken(userId: string): Promise<string>
-  assignAptitude(userId: string, source: 'admin' | 'login'): Promise<void>
+  assignAptitude(userId: string, source: 'admin' | 'self'): Promise<void>
   allowedOrigins: string[]
 }
 
@@ -132,7 +132,7 @@ export function createHandler(deps: StudentDeps) {
     if ('error' in created) return json(409, { ok: false, error: created.error })
 
     if (action === 'register') {
-      await deps.assignAptitude(created.id, 'login')
+      await deps.assignAptitude(created.id, 'self')
       return json(200, { ok: true, token_hash: await deps.signInToken(created.id) })
     }
     if (body.assign_aptitude === true) await deps.assignAptitude(created.id, 'admin')

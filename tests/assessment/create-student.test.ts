@@ -49,7 +49,7 @@ describe('assess-create-student', () => {
     expect(await res.json()).toEqual({ ok: true, token_hash: 'hash-123' })
     expect(d.staffIdFromToken).not.toHaveBeenCalled()
     expect(d.createUser).toHaveBeenCalledWith(norm, await placeholderEmail(norm.phone), null)
-    expect(d.assignAptitude).toHaveBeenCalledWith('new-id', 'login')
+    expect(d.assignAptitude).toHaveBeenCalledWith('new-id', 'self')
   })
   it('register refuses mismatched passwords before creating anything', async () => {
     const d = deps()

@@ -133,7 +133,7 @@ function Leaderboard() {
 
   const load = useCallback(async () => {
     if (!sb) return
-    const { data, error } = await sb.rpc('assess_leaderboard', { p_test: test })
+    const { data, error } = await sb.rpc('assess_leaderboard_v2', { p_test: test })
     setErr(error?.message ?? null)
     setRows((data ?? []) as LeaderRow[])
     setUpdated(new Date())
@@ -211,7 +211,7 @@ function Students() {
 
   const load = useCallback(async () => {
     if (!sb) return
-    const { data, error } = await sb.rpc('assess_admin_students')
+    const { data, error } = await sb.rpc('assess_admin_students_v2')
     if (error) setMsg(error.message)
     setRows((data ?? []) as AdminStudent[])
   }, [sb])

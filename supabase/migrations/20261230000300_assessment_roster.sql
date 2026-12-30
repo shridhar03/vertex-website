@@ -14,9 +14,6 @@ create unique index if not exists assess_students_roster_key on public.assess_st
 -- One roster account per mobile number.
 create unique index if not exists assess_students_roster_phone on public.assess_students (phone) where college is not null;
 
-alter table public.assess_assignments drop constraint if exists assess_assignments_source_check;
-alter table public.assess_assignments add constraint assess_assignments_source_check check (source in ('admin', 'auto', 'login'));
-
 create or replace function public.assess_on_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -37,8 +34,8 @@ begin
   return new;
 end $$;
 
-drop function if exists public.assess_leaderboard(text);
-create function public.assess_leaderboard(p_test text)
+-- New names (v2) instead of replacing the old functions, so nothing is dropped; the site calls the v2 versions.
+create or replace function public.assess_leaderboard_v2(p_test text)
 returns table (rank int, user_id uuid, full_name text, phone text, email text, college text, batch text, roll_no text,
                score int, total int, submitted_at timestamptz, auto_submitted boolean, advances boolean, results_final boolean)
 language plpgsql security definer set search_path = '' as $$
@@ -54,11 +51,10 @@ begin
   join public.assess_tests t on t.id = p_test
   order by r.rank;
 end $$;
-revoke execute on function public.assess_leaderboard(text) from public, anon;
-grant execute on function public.assess_leaderboard(text) to authenticated;
+revoke execute on function public.assess_leaderboard_v2(text) from public, anon;
+grant execute on function public.assess_leaderboard_v2(text) to authenticated;
 
-drop function if exists public.assess_admin_students();
-create function public.assess_admin_students()
+create or replace function public.assess_admin_students_v2()
 returns table (user_id uuid, full_name text, phone text, email text, college text, batch text, roll_no text,
                created_at timestamptz, admin_created boolean,
                aptitude_assigned boolean, aptitude_score int, technical_assigned boolean, technical_score int)
@@ -77,5 +73,5 @@ begin
     and not exists (select 1 from public.handbook_admins h where h.user_id = s.user_id)
   order by s.created_at desc;
 end $$;
-revoke execute on function public.assess_admin_students() from public, anon;
-grant execute on function public.assess_admin_students() to authenticated;
+revoke execute on function public.assess_admin_students_v2() from public, anon;
+grant execute on function public.assess_admin_students_v2() to authenticated;

@@ -144,7 +144,7 @@ insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data, raw_a
   ('00000000-0000-0000-0000-000000000201', 's-abc@students.vertextechnologiesatara.online', now(),
    '{"assess_student":"true","full_name":"Roster One","phone":"+919876500001"}',
    '{"college":"YBK COLLEGE","batch":"FY BSC","roll_no":"12"}');
-insert into assess_assignments (test_id, user_id, source) values ('aptitude', '00000000-0000-0000-0000-000000000201', 'login');
+insert into assess_assignments (test_id, user_id, source) values ('aptitude', '00000000-0000-0000-0000-000000000201', 'admin');
 do $$ begin
   assert (select college || '|' || batch || '|' || roll_no from assess_students where user_id = '00000000-0000-0000-0000-000000000201') = 'YBK COLLEGE|FY BSC|12', 'roster fields come from app metadata';
   begin
@@ -157,5 +157,9 @@ do $$ begin
   raise notice 'roster assertions passed';
 end $$;
 begin; select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
-select 'roster in admin list', full_name, college, batch, roll_no from assess_admin_students() where roll_no is not null;
+select 'roster in admin list', full_name, college, batch, roll_no from assess_admin_students_v2() where roll_no is not null;
+commit;
+begin; select pg_temp.as_user('00000000-0000-0000-0000-000000000201');
+do $$ begin perform * from assess_leaderboard_v2('aptitude'); raise exception 'SHOULD FAIL'; exception when insufficient_privilege then raise notice 'ok: v2 leaderboard admin only'; end $$;
+do $$ begin perform * from assess_admin_students_v2(); raise exception 'SHOULD FAIL'; exception when insufficient_privilege then raise notice 'ok: v2 student list admin only'; end $$;
 commit;

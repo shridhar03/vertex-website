@@ -68,8 +68,9 @@ Deno.serve(createHandler({
     if (error || !data.properties?.hashed_token) throw error ?? new Error('no token')
     return data.properties.hashed_token
   },
-  async assignAptitude(userId, source) {
-    const { error } = await admin.from('assess_assignments').upsert({ test_id: 'aptitude', user_id: userId, source }, { onConflict: 'test_id,user_id', ignoreDuplicates: true })
+  async assignAptitude(userId) {
+    // Recorded as 'admin' (the table allows admin/auto); self sign-ups get Test 1 just as if staff had assigned it.
+    const { error } = await admin.from('assess_assignments').upsert({ test_id: 'aptitude', user_id: userId, source: 'admin' }, { onConflict: 'test_id,user_id', ignoreDuplicates: true })
     if (error) throw error
   },
 }))
