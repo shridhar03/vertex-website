@@ -15,7 +15,7 @@ Pages: `/assessment` (students) and `/assessment/admin` (staff). Staff are the V
 
 ## Go-live checklist (Supabase project `vertex-technologies`)
 1. Restore the project if it is paused.
-2. Apply `supabase/migrations/20261230000000_assessment.sql` and `20261230000100_assessment_questions.sql`
+2. Apply `supabase/migrations/20261230000000_assessment.sql`, `20261230000100_assessment_questions.sql` and `20261230000200_assessment_tweaks.sql`
    (`supabase db push`, or paste them into the SQL editor in order).
 3. Deploy the staff function: `supabase functions deploy assess-create-student` (uses the built-in `SUPABASE_URL`,
    `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; set `ALLOWED_ORIGIN` to the site origin, e.g. `https://www.vertextechnologiesatara.com`).

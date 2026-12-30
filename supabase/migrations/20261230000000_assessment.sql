@@ -10,6 +10,31 @@
 --     Answers are saved as the student goes; anything not submitted by the deadline is scored from the saved answers.
 --   * Ranking: score high to low, ties broken by earlier submission time.
 
+-- ---------------------------------------------------------------- staff
+-- Staff = Vertex Tech School admins. These objects also come from the handbook migration; they are repeated here
+-- (idempotently) because that migration has not been applied to the live project.
+create table if not exists public.handbook_admins (
+  user_id uuid primary key references auth.users (id) on delete cascade
+);
+alter table public.handbook_admins enable row level security;
+revoke all on public.handbook_admins from anon, authenticated;
+
+create table if not exists public.handbook_admin_emails (email text primary key check (email = lower(email)));
+alter table public.handbook_admin_emails enable row level security;
+revoke all on public.handbook_admin_emails from anon, authenticated;
+insert into public.handbook_admin_emails (email) values ('vertextechnologie@gmail.com') on conflict do nothing;
+
+create or replace function public.is_handbook_admin()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.handbook_admins where user_id = (select auth.uid()))
+      or exists (
+        select 1 from auth.users u join public.handbook_admin_emails e on e.email = lower(u.email)
+        where u.id = (select auth.uid()) and u.email_confirmed_at is not null
+      );
+$$;
+revoke execute on function public.is_handbook_admin() from public, anon;
+grant execute on function public.is_handbook_admin() to authenticated;
+
 -- ---------------------------------------------------------------- tables
 
 create table public.assess_students (

@@ -10,6 +10,9 @@ const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
 const allowedOrigins = [
   ...(Deno.env.get('ALLOWED_ORIGIN') ?? '').split(',').map((s) => s.trim()).filter(Boolean),
   'http://localhost:3000',
+  // Public site origins (not secrets)
+  'https://www.vertextechnologiesatara.com',
+  'https://vertextechnologiesatara.com',
   'https://shridhar03.github.io',
 ]
 
