@@ -18,8 +18,8 @@ Pages: `/assessment` (students) and `/assessment/admin` (staff). Staff are the V
 2. Apply `supabase/migrations/20261230000000_assessment.sql`, `20261230000100_assessment_questions.sql` and `20261230000200_assessment_tweaks.sql`
    (`supabase db push`, or paste them into the SQL editor in order).
 3. Deploy the staff function: `supabase functions deploy assess-create-student` (uses the built-in `SUPABASE_URL`,
-   `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; set `ALLOWED_ORIGIN` to the site origin, e.g. `https://www.vertextechnologiesatara.com`).
-4. Rebuild and upload the site (`SITE_URL=… npm run build:hostinger`).
+   `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; set `ALLOWED_ORIGIN` to the site origin, e.g. `https://vertextechnologiesatara.online`).
+4. Rebuild and upload the site (`SITE_URL=https://vertextechnologiesatara.online npm run build:hostinger`).
 
 ## Tests
 - `npx vitest run tests/assessment` – UI logic, edge-function handler, migration checks.
