@@ -4,7 +4,7 @@ Pages: `/assessment` (students) and `/assessment/admin` (staff). Staff are the V
 (`handbook_admin_emails` / `handbook_admins`), checked in the database on every call.
 
 ## Flow
-1. Students sign in on `/assessment` with name, college, batch, roll number and mobile (no email or password). The `assess-create-student` edge function finds or creates the student (one account per college + batch + roll number; the mobile must match on later visits), assigns Test 1 and returns a one-time sign-in token. Staff can also add students in advance on the admin **Students** tab, and sign in with email and password on `/assessment/admin`.
+1. Students create an account on `/assessment` with name, college, batch, roll number, mobile and a password typed twice. The `assess-create-student` edge function creates it (one account per mobile and per college + batch + roll number; the placeholder email derived from the mobile is never mailed), assigns Test 1 and returns a one-time token, so the student is signed in straight away. Later they sign in with mobile + password. Staff can add students and reset student passwords on the admin **Students** tab, and sign in with email and password on `/assessment/admin`.
 2. Staff assign **Test 1 – Company Aptitude** (30 questions, 30 min, 15 easy / 10 moderate / 5 difficult) and set its open/close times.
 3. Each student gets a random paper in that mix. The timer runs on the server; answers save as they are chosen and the test
    submits itself when time runs out (or at the close time, whichever is first). Score is calculated on submit.

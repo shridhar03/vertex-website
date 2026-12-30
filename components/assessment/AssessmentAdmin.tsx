@@ -226,7 +226,7 @@ function Students() {
     setBusy(true); setMsg(null)
     const { data, error } = await sb.functions.invoke('assess-create-student', {
       body: {
-        full_name: f.get('full_name'), college: f.get('college'), batch: f.get('batch'), roll_no: f.get('roll_no'), phone: f.get('phone'),
+        full_name: f.get('full_name'), college: f.get('college'), batch: f.get('batch'), roll_no: f.get('roll_no'), phone: f.get('phone'), password: f.get('password'),
         assign_aptitude: f.get('assign_aptitude') === 'on',
       },
     })
@@ -240,10 +240,21 @@ function Students() {
       return setMsg(detail)
     }
     if (data?.ok) {
-      setMsg(`Added ${f.get('full_name')}. They sign in on the student test page with the same college, batch, roll number and mobile.`)
+      setMsg(`Added ${f.get('full_name')}. They sign in on the student test page with their mobile number and the password you set.`)
       form.reset()
       load()
     }
+  }
+
+  async function resetPassword(r: AdminStudent) {
+    if (!sb) return
+    const pw = window.prompt(`New password for ${r.full_name} (at least 6 characters):`)
+    if (pw == null) return
+    if (pw.length < 6 || pw.length > 72) return setMsg('Password must be 6 to 72 characters.')
+    setBusy(true)
+    const { error } = await sb.functions.invoke('assess-create-student', { body: { action: 'reset_password', user_id: r.user_id, password: pw } })
+    setBusy(false)
+    setMsg(error ? 'Could not reset the password.' : `Password reset for ${r.full_name}. They sign in with mobile ${r.phone} and the new password.`)
   }
 
   const allShownPicked = shown.length > 0 && shown.every((r) => picked.has(r.user_id))
@@ -252,13 +263,14 @@ function Students() {
     <section className="grid gap-6" aria-label="Students">
       <form onSubmit={create} className={`${card} grid gap-4`} aria-labelledby="new-h">
         <h2 id="new-h" className="text-h3 font-heading">Add a student in advance</h2>
-        <p className="text-sm text-muted-foreground">Optional: students are also added automatically the first time they sign in on the test page.</p>
+        <p className="text-sm text-muted-foreground">Optional: students can also create their own account on the test page.</p>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="grid gap-2"><Label htmlFor="n-name">Full name</Label><Input id="n-name" name="full_name" required minLength={2} maxLength={80} /></div>
           <div className="grid gap-2"><Label htmlFor="n-phone">Mobile number</Label><Input id="n-phone" name="phone" required inputMode="tel" /></div>
           <div className="grid gap-2"><Label htmlFor="n-college">College name</Label><Input id="n-college" name="college" required minLength={2} maxLength={120} /></div>
           <div className="grid gap-2"><Label htmlFor="n-batch">Batch</Label><Input id="n-batch" name="batch" required maxLength={40} /></div>
           <div className="grid gap-2"><Label htmlFor="n-roll">Roll No</Label><Input id="n-roll" name="roll_no" required maxLength={20} /></div>
+          <div className="grid gap-2"><Label htmlFor="n-pass">Password for the student</Label><Input id="n-pass" name="password" type="text" required minLength={6} maxLength={72} autoComplete="off" /></div>
         </div>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="assign_aptitude" defaultChecked className="accent-[var(--color-brand)]" /> Assign Test 1 (Company Aptitude) now</label>
         <div><Button type="submit" disabled={busy}>Add student</Button></div>
@@ -278,7 +290,7 @@ function Students() {
             <table className="w-full text-sm">
               <thead className="bg-muted text-left"><tr>
                 <th className="p-3"><input type="checkbox" aria-label="Select all shown" checked={allShownPicked} onChange={() => setPicked(allShownPicked ? new Set() : new Set(shown.map((r) => r.user_id)))} /></th>
-                {['Student', 'Phone', 'Joined', 'Test 1', 'Test 2'].map((h) => <th key={h} className="p-3">{h}</th>)}
+                {['Student', 'Phone', 'Joined', 'Test 1', 'Test 2', ''].map((h) => <th key={h} className="p-3">{h}</th>)}
               </tr></thead>
               <tbody>{shown.map((r) => (
                 <tr key={r.user_id} className="border-t border-border">
@@ -288,6 +300,7 @@ function Students() {
                   <td className="p-3 whitespace-nowrap">{formatDateTime(r.created_at)}</td>
                   <td className="p-3">{r.aptitude_score != null ? <span className="font-mono">{r.aptitude_score}</span> : r.aptitude_assigned ? 'Assigned' : '—'}</td>
                   <td className="p-3">{r.technical_score != null ? <span className="font-mono">{r.technical_score}</span> : r.technical_assigned ? 'Qualified' : '—'}</td>
+                  <td className="p-3">{r.roll_no && <Button size="sm" variant="ghost" disabled={busy} onClick={() => resetPassword(r)}>Reset password</Button>}</td>
                 </tr>))}
               </tbody>
             </table>

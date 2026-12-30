@@ -34,9 +34,22 @@ Deno.serve(createHandler({
     if (error) throw error
     return data
   },
+  async phoneTaken(phone) {
+    const { count, error } = await admin.from('assess_students').select('user_id', { count: 'exact', head: true }).eq('phone', phone)
+    if (error) throw error
+    return (count ?? 0) > 0
+  },
+  async setPassword(userId, password) {
+    const { data, error } = await admin.from('assess_students').select('user_id').eq('user_id', userId).maybeSingle()
+    if (error) throw error
+    if (!data) throw new Error('not a student')  // never reset staff or other accounts from here
+    const { error: e2 } = await admin.auth.admin.updateUserById(userId, { password })
+    if (e2) throw e2
+  },
   async createUser(s, email, createdBy) {
     const { data, error } = await admin.auth.admin.createUser({
       email,
+      password: s.password,
       email_confirm: true,
       user_metadata: { assess_student: 'true', full_name: s.full_name, phone: s.phone },
       // Roster identity lives in app metadata, which only the server can set.
@@ -44,7 +57,7 @@ Deno.serve(createHandler({
     })
     if (error || !data.user) {
       const exists = /already|registered|exists/i.test(error?.message ?? '')
-      return { error: exists ? 'A student with these details already exists.' : (error?.message ?? 'Could not create the account.'), exists }
+      return { error: exists ? 'This mobile number is already registered. Sign in instead.' : (error?.message ?? 'Could not create the account.'), exists }
     }
     return { id: data.user.id }
   },

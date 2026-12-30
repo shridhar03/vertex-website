@@ -1,10 +1,13 @@
 /**
- * Student accounts for the online assessment. Students have no email or password: they are identified by
- * college + batch + roll number, and must give the same mobile number each time.
+ * Student accounts for the online assessment. Students have no email: they register with name, college, batch,
+ * roll number, mobile and a password, and sign in later with mobile + password. Behind the scenes each student has
+ * a placeholder email derived from the mobile number (never mailed), so Supabase's password sign-in works.
  *
- * - action "login" (public): finds or creates the student, assigns Test 1, and returns a one-time sign-in token
- *   (a magic-link token hash that is never emailed). The browser exchanges it for a session with verifyOtp.
- * - default (staff only, valid staff bearer token): creates a student in advance, optionally assigning Test 1.
+ * - action "register" (public): creates the student (one per mobile, one per college + batch + roll number),
+ *   assigns Test 1, and returns a one-time sign-in token (a magic-link token hash, never emailed) that the browser
+ *   exchanges for a session with verifyOtp, so the student is signed in straight away.
+ * - action "reset_password" (staff only): sets a new password for a student who forgot theirs.
+ * - default (staff only): creates a student in advance, optionally assigning Test 1.
  *
  * Kept free of Deno / npm imports so Vitest can test it; index.ts wires in the Supabase admin client.
  */
@@ -14,6 +17,7 @@ export interface Student {
   batch: string
   roll_no: string
   phone: string
+  password: string
 }
 
 export interface StudentDeps {
@@ -21,6 +25,9 @@ export interface StudentDeps {
   staffIdFromToken(token: string): Promise<string | null>
   /** Looks up a student by the normalised college + batch + roll number. */
   findStudent(s: Student): Promise<{ user_id: string; phone: string } | null>
+  /** True if a student already registered with this mobile number (normalised, +91…). */
+  phoneTaken(phone: string): Promise<boolean>
+  setPassword(userId: string, password: string): Promise<void>
   /** Creates a confirmed auth user with the placeholder email; the database trigger creates the student row. */
   createUser(s: Student, email: string, createdBy: string | null): Promise<{ id: string } | { error: string; exists?: boolean }>
   /** A one-time sign-in token hash for this user (nothing is emailed). */
@@ -53,24 +60,25 @@ export function validateStudent(body: unknown): { ok: true; value: Student } | {
   const batch = normaliseKey(str('batch'))
   const roll_no = normaliseKey(str('roll_no'))
   const phone = normaliseIndianPhone(str('phone'))
+  const password = typeof b.password === 'string' ? b.password : ''
   if (full_name.length < 2 || full_name.length > 80) errors.full_name = 'Enter your full name.'
   if (college.length < 2 || college.length > 120) errors.college = 'Enter your college name.'
   if (batch.length < 1 || batch.length > 40) errors.batch = 'Enter your batch.'
   if (roll_no.length < 1 || roll_no.length > 20) errors.roll_no = 'Enter your roll number.'
   if (!phone) errors.phone = 'Enter a valid 10-digit mobile number.'
+  if (password.length < 6 || password.length > 72) errors.password = 'Password must be 6 to 72 characters.'
+  else if ('password_confirm' in b && b.password_confirm !== password) errors.password_confirm = 'The two passwords do not match.'
   if (Object.keys(errors).length) return { ok: false, errors }
-  return { ok: true, value: { full_name, college, batch, roll_no, phone: phone! } }
+  return { ok: true, value: { full_name, college, batch, roll_no, phone: phone!, password } }
 }
 
-/** Stable placeholder email for a student, derived from college + batch + roll number. Never receives mail. */
-export async function placeholderEmail(s: Pick<Student, 'college' | 'batch' | 'roll_no'>): Promise<string> {
-  const data = new TextEncoder().encode(`${s.college}|${s.batch}|${s.roll_no}`)
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
+/** Placeholder email for a student, derived from the normalised mobile number. Never receives mail.
+ *  The browser derives the same address to sign in with mobile + password. */
+export async function placeholderEmail(phone: string): Promise<string> {
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`vertex-assess|${phone}`)))
   const hex = Array.from(hash.slice(0, 12), (x) => x.toString(16).padStart(2, '0')).join('')
-  return `s-${hex}@${PLACEHOLDER_EMAIL_DOMAIN}`
+  return `m-${hex}@${PLACEHOLDER_EMAIL_DOMAIN}`
 }
-
-const MISMATCH = 'This roll number is already registered with a different mobile number. Check your details, or contact the institute.'
 
 export function createHandler(deps: StudentDeps) {
   return async function handler(req: Request): Promise<Response> {
@@ -89,42 +97,45 @@ export function createHandler(deps: StudentDeps) {
 
     let body: Record<string, unknown>
     try { body = (await req.json()) ?? {} } catch { return json(400, { ok: false, error: 'Invalid JSON.' }) }
+    const action = body.action
+
+    let staffId: string | null = null
+    if (action !== 'register') {
+      const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
+      staffId = token ? await deps.staffIdFromToken(token) : null
+      if (!staffId) return json(403, { ok: false, error: 'Only staff can do this.' })
+    }
+
+    if (action === 'reset_password') {
+      const pw = typeof body.password === 'string' ? body.password : ''
+      if (typeof body.user_id !== 'string' || !body.user_id) return json(400, { ok: false, error: 'Missing student.' })
+      if (pw.length < 6 || pw.length > 72) return json(400, { ok: false, errors: { password: 'Password must be 6 to 72 characters.' } })
+      await deps.setPassword(body.user_id, pw)
+      return json(200, { ok: true })
+    }
+
     const v = validateStudent(body)
     if (!v.ok) return json(400, { ok: false, errors: v.errors })
     const s = v.value
-    const isLogin = body.action === 'login'
 
-    let staffId: string | null = null
-    if (!isLogin) {
-      const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
-      staffId = token ? await deps.staffIdFromToken(token) : null
-      if (!staffId) return json(403, { ok: false, error: 'Only staff can create student accounts.' })
+    if (await deps.findStudent(s)) {
+      return json(409, { ok: false, error: action === 'register'
+        ? 'An account with this college, batch and roll number already exists. Sign in with your mobile number and password.'
+        : 'A student with this college, batch and roll number already exists.' })
     }
+    if (await deps.phoneTaken(s.phone)) {
+      return json(409, { ok: false, error: action === 'register'
+        ? 'This mobile number is already registered. Sign in with your mobile number and password.'
+        : 'A student with this mobile number already exists.' })
+    }
+    const created = await deps.createUser(s, await placeholderEmail(s.phone), staffId)
+    if ('error' in created) return json(409, { ok: false, error: created.error })
 
-    let existing = await deps.findStudent(s)
-    if (existing && !isLogin) return json(409, { ok: false, error: 'A student with this college, batch and roll number already exists.' })
-    let userId: string
-    if (existing) {
-      if (existing.phone !== s.phone) return json(409, { ok: false, error: MISMATCH })
-      userId = existing.user_id
-    } else {
-      const created = await deps.createUser(s, await placeholderEmail(s), staffId)
-      if ('error' in created) {
-        // Two first logins at once: the other request created the account; use it.
-        existing = created.exists && isLogin ? await deps.findStudent(s) : null
-        if (!existing) return json(409, { ok: false, error: created.error })
-        if (existing.phone !== s.phone) return json(409, { ok: false, error: MISMATCH })
-        userId = existing.user_id
-      } else {
-        userId = created.id
-      }
+    if (action === 'register') {
+      await deps.assignAptitude(created.id, 'login')
+      return json(200, { ok: true, token_hash: await deps.signInToken(created.id) })
     }
-
-    if (isLogin) {
-      await deps.assignAptitude(userId, 'login')
-      return json(200, { ok: true, token_hash: await deps.signInToken(userId) })
-    }
-    if (body.assign_aptitude === true) await deps.assignAptitude(userId, 'admin')
-    return json(200, { ok: true, user_id: userId })
+    if (body.assign_aptitude === true) await deps.assignAptitude(created.id, 'admin')
+    return json(200, { ok: true, user_id: created.id })
   }
 }

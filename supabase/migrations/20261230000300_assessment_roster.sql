@@ -1,6 +1,6 @@
--- Students sign in with college, batch, roll number and mobile instead of email and password.
--- The assess-create-student edge function finds or creates the student (keyed by college + batch + roll number,
--- with a placeholder email that is never mailed) and returns a one-time sign-in token.
+-- Students register with name, college, batch, roll number, mobile and a password, and sign in with mobile + password.
+-- The assess-create-student edge function creates the account (placeholder email derived from the mobile, never
+-- mailed) and returns a one-time sign-in token.
 
 alter table public.assess_students
   add column if not exists college text check (college is null or char_length(college) between 2 and 120),
@@ -10,6 +10,9 @@ alter table public.assess_students
 -- One account per college + batch + roll number (values are stored normalised: trimmed, single spaces, upper case).
 create unique index if not exists assess_students_roster_key on public.assess_students (college, batch, roll_no)
   where college is not null and batch is not null and roll_no is not null;
+
+-- One roster account per mobile number.
+create unique index if not exists assess_students_roster_phone on public.assess_students (phone) where college is not null;
 
 alter table public.assess_assignments drop constraint if exists assess_assignments_source_check;
 alter table public.assess_assignments add constraint assess_assignments_source_check check (source in ('admin', 'auto', 'login'));
