@@ -19,9 +19,26 @@ function normalisePhone(raw: string) {
   return /^[6-9]\d{9}$/.test(d) ? `+91${d}` : null
 }
 
+function signInMessage(m: string) {
+  if (m === 'Invalid login credentials') return 'Wrong email or password.'
+  if (/email not confirmed/i.test(m)) return 'This email is not confirmed yet. Use Forgot password to get a link by email, then sign in.'
+  return m
+}
+
+async function signupError(error: unknown, data: unknown): Promise<string> {
+  let body = data as { error?: string; errors?: Record<string, string> } | null
+  // supabase-js puts the response of a non-2xx call on error.context
+  const ctx = (error as { context?: Response } | null)?.context
+  if (!body && ctx && typeof ctx.json === 'function') { try { body = await ctx.json() } catch { /* not JSON */ } }
+  if (body?.errors) return Object.values(body.errors).join(' ')
+  if (body?.error) return body.error === 'An account with this email already exists.' ? 'An account with this email already exists. Sign in instead.' : body.error
+  return 'Could not create the account. Please check your connection and try again.'
+}
+
 export function StudentPortal() {
   const { sb, session, loading } = useAssessSession()
   const [registered, setRegistered] = useState<boolean | null>(null)
+  const [isStaff, setIsStaff] = useState(false)
   const [tests, setTests] = useState<MyTest[] | null>(null)
   const [running, setRunning] = useState<TestId | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -32,6 +49,10 @@ export function StudentPortal() {
   const load = useCallback(async () => {
     if (!sb || !session) return
     const { data: me } = await sb.from('assess_students').select('user_id').eq('user_id', session.user.id).maybeSingle()
+    if (!me) {
+      const { data: staff } = await sb.rpc('is_handbook_admin')
+      setIsStaff(staff === true)
+    }
     setRegistered(Boolean(me))
     if (!me) return
     const { data, error } = await sb.rpc('assess_my_tests')
@@ -69,21 +90,22 @@ export function StudentPortal() {
     if (mode === 'signin') {
       const { error } = await sb.auth.signInWithPassword({ email, password })
       setBusy(false)
-      if (error) setMsg(error.message === 'Invalid login credentials' ? 'Wrong email or password.' : error.message)
+      if (error) setMsg(signInMessage(error.message))
       return
     }
     const phone = normalisePhone(String(f.get('phone')))
     if (!phone) { setBusy(false); return setMsg('Enter a valid 10-digit mobile number.') }
-    const { data, error } = await sb.auth.signUp({
-      email, password,
-      options: {
-        emailRedirectTo: siteHref('/assessment/'),
-        data: { assess_student: 'true', full_name: String(f.get('full_name')).trim(), phone },
-      },
+    // Accounts are created already confirmed by our edge function, so students never wait for a confirmation email.
+    const { data, error } = await sb.functions.invoke('assess-create-student', {
+      body: { self_signup: true, full_name: String(f.get('full_name')).trim(), email, phone, password },
     })
+    if (error || !data?.ok) {
+      setBusy(false)
+      return setMsg(await signupError(error, data))
+    }
+    const { error: signInError } = await sb.auth.signInWithPassword({ email, password })
     setBusy(false)
-    if (error) return setMsg(error.message)
-    if (!data.session) setMsg('Account created. Check your email to confirm it, then sign in.')
+    if (signInError) { setMode('signin'); setMsg('Account created. Please sign in.') }
   }
 
   async function onRegister(e: FormEvent<HTMLFormElement>) {
@@ -120,9 +142,18 @@ export function StudentPortal() {
     )
   }
 
-  const signOut = <Button variant="ghost" size="sm" onClick={() => { setTests(null); setRegistered(null); sb.auth.signOut() }}>Sign out</Button>
+  const signOut = <Button variant="ghost" size="sm" onClick={() => { setTests(null); setRegistered(null); setIsStaff(false); sb.auth.signOut() }}>Sign out</Button>
 
   if (registered === null) return <div className="min-h-64" aria-busy="true" />
+  if (!registered && isStaff) {
+    return (
+      <div className={`${card} grid gap-4 max-w-md`}>
+        <h2 className="text-h3 font-heading">You are signed in as staff</h2>
+        <p className="text-sm text-muted-foreground">Signed in as {session.user.email}. Manage students, test times and results on the admin page.</p>
+        <div className="flex gap-3"><Button asChild><a href={siteHref('/assessment/admin/')}>Open the assessment admin</a></Button>{signOut}</div>
+      </div>
+    )
+  }
   if (!registered) {
     return (
       <form onSubmit={onRegister} className={`${card} grid gap-5 max-w-md`} aria-labelledby="reg-h">

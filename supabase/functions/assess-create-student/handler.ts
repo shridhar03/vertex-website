@@ -1,5 +1,8 @@
 /**
- * Staff-only: create a student account for the online assessment (and optionally assign the aptitude test).
+ * Creates a student account for the online assessment, already confirmed, so no confirmation email is needed.
+ * - Staff (valid staff bearer token): may also assign the aptitude test.
+ * - Self sign-up (body.self_signup === true, no staff check): a student creates their own account. Staff emails are
+ *   refused here, because a confirmed staff email grants admin rights and must be proven by email instead.
  * Kept free of Deno / npm imports so Vitest can test it; index.ts wires in the Supabase admin client.
  */
 export interface NewStudent {
@@ -8,14 +11,17 @@ export interface NewStudent {
   phone: string
   password: string
   assign_aptitude: boolean
+  self_signup: boolean
 }
 
 export interface CreateStudentDeps {
   /** Returns the caller's user id if the bearer token is a valid session and that user is staff, else null. */
   staffIdFromToken(token: string): Promise<string | null>
   /** Creates a confirmed auth user; the database trigger creates the assess_students row. Returns the new id. */
-  createUser(s: NewStudent, createdBy: string): Promise<{ id: string } | { error: string }>
+  createUser(s: NewStudent, createdBy: string | null): Promise<{ id: string } | { error: string }>
   assignAptitude(userId: string): Promise<void>
+  /** True if this email is on the staff list (it must never be created pre-confirmed). */
+  isStaffEmail(email: string): Promise<boolean>
   allowedOrigins: string[]
 }
 
@@ -40,7 +46,7 @@ export function validateStudent(body: unknown): { ok: true; value: NewStudent } 
   if (!phone) errors.phone = 'Enter a valid 10-digit Indian mobile number.'
   if (password.length < 8 || password.length > 72) errors.password = 'Password must be 8 to 72 characters.'
   if (Object.keys(errors).length) return { ok: false, errors }
-  return { ok: true, value: { full_name, email, phone: phone!, password, assign_aptitude: b.assign_aptitude === true } }
+  return { ok: true, value: { full_name, email, phone: phone!, password, assign_aptitude: b.assign_aptitude === true, self_signup: b.self_signup === true } }
 }
 
 export function createHandler(deps: CreateStudentDeps) {
@@ -58,18 +64,24 @@ export function createHandler(deps: CreateStudentDeps) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
     if (req.method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' })
 
-    const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
-    const staffId = token ? await deps.staffIdFromToken(token) : null
-    if (!staffId) return json(403, { ok: false, error: 'Only staff can create student accounts.' })
-
     let body: unknown
     try { body = await req.json() } catch { return json(400, { ok: false, error: 'Invalid JSON.' }) }
     const v = validateStudent(body)
     if (!v.ok) return json(400, { ok: false, errors: v.errors })
 
+    let staffId: string | null = null
+    if (!v.value.self_signup) {
+      const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
+      staffId = token ? await deps.staffIdFromToken(token) : null
+      if (!staffId) return json(403, { ok: false, error: 'Only staff can create student accounts.' })
+    }
+    if (await deps.isStaffEmail(v.value.email)) {
+      return json(409, { ok: false, error: 'This is a staff email. Use Forgot password to set its password, then sign in.' })
+    }
+
     const created = await deps.createUser(v.value, staffId)
     if ('error' in created) return json(409, { ok: false, error: created.error })
-    if (v.value.assign_aptitude) await deps.assignAptitude(created.id)
+    if (staffId && v.value.assign_aptitude) await deps.assignAptitude(created.id)
     return json(200, { ok: true, user_id: created.id })
   }
 }

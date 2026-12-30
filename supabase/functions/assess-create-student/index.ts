@@ -34,13 +34,18 @@ Deno.serve(createHandler({
       password: s.password,
       email_confirm: true,
       user_metadata: { assess_student: 'true', full_name: s.full_name, phone: s.phone },
-      app_metadata: { created_by: createdBy },
+      app_metadata: createdBy ? { created_by: createdBy } : {},
     })
     if (error || !data.user) {
       const msg = /already|registered|exists/i.test(error?.message ?? '') ? 'An account with this email already exists.' : (error?.message ?? 'Could not create the account.')
       return { error: msg }
     }
     return { id: data.user.id }
+  },
+  async isStaffEmail(email) {
+    const { data, error } = await admin.from('handbook_admin_emails').select('email').eq('email', email.toLowerCase()).maybeSingle()
+    if (error) throw error
+    return Boolean(data)
   },
   async assignAptitude(userId) {
     const { error } = await admin.from('assess_assignments').upsert({ test_id: 'aptitude', user_id: userId, source: 'admin' })

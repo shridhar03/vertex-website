@@ -6,6 +6,7 @@ const deps = (over: Record<string, unknown> = {}) => ({
   staffIdFromToken: vi.fn(async (t: string) => (t === 'staff' ? 'staff-id' : null)),
   createUser: vi.fn(async () => ({ id: 'new-id' })),
   assignAptitude: vi.fn(async () => {}),
+  isStaffEmail: vi.fn(async (e: string) => e === 'staff@institute.in'),
   allowedOrigins: ['https://site.example'],
   ...over,
 })
@@ -35,12 +36,30 @@ describe('assess-create-student', () => {
     const res = await createHandler(d)(req(body, 'staff'))
     expect(res.status).toBe(200)
     expect(res.headers.get('access-control-allow-origin')).toBe('https://site.example')
-    expect(d.createUser).toHaveBeenCalledWith({ full_name: 'Asha Patil', email: 'asha@example.in', phone: '+919876543210', password: 'secret123', assign_aptitude: true }, 'staff-id')
+    expect(d.createUser).toHaveBeenCalledWith({ full_name: 'Asha Patil', email: 'asha@example.in', phone: '+919876543210', password: 'secret123', assign_aptitude: true, self_signup: false }, 'staff-id')
     expect(d.assignAptitude).toHaveBeenCalledWith('new-id')
   })
   it('reports duplicate emails', async () => {
     const res = await createHandler(deps({ createUser: vi.fn(async () => ({ error: 'An account with this email already exists.' })) }))(req(body, 'staff'))
     expect(res.status).toBe(409)
     expect(await res.json()).toMatchObject({ error: 'An account with this email already exists.' })
+  })
+  it('lets a student sign themselves up without a staff token, never assigning a test', async () => {
+    const d = deps()
+    const res = await createHandler(d)(req({ ...body, self_signup: true }))
+    expect(res.status).toBe(200)
+    expect(d.staffIdFromToken).not.toHaveBeenCalled()
+    expect(d.createUser).toHaveBeenCalledWith(expect.objectContaining({ email: 'asha@example.in', self_signup: true }), null)
+    expect(d.assignAptitude).not.toHaveBeenCalled()
+  })
+  it('refuses to pre-confirm a staff email, for self sign-up and staff alike', async () => {
+    const d = deps()
+    expect((await createHandler(d)(req({ ...body, email: 'Staff@Institute.in', self_signup: true }))).status).toBe(409)
+    expect((await createHandler(d)(req({ ...body, email: 'staff@institute.in' }, 'staff'))).status).toBe(409)
+    expect(d.createUser).not.toHaveBeenCalled()
+  })
+  it('validates self sign-up input', async () => {
+    const res = await createHandler(deps())(req({ ...body, phone: '123', self_signup: true }))
+    expect(res.status).toBe(400)
   })
 })
