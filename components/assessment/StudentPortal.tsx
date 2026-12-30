@@ -48,12 +48,14 @@ export function StudentPortal() {
 
   const load = useCallback(async () => {
     if (!sb || !session) return
-    const { data: me } = await sb.from('assess_students').select('user_id').eq('user_id', session.user.id).maybeSingle()
-    if (!me) {
-      const { data: staff } = await sb.rpc('is_handbook_admin')
-      setIsStaff(staff === true)
-    }
-    setRegistered(Boolean(me))
+    // Staff first: a staff email that once signed up as a student should still land on the admin link.
+    const [{ data: staff }, { data: me }] = await Promise.all([
+      sb.rpc('is_handbook_admin'),
+      sb.from('assess_students').select('user_id').eq('user_id', session.user.id).maybeSingle(),
+    ])
+    setIsStaff(staff === true)
+    setRegistered(Boolean(me) && staff !== true)
+    if (staff === true) return
     if (!me) return
     const { data, error } = await sb.rpc('assess_my_tests')
     if (error) setMsg(error.message)
