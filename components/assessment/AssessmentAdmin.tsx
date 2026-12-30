@@ -26,6 +26,20 @@ export function AssessmentAdmin() {
   const { sb, session, loading } = useAssessSession()
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
   const [tab, setTab] = useState<Tab>('leaderboard')
+  const [linkError, setLinkError] = useState<string | null>(null)
+
+  // Private admin link: /assessment/admin/#key=<staff password>. Signs straight in, then removes the key from the
+  // address bar. The part after # is never sent to any server, so it does not appear in hosting logs.
+  useEffect(() => {
+    if (!sb || loading) return
+    const key = new URLSearchParams(window.location.hash.slice(1)).get('key')
+    if (!key) return
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    if (session?.user.email === STAFF_EMAIL) return
+    sb.auth.signInWithPassword({ email: STAFF_EMAIL, password: key }).then(({ error }) => {
+      if (error) setLinkError('This admin link is no longer valid. Sign in below, or ask for the current admin link.')
+    })
+  }, [sb, loading, session])
 
   useEffect(() => {
     if (!sb || !session) return
@@ -34,7 +48,7 @@ export function AssessmentAdmin() {
 
   if (!sb) return <p>Supabase is not configured for this build.</p>
   if (loading) return <div className="min-h-64" aria-busy="true" />
-  if (!session) return <StaffSignIn />
+  if (!session) return <>{linkError && <p role="alert" className="mb-4 text-destructive">{linkError}</p>}<StaffSignIn /></>
   if (isAdmin === null) return <div className="min-h-64" aria-busy="true" />
   if (!isAdmin) return (
     <div className="grid gap-3"><p>This account is not a staff account.</p>
