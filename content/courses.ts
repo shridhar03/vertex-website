@@ -45,6 +45,8 @@ export interface Course {
   fees: string
   /** Full course fee in rupees (one price, includes the certificate). */
   pricing: { price: number }
+  /** Free downloadable brochure (PDF in /public). */
+  brochure: string
   faq: Faq[]
 }
 
@@ -150,6 +152,7 @@ export const courses: Record<CourseSlug, Course> = {
     mode: '[ONLINE / OFFLINE / BOTH]',
     fees: '₹9,999 for the complete course, including the course completion certificate',
     pricing: { price: 9999 },
+    brochure: '/brochures/vertex-python-full-stack-brochure.pdf',
     faq: [
       { q: 'Why Python for full stack?', a: 'Python is readable for beginners and widely used for web back ends, automation and data work, so the skills carry over to many roles.' },
       ...sharedFaq,
@@ -221,6 +224,7 @@ export const courses: Record<CourseSlug, Course> = {
     mode: '[ONLINE / OFFLINE / BOTH]',
     fees: '₹9,499 for the complete course, including the course completion certificate',
     pricing: { price: 9499 },
+    brochure: '/brochures/vertex-java-full-stack-brochure.pdf',
     faq: [
       { q: 'Why Java for full stack?', a: 'Java and Spring Boot are widely used for enterprise and banking software, and the strong typing builds good engineering habits.' },
       ...sharedFaq,

@@ -6,6 +6,8 @@ export const educator = {
   name: 'Prof. Shridhar Chavan',
   role: 'Educator, Python & Java Full Stack',
   photo: '/educator/profile-540',
+  /** Wide action photo (jpg + webp share this base path). */
+  speakingPhoto: { src: '/educator/speaking-1179', width: 1179, height: 693, alt: 'Prof. Shridhar Chavan speaking at a microphone at a technology event' },
   location: 'Satara, Maharashtra',
   summary:
     'Computer Science (MCA) graduate and UGC NET qualified educator from Satara, building with the MERN stack and exploring AI/ML and NLP. Classes follow the same approach as real work: build it, test it, deploy it.',

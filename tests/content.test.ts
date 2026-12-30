@@ -36,6 +36,11 @@ describe('courses', () => {
     }
     expect(site.launchOffer).toMatchObject({ amount: 1000, seats: 10 })
   })
+  it.each(courseList)('$slug links to a free brochure PDF that exists', (c) => {
+    expect(c.brochure).toMatch(/^\/brochures\/.+\.pdf$/)
+    const pdf = readFileSync(path.join(process.cwd(), 'public', c.brochure))
+    expect(pdf.subarray(0, 5).toString()).toBe('%PDF-')
+  })
   it.each(courseList)('$slug has SEO title for Satara', (c) => {
     expect(c.seoTitle).toMatch(/Full Stack Course in Satara \| Vertex Technologies$/)
   })
