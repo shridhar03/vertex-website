@@ -40,9 +40,10 @@ Deno.serve(createHandler({
     return (count ?? 0) > 0
   },
   async setPassword(userId, password) {
-    const { data, error } = await admin.from('assess_students').select('user_id').eq('user_id', userId).maybeSingle()
+    // Only students who registered with mobile + password (roster students); never staff or other accounts.
+    const { data, error } = await admin.from('assess_students').select('user_id').eq('user_id', userId).not('college', 'is', null).maybeSingle()
     if (error) throw error
-    if (!data) throw new Error('not a student')  // never reset staff or other accounts from here
+    if (!data) throw new Error('not a roster student')
     const { error: e2 } = await admin.auth.admin.updateUserById(userId, { password })
     if (e2) throw e2
   },
