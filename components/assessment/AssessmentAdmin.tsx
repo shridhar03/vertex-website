@@ -4,12 +4,19 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input, NativeSelect } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { siteHref } from '@/lib/handbook/client'
 import { formatDateTime, fromLocalInput, percent, toLocalInput } from '@/lib/assessment/format'
 import type { AdminStudent, LeaderRow, TestConfig, TestId } from '@/lib/assessment/types'
 import { cn } from '@/lib/utils'
 import { useAssessSession } from './useAssessSession'
 
 const card = 'rounded-[var(--radius-lg)] border border-border bg-card p-6 md:p-8'
+const STAFF_EMAIL = 'vertextechnologie@gmail.com'
+
+/** "College · Batch · Roll 12" for roster students; the email for anyone who signed up the old way. */
+function who(r: { college: string | null; batch: string | null; roll_no: string | null; email: string }) {
+  return r.roll_no ? [r.college, r.batch, `Roll ${r.roll_no}`].filter(Boolean).join(' · ') : r.email
+}
 const tabs = ['leaderboard', 'students', 'tests', 'questions'] as const
 type Tab = (typeof tabs)[number]
 const tabLabel: Record<Tab, string> = { leaderboard: 'Leaderboard', students: 'Students', tests: 'Test schedule', questions: 'Question bank' }
@@ -19,6 +26,20 @@ export function AssessmentAdmin() {
   const { sb, session, loading } = useAssessSession()
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
   const [tab, setTab] = useState<Tab>('leaderboard')
+  const [linkError, setLinkError] = useState<string | null>(null)
+
+  // Private admin link: /assessment/admin/#key=<staff password>. Signs straight in, then removes the key from the
+  // address bar. The part after # is never sent to any server, so it does not appear in hosting logs.
+  useEffect(() => {
+    if (!sb || loading) return
+    const key = new URLSearchParams(window.location.hash.slice(1)).get('key')
+    if (!key) return
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    if (session?.user.email === STAFF_EMAIL) return
+    sb.auth.signInWithPassword({ email: STAFF_EMAIL, password: key }).then(({ error }) => {
+      if (error) setLinkError('This admin link is no longer valid. Sign in below, or ask for the current admin link.')
+    })
+  }, [sb, loading, session])
 
   useEffect(() => {
     if (!sb || !session) return
@@ -27,12 +48,19 @@ export function AssessmentAdmin() {
 
   if (!sb) return <p>Supabase is not configured for this build.</p>
   if (loading) return <div className="min-h-64" aria-busy="true" />
-  if (!session) return <p>Please <Link className="text-brand underline" href="/assessment">sign in</Link> with a staff account, then come back to this page.</p>
+  if (!session) return <>{linkError && <p role="alert" className="mb-4 text-destructive">{linkError}</p>}<StaffSignIn /></>
   if (isAdmin === null) return <div className="min-h-64" aria-busy="true" />
-  if (!isAdmin) return <p>This account is not a staff account.</p>
+  if (!isAdmin) return (
+    <div className="grid gap-3"><p>This account is not a staff account.</p>
+      <div><Button variant="ghost" size="sm" onClick={() => { setIsAdmin(null); sb.auth.signOut() }}>Sign out</Button></div></div>
+  )
 
   return (
     <div className="grid gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+        <span>Signed in as {session.user.email}</span>
+        <Button variant="ghost" size="sm" onClick={() => { setIsAdmin(null); sb.auth.signOut() }}>Sign out</Button>
+      </div>
       <div role="tablist" aria-label="Assessment admin" className="flex flex-wrap gap-2">
         {tabs.map((t) => (
           <Button key={t} role="tab" aria-selected={tab === t} size="sm" variant={tab === t ? 'primary' : 'ghost'} onClick={() => setTab(t)}>{tabLabel[t]}</Button>
@@ -43,6 +71,40 @@ export function AssessmentAdmin() {
       {tab === 'tests' && <Schedule />}
       {tab === 'questions' && <QuestionBank />}
     </div>
+  )
+}
+
+/** Staff sign-in. The browser remembers the session, so after the first sign-in the admin link opens directly. */
+function StaffSignIn() {
+  const { sb } = useAssessSession()
+  const [mode, setMode] = useState<'signin' | 'reset'>('signin')
+  const [msg, setMsg] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!sb) return
+    const f = new FormData(e.currentTarget)
+    const email = String(f.get('email')).trim().toLowerCase()
+    setBusy(true); setMsg(null)
+    if (mode === 'reset') {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: siteHref('/assessment/admin/') })
+      setBusy(false)
+      return setMsg(error ? error.message : 'If this is a staff email, a reset link is on its way.')
+    }
+    const { error } = await sb.auth.signInWithPassword({ email, password: String(f.get('password')) })
+    setBusy(false)
+    if (error) setMsg(error.message === 'Invalid login credentials' ? 'Wrong email or password.' : error.message)
+  }
+  return (
+    <form onSubmit={submit} className={`${card} grid gap-5 max-w-md`} aria-labelledby="staff-h">
+      <h2 id="staff-h" className="text-h3 font-heading">{mode === 'signin' ? 'Staff sign in' : 'Reset staff password'}</h2>
+      <div className="grid gap-2"><Label htmlFor="s-email">Email</Label><Input id="s-email" name="email" type="email" required defaultValue={STAFF_EMAIL} autoComplete="username" /></div>
+      {mode === 'signin' && <div className="grid gap-2"><Label htmlFor="s-pass">Password</Label><Input id="s-pass" name="password" type="password" required autoComplete="current-password" autoFocus /></div>}
+      {msg && <p role="status" className="text-sm text-muted-foreground">{msg}</p>}
+      <Button type="submit" disabled={busy}>{mode === 'signin' ? 'Sign in' : 'Send reset link'}</Button>
+      <div><Button type="button" variant="link" onClick={() => { setMode(mode === 'signin' ? 'reset' : 'signin'); setMsg(null) }}>{mode === 'signin' ? 'Forgot password?' : 'Back to sign in'}</Button></div>
+      <p className="text-xs text-muted-foreground">Students do not sign in here. They use the <Link className="underline" href="/assessment">student test page</Link>.</p>
+    </form>
   )
 }
 
@@ -71,7 +133,7 @@ function Leaderboard() {
 
   const load = useCallback(async () => {
     if (!sb) return
-    const { data, error } = await sb.rpc('assess_leaderboard', { p_test: test })
+    const { data, error } = await sb.rpc('assess_leaderboard_v2', { p_test: test })
     setErr(error?.message ?? null)
     setRows((data ?? []) as LeaderRow[])
     setUpdated(new Date())
@@ -91,8 +153,8 @@ function Leaderboard() {
   function downloadCsv() {
     if (!rows) return
     const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
-    const lines = [['Rank', 'Name', 'Phone', 'Email', 'Score', 'Out of', 'Submitted', 'Auto-submitted', test === 'aptitude' ? 'Qualified for Test 2' : 'Selected for interview']]
-      .concat(rows.map((r) => [String(r.rank), r.full_name, r.phone, r.email, String(r.score), String(r.total), formatDateTime(r.submitted_at), r.auto_submitted ? 'yes' : 'no', r.advances ? 'yes' : 'no']))
+    const lines = [['Rank', 'Name', 'College', 'Batch', 'Roll No', 'Phone', 'Email', 'Score', 'Out of', 'Submitted', 'Auto-submitted', test === 'aptitude' ? 'Qualified for Test 2' : 'Selected for interview']]
+      .concat(rows.map((r) => [String(r.rank), r.full_name, r.college ?? '', r.batch ?? '', r.roll_no ?? '', r.phone, r.roll_no ? '' : r.email, String(r.score), String(r.total), formatDateTime(r.submitted_at), r.auto_submitted ? 'yes' : 'no', r.advances ? 'yes' : 'no']))
     const blob = new Blob([lines.map((l) => l.map(esc).join(',')).join('\n')], { type: 'text/csv' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
@@ -122,7 +184,7 @@ function Leaderboard() {
             <tbody>{rows.map((r) => (
               <tr key={r.user_id} className={cn('border-t border-border', r.rank === cut && 'border-b-2 border-b-brand')}>
                 <td className="p-3 font-mono">{r.rank}</td>
-                <td className="p-3">{r.full_name}<span className="block text-xs text-muted-foreground">{r.email}</span></td>
+                <td className="p-3">{r.full_name}<span className="block text-xs text-muted-foreground">{who(r)}</span></td>
                 <td className="p-3">{r.phone}</td>
                 <td className="p-3 font-mono">{r.score} / {r.total}</td>
                 <td className="p-3 text-muted-foreground">{percent(r.score, r.total)}</td>
@@ -149,7 +211,7 @@ function Students() {
 
   const load = useCallback(async () => {
     if (!sb) return
-    const { data, error } = await sb.rpc('assess_admin_students')
+    const { data, error } = await sb.rpc('assess_admin_students_v2')
     if (error) setMsg(error.message)
     setRows((data ?? []) as AdminStudent[])
   }, [sb])
@@ -157,7 +219,7 @@ function Students() {
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase()
-    return (rows ?? []).filter((r) => !s || `${r.full_name} ${r.email} ${r.phone}`.toLowerCase().includes(s))
+    return (rows ?? []).filter((r) => !s || `${r.full_name} ${who(r)} ${r.phone}`.toLowerCase().includes(s))
   }, [rows, q])
 
   async function assign(assign: boolean, ids: string[]) {
@@ -178,7 +240,7 @@ function Students() {
     setBusy(true); setMsg(null)
     const { data, error } = await sb.functions.invoke('assess-create-student', {
       body: {
-        full_name: f.get('full_name'), email: f.get('email'), phone: f.get('phone'), password: f.get('password'),
+        full_name: f.get('full_name'), college: f.get('college'), batch: f.get('batch'), roll_no: f.get('roll_no'), phone: f.get('phone'), password: f.get('password'),
         assign_aptitude: f.get('assign_aptitude') === 'on',
       },
     })
@@ -192,10 +254,21 @@ function Students() {
       return setMsg(detail)
     }
     if (data?.ok) {
-      setMsg(`Account created for ${f.get('email')}. Share the email and password with the student.`)
+      setMsg(`Added ${f.get('full_name')}. They sign in on the student test page with their mobile number and the password you set.`)
       form.reset()
       load()
     }
+  }
+
+  async function resetPassword(r: AdminStudent) {
+    if (!sb) return
+    const pw = window.prompt(`New password for ${r.full_name} (at least 6 characters):`)
+    if (pw == null) return
+    if (pw.length < 6 || pw.length > 72) return setMsg('Password must be 6 to 72 characters.')
+    setBusy(true)
+    const { error } = await sb.functions.invoke('assess-create-student', { body: { action: 'reset_password', user_id: r.user_id, password: pw } })
+    setBusy(false)
+    setMsg(error ? 'Could not reset the password.' : `Password reset for ${r.full_name}. They sign in with mobile ${r.phone} and the new password.`)
   }
 
   const allShownPicked = shown.length > 0 && shown.every((r) => picked.has(r.user_id))
@@ -203,20 +276,23 @@ function Students() {
   return (
     <section className="grid gap-6" aria-label="Students">
       <form onSubmit={create} className={`${card} grid gap-4`} aria-labelledby="new-h">
-        <h2 id="new-h" className="text-h3 font-heading">Create a student account</h2>
+        <h2 id="new-h" className="text-h3 font-heading">Add a student in advance</h2>
+        <p className="text-sm text-muted-foreground">Optional: students can also create their own account on the test page.</p>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="grid gap-2"><Label htmlFor="n-name">Full name</Label><Input id="n-name" name="full_name" required minLength={2} maxLength={80} /></div>
           <div className="grid gap-2"><Label htmlFor="n-phone">Mobile number</Label><Input id="n-phone" name="phone" required inputMode="tel" /></div>
-          <div className="grid gap-2"><Label htmlFor="n-email">Email (used to sign in)</Label><Input id="n-email" name="email" type="email" required /></div>
-          <div className="grid gap-2"><Label htmlFor="n-pass">Temporary password</Label><Input id="n-pass" name="password" type="text" required minLength={8} maxLength={72} autoComplete="off" /></div>
+          <div className="grid gap-2"><Label htmlFor="n-college">College name</Label><Input id="n-college" name="college" required minLength={2} maxLength={120} /></div>
+          <div className="grid gap-2"><Label htmlFor="n-batch">Batch</Label><Input id="n-batch" name="batch" required maxLength={40} /></div>
+          <div className="grid gap-2"><Label htmlFor="n-roll">Roll No</Label><Input id="n-roll" name="roll_no" required maxLength={20} /></div>
+          <div className="grid gap-2"><Label htmlFor="n-pass">Password for the student</Label><Input id="n-pass" name="password" type="text" required minLength={6} maxLength={72} autoComplete="off" /></div>
         </div>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="assign_aptitude" defaultChecked className="accent-[var(--color-brand)]" /> Assign Test 1 (Company Aptitude) now</label>
-        <div><Button type="submit" disabled={busy}>Create account</Button></div>
+        <div><Button type="submit" disabled={busy}>Add student</Button></div>
       </form>
 
       <div className="grid gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <Input className="max-w-xs" placeholder="Search name, email or phone" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search students" />
+          <Input className="max-w-xs" placeholder="Search name, college, batch, roll or phone" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search students" />
           <Button size="sm" disabled={busy || !picked.size} onClick={() => assign(true, [...picked])}>Assign Test 1 to selected ({picked.size})</Button>
           <Button size="sm" variant="ghost" disabled={busy || !picked.size} onClick={() => assign(false, [...picked])}>Remove Test 1</Button>
           <Button size="sm" variant="ghost" disabled={busy || !rows?.some((r) => !r.aptitude_assigned)} onClick={() => assign(true, (rows ?? []).filter((r) => !r.aptitude_assigned).map((r) => r.user_id))}>Assign Test 1 to everyone not yet assigned</Button>
@@ -228,16 +304,17 @@ function Students() {
             <table className="w-full text-sm">
               <thead className="bg-muted text-left"><tr>
                 <th className="p-3"><input type="checkbox" aria-label="Select all shown" checked={allShownPicked} onChange={() => setPicked(allShownPicked ? new Set() : new Set(shown.map((r) => r.user_id)))} /></th>
-                {['Student', 'Phone', 'Joined', 'Test 1', 'Test 2'].map((h) => <th key={h} className="p-3">{h}</th>)}
+                {['Student', 'Phone', 'Joined', 'Test 1', 'Test 2', ''].map((h) => <th key={h} className="p-3">{h}</th>)}
               </tr></thead>
               <tbody>{shown.map((r) => (
                 <tr key={r.user_id} className="border-t border-border">
                   <td className="p-3"><input type="checkbox" aria-label={`Select ${r.full_name}`} checked={picked.has(r.user_id)} onChange={() => setPicked((p) => { const n = new Set(p); if (n.has(r.user_id)) n.delete(r.user_id); else n.add(r.user_id); return n })} /></td>
-                  <td className="p-3">{r.full_name}<span className="block text-xs text-muted-foreground">{r.email}{r.admin_created ? ' · created by staff' : ''}</span></td>
+                  <td className="p-3">{r.full_name}<span className="block text-xs text-muted-foreground">{who(r)}{r.admin_created ? ' · added by staff' : ''}</span></td>
                   <td className="p-3">{r.phone}</td>
                   <td className="p-3 whitespace-nowrap">{formatDateTime(r.created_at)}</td>
                   <td className="p-3">{r.aptitude_score != null ? <span className="font-mono">{r.aptitude_score}</span> : r.aptitude_assigned ? 'Assigned' : '—'}</td>
                   <td className="p-3">{r.technical_score != null ? <span className="font-mono">{r.technical_score}</span> : r.technical_assigned ? 'Qualified' : '—'}</td>
+                  <td className="p-3">{r.roll_no && <Button size="sm" variant="ghost" disabled={busy} onClick={() => resetPassword(r)}>Reset password</Button>}</td>
                 </tr>))}
               </tbody>
             </table>

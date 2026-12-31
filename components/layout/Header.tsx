@@ -13,6 +13,7 @@ const nav = [
   { href: '/courses/python-full-stack', label: 'Python Full Stack' },
   { href: '/courses/java-full-stack', label: 'Java Full Stack' },
   { href: '/handbook', label: 'Tech School' },
+  { href: '/assessment', label: 'Placement Assessment' },
   { href: '/about', label: copy['nav.about'] },
   { href: '/contact', label: copy['nav.contact'] },
 ]
@@ -47,14 +48,14 @@ export function Header() {
         <Link href="/" className="rounded-md" aria-label="Vertex Technologies home">
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
                   aria-current={pathname === n.href ? 'page' : undefined}
-                  className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:bg-muted">
+                  className="whitespace-nowrap rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:bg-muted">
                   {n.label}
                 </Link>
               </li>
@@ -68,7 +69,7 @@ export function Header() {
           </Button>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full lg:hidden cursor-pointer hover:bg-muted"
+            className="inline-flex size-11 items-center justify-center rounded-full xl:hidden cursor-pointer hover:bg-muted"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -77,7 +78,7 @@ export function Header() {
           </button>
         </div>
       </div>
-      <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="lg:hidden border-t border-border bg-[var(--color-bg)]">
+      <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="xl:hidden border-t border-border bg-[var(--color-bg)]">
         <ul className="container-v flex flex-col py-4">
           {nav.map((n) => (
             <li key={n.href}>
